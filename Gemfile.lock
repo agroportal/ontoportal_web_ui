@@ -1,7 +1,7 @@
 GIT
   remote: https://github.com/ontoportal/ontologies_api_ruby_client.git
-  revision: 94e8996453ad0135779c278e7ed70a96c8b0ca78
-  branch: build/update-faraday-excon
+  revision: bbd5221403aaa6ab108268ac4672199949e3dc3b
+  branch: master
   specs:
     ontologies_api_client (2.2.0)
       activesupport (>= 7.0, < 9)
