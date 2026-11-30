@@ -10,7 +10,8 @@ class AnnotatorPageTest < ApplicationSystemTestCase
         WebMock.disable!
         @apikey = LinkedData::Client.settings.apikey
         @annotator_api = $ANNOTATOR_URL
-        @host = "#{@annotator_api.split('/')[-2]}:443"
+        # Excon 1.0+ leaves the default port out of the Host header
+        @host = URI(@annotator_api).host
         @annotator_text_area = ".annotator-page-text-area > textarea"
         @sample_response = fixtures(:annotator)["sample_response"]
     end
