@@ -16,7 +16,15 @@ js/webvowl.js, js/webvowl.app.js) are byte-identical to that folder.
 
 Local changes
 -------------
-Kept as separate commits on top of the base:
-4eae285d  perf(webvowl): build the graph in linear time to load large ontologies
-807c2954  perf(webvowl): count nodes per degree instead of refiltering the graph
-4fb6c546  feat(webvowl): receive the graph data from the portal page
+Kept as patches in patches/, applied in order on top of the base:
+0001  perf(webvowl): build the graph in linear time to load large ontologies
+0002  perf(webvowl): count nodes per degree instead of refiltering the graph
+0003  feat(webvowl): receive the graph data from the portal page
+
+Updating the viewer
+-------------------
+1. Replace the eight base files with the new build.
+2. Apply the patches one by one:
+   for p in public/webvowl/patches/*.patch; do git apply "$p"; done
+3. Fix or drop any patch that no longer applies, then regenerate it.
+4. Update the Base section above.
