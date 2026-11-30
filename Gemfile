@@ -17,7 +17,7 @@ gem 'sassc-rails' # sass-rails replacement
 gem 'terser' # uglifier replacement
 
 # Bootstrap front-end framework
-gem 'bootstrap', '~> 4.2.0'
+gem 'bootstrap', '~> 4.6'
 
 # jQuery integration for Rails
 gem 'jquery-rails'
@@ -105,11 +105,8 @@ gem 'ontologies_api_client', git: 'https://github.com/ontoportal/ontologies_api_
 # SSRF protection for the URI resolvability checker
 gem 'ssrf_filter', '~> 1.5'
 
-# Ruby 2.7.8 pinned gems (to remove when migrating to Ruby >= 3.0)
-
-gem 'ffi', '~> 1.16.3'
-gem 'net-ftp', '~> 0.2.0', require: false
-gem 'net-http', '~> 0.3.2'
+# Net::FTP left the default gems in Ruby 3.1
+gem 'net-ftp', require: false
 
 # Multi-Provider Authentication
 gem 'omniauth'
@@ -194,8 +191,6 @@ group :test do
   # minitest 6 drops minitest/mock, which several tests stub with
   gem 'minitest', '~> 5.27'
 end
-
-gem 'concurrent-ruby', '1.3.4'
 
 # pinned gems for Centos 7 to remove when no more needed
 gem 'nokogiri', '~> 1.18'
