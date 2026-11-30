@@ -5,18 +5,22 @@ class LanguageFieldComponent < ViewComponent::Base
 
   include FlagIconsRails::Rails::ViewHelpers, MultiLanguagesHelper
 
-  def initialize(value:, label: nil, auto_label: false, icon: nil)
+  def initialize(value:, label: nil, auto_label: false, icon: nil, flag: nil)
     super()
     @value = value
     @lang_code = nil
     @label = label
     @icon = icon
+    @flag = flag
     @lang_code, label = find_language_code_name(value)
     @label ||= label if auto_label
     @lang_code = @lang_code.split('-').last if @lang_code
   end
 
   def lang_code
+    # Country flag forced by the caller, e.g. 'br' for the Brazilian Portuguese UI
+    return @flag if @flag
+
     case @lang_code
     when 'en' then @lang_code = 'gb'
     when 'ar' then @lang_code = 'sa'

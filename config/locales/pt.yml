@@ -1,0 +1,1891 @@
+---
+pt:
+  activerecord:
+    errors:
+      models:
+        license:
+          attributes:
+            encrypted_key:
+              appliance_id_mismatch: não corresponde ao ID do appliance.
+              invalid_license_key: é uma chave de licença inválida.
+              no_appliance_id_for_comparison: Não foi possível validar. Não foi possível obter o ID do appliance virtual.
+  admin:
+    analytics:
+      active_users: Usuários ativos
+      ontologies_count: "%{size} nova(s) ontologia(s) este ano"
+      ontologies_with_errors: Ontologias com erros
+      ontology_visits: Visitas à ontologia
+      page_visits: Visitas às páginas neste mês
+      total_ontologies: Total de ontologias
+      total_visits: Total de visitas
+      unique_users_visits: Visitas de usuários únicos
+      visit_users: "%{visits} usuários desde o mês passado"
+    appliance_id: 'ID do appliance: %{id}'
+    cache_flush_error: 'Problema ao limpar o cache da interface - %{class}: %{message}'
+    cache_flush_success: Cache da interface limpo com sucesso
+    cache_reset_error: Problema ao reiniciar a conexão com o cache da interface - %{message}
+    cache_reset_success: Conexão com o cache da interface reiniciada com sucesso
+    categories:
+      category_added_successfully: Nova categoria adicionada com sucesso
+      category_created: Categoria criada com sucesso em %{time}s
+      category_deleted_successfully: Categoria excluída com sucesso em %{time}s
+      category_error_creation: Problema ao criar a categoria - %{message}
+      category_updated_successfully: Categoria atualizada com sucesso em %{time}s
+      category_used_parent: 'Não é possível excluir a categoria, ela é usada como categoria pai de:'
+      delete: Excluir
+      edit:
+        edit_category: Editar categoria
+        save: Salvar
+      edit_button: Editar
+      form:
+        acronym: Sigla
+        created: Criada
+        description: Descrição
+        name: Nome
+        ontologies: Ontologias
+        parent_category: Categoria pai
+      index:
+        actions: Ações
+        count: Quantidade
+        create_a_new_category: Criar nova categoria
+        id: ID
+        no_categories: Não há categorias no momento.
+      info_error_delete: Não é possível excluir esta categoria porque ela ainda está em uso
+      new:
+        create_category: Criar categoria
+        create_new_category: Criar nova categoria
+      problem_of_deleting: Problema ao excluir a categoria - %{message}
+      problem_of_updating: Problema ao atualizar a categoria - %{message}
+      turbo_confirm: Tem certeza?
+    clear_goo_cache_error: 'Problema ao limpar o cache Goo - %{class}: %{message}'
+    clear_goo_cache_success: Cache Goo limpo com sucesso
+    clear_http_cache_error: 'Problema ao limpar o cache HTTP - %{class}: %{message}'
+    clear_http_cache_success: Cache HTTP limpo com sucesso
+    current_version: 'Versão atual: %{version}'
+    error_update_info: Problema ao obter as informações de atualização - %{message}
+    groups:
+      delete: Excluir
+      edit:
+        edit_group: Editar grupo
+        save: Salvar
+      edit_button: Editar
+      error_parsing: 'Erro ao processar a resposta JSON - %{class}: %{message}'
+      form:
+        acronym: Sigla
+        created: Criado
+        description: Descrição
+        name: Nome
+        ontologies: Ontologias
+      group_added_successfully: Novo grupo adicionado com sucesso
+      group_created: Grupo criado com sucesso em %{time}s
+      group_deleted_successfully: Grupo excluído com sucesso em %{time}s
+      group_error_creation: Problema ao criar o grupo - %{message}
+      group_updated_successfully: Grupo atualizado com sucesso em %{time}s
+      index:
+        actions: Ações
+        count: Quantidade
+        create_a_new_group: Criar um novo grupo
+        id: ID
+        no_agents: Não há agentes no momento.
+        synchronize_groups_slices: Sincronizar grupos com slices
+      info_error_delete: Não é possível excluir este grupo porque ele ainda está em uso
+      new:
+        create_group: Criar grupo
+        create_new_group: Criar novo grupo
+      problem_of_deleting: Problema ao excluir o grupo - %{message}
+      problem_of_updating: Problema ao atualizar o grupo - %{message}
+      problem_synchronizing_groups: 'Problema ao sincronizar os grupos - %{class}: %{message}'
+      synchronization_of_groups: Sincronização dos grupos com slices iniciada com sucesso
+      turbo_confirm: Tem certeza?
+    index:
+      administration_console: Console de administração
+      analytics: Estatísticas
+      appliance_id: ID do appliance
+      categories: Categorias
+      days_remaining: Dias restantes
+      groups: Grupos
+      licensed_to: Licenciado para
+      licensing: Licenciamento
+      metadata_administration: Administração de metadados
+      ontology_administration: Administração de ontologias
+      agents: Agentes
+      renew_license: Renovar licença
+      report_generated_on: 'Relatório gerado em:'
+      search: Pesquisa e indexação
+      site_administration: Administração do portal
+      sparql: SPARQL
+      title: Administração
+      users: Usuários
+      valid_till: Válida até
+      catalog_config: Descrição do portal
+    catalog_configuration:
+      description_text: |
+        Use esta página para configurar as informações do portal atual %{portal_name}.
+        Esta descrição será fornecida pela API (endpoint raiz) para descrever os metadados do portal.
+        Ela é usada para a federação OntoPortal. Por enquanto, esses valores complementam, mas não substituem, os arquivos de configuração
+      edit_button: Editar
+      configuration_updated_successfully: Configuração atualizada com sucesso
+      configuration_update_error: 'Problema ao atualizar a configuração: %{error}'
+      federation_provide_apikey: Forneça uma chave de API (APIKEY) do usuário de federação de cada portal para ativar a federação.
+      federation_not_allowed: Este portal não tem permissão para ativar os recursos de federação.
+      federation_invalid_apikeys: 'Os seguintes portais não foram adicionados porque a chave de API deles é inválida: %{portals}'
+    licenses:
+      create:
+        success: Licença renovada com sucesso
+      form:
+        license_from_being_saved: 'impediram que esta licença fosse salva:'
+        paste_your_license: Cole sua chave de licença na área de texto
+        submit: Enviar
+      label_close: Fechar
+      license_notification:
+        license_contact: 'Para mais informações, envie um e-mail para <a href="mailto:support@ontoportal.org">support@ontoportal.org</a> ou visite <a href="https://ontoportal.org/licensing" target="_blank">https://ontoportal.org/licensing</a>.
+
+          '
+        license_expired: 'Lamentamos, mas a licença desta instalação do OntoPortal expirou. Se você é o proprietário desta instalação do OntoPortal, visite <a href="https://license.ontoportal.org" target="_blank">https://license.ontoportal.org</a> para renovar sua licença.
+
+          '
+        license_obtain: 'Se você é o proprietário desta instalação do OntoPortal, pode visitar <a href="https://license.ontoportal.org" target="_blank">https://license.ontoportal.org</a> para obter uma licença.
+
+          '
+        license_trial:
+          one: Esta instalação do OntoPortal Appliance usa uma licença de avaliação, que expirará em 1 dia.
+          other: Esta instalação do OntoPortal Appliance usa uma licença de avaliação, que expirará em %{count} dias.
+    memcache:
+      title: Estatísticas do Memcache
+    new_ontologies_created_title: As seguintes ontologias (%{count}) foram criadas este ano
+    no_flush_command: O cache da interface não responde ao comando 'flush_all'
+    no_ontologies_parameter_passed: 'Nenhum parâmetro de ontologias informado. Sintaxe: ?ontologies=ONT1,ONT2,...,ONTN'
+    no_record_exists: Não existe registro para a ontologia %{acronym}
+    no_reset_command: O cache da interface não responde ao comando 'reset'
+    ontologies_report_retrieved: Relatório de ontologias - %{ontologies} ontologias obtidas em %{time}s"
+    ontology_not_found: A ontologia %{ont} não foi encontrada
+    ontology_not_found_system: A ontologia %{ont} não foi encontrada,
+    ontology_process_error: 'Problema %{error_keyword} a ontologia %{ont} - %{class}: %{message},'
+    ontology_process_success: Ontologia %{ont} %{success_keyword} com sucesso,
+    parse_log:
+      log_file: 'Arquivo de log: %{path}'
+      title: Log de processamento de %{acronym}
+    problem_deleting_submission: 'Problema ao excluir a submissão %{id} da ontologia %{ont} - %{class}: %{message}'
+    problem_refreshing_report: 'Problema ao atualizar o relatório - %{class}: %{message}'
+    problem_retrieving_ontologies: Problema ao obter o relatório de ontologias - %{message}
+    query_not_permitted: Consulta não permitida
+    refresh_report_with_ontologies: Atualização do relatório das ontologias %{ontologies} iniciada com sucesso
+    refresh_report_without_ontologies: Atualização do relatório de ontologias iniciada com sucesso
+    report_successfully_regenerated: Relatório regenerado com sucesso em %{report_date_generated}
+    search:
+      index:
+        actions: Ações
+        agent: Agente
+        collections_management: Gerenciamento de coleções
+        generate_schema: Gerar esquema
+        index_data: Indexar dados
+        name: Nome
+        ontology: Ontologia
+        ontology_submission: Submissão
+        see_indexed_data: Ver dados indexados
+        see_schema: Ver esquema
+        select_model: Selecione um modelo para indexar
+      search:
+        found_documents: "%{count} documentos encontrados"
+        id: ID
+        page: Página
+        page_size: Tamanho da página
+        properties: Propriedades
+        search_query: Consulta de pesquisa
+        show_less: "- Mostrar menos..."
+        show_more: "+ Mostrar mais ..."
+      show:
+        field_name: Nome do campo
+        indexed: Indexado
+        multi_valued: Multivalorado
+        stored: Armazenado
+        type: Tipo
+    site_administration:
+      cache_management: Gerenciamento de cache
+      cache_management_description: Limpe os caches que o %{portal_name} usa para servir as páginas ou reinicie a conexão com o servidor de cache.
+      checking_for_updates: Verificando atualizações ...
+      clear_cache: Limpar cache da interface
+      clear_goo_cache: Limpar cache GOO
+      clear_http_cache: Limpar cache HTTP
+      edit_federated_portals: Editar portais federados
+      federated_portals: Portais federados
+      federated_portals_description: Escolha as instâncias OntoPortal com as quais o %{portal_name} se federa e forneça a chave de API do usuário de federação de cada uma delas.
+      flipper_description: Use o Flipper para controlar a visibilidade de recursos específicos do %{portal_name} na interface do usuário.
+      flipper_ui: Interface do Flipper
+      no_federated_portal: Nenhum portal federado ainda.
+      sidekiq_description: Use o Sidekiq para monitorar e gerenciar o processamento de tarefas em segundo plano, as filas e as tarefas cron.
+      sidekiq_ui: Interface do Sidekiq
+      reset_cache: Reiniciar a conexão com o cache da interface
+      settings: Configurações
+      version_management: Gerenciamento de versões
+      version_management_description: A versão do OntoPortal executada pelo %{portal_name} e as atualizações disponíveis para ela.
+    submission_deleted_successfully: A submissão %{id} da ontologia %{ont} foi excluída com sucesso
+    submission_not_found: A submissão %{id} da ontologia %{ont} não foi encontrada
+    turbo_confirm: Tem certeza de que deseja %{name}?
+    update_info_successfully: Informações de atualização obtidas com sucesso
+  agents:
+    add_agent: Novo agente adicionado com sucesso
+    edit_agent: Editar agente
+    agent_already_deleted: Agente %{id} já excluído
+    agent_deleted_successfully: Agente %{id} excluído com sucesso
+    agent_usages_updated: Usos do agente atualizados com sucesso
+    delete: Excluir
+    delete_error: Não é possível excluir este %{agent} porque ele ainda está em uso
+    description: Descubra as pessoas e organizações que criam, contribuem, publicam ou estão de alguma forma relacionadas às ontologias no %{portalName}.
+    errors:
+      invalid_url: O identificador deve ser uma URL ORCID/ROR válida
+      required: é obrigatório e não pode estar vazio
+      used_identifier: Este identificador já é usado por outro agente
+    form:
+      acronym: Sigla
+      affiliations: Afiliações
+      creator: Criador
+      email: E-mail
+      homepage: Página inicial
+      identifiers: Identificadores
+      identifier: Identificador
+      name: Nome
+      name_placeholder: Pesquise no registro ROR ou crie uma nova organização
+      organization: Organização
+      person: Pessoa
+      type: Tipo
+    index:
+      acronym: Sigla
+      actions: Ações
+      added: Adicionado
+      added_by: por %{user}
+      create_new_agent: Criar agente
+      date_unknown: data desconhecida
+      first_name: Nome
+      no_agents: Não há agentes no momento.
+      usages: Usos
+      search_placeholder: Pesquisar agentes
+    modal_title: Usos do agente "%{name}"
+    not_found_agent: Agente com id %{id}
+    not_used: Não utilizado
+    ontology_not_valid: 'a ontologia não é válida, estes são os erros: '
+    profile:
+      contributed_in: Tem um papel em (%{ontologiesCount})
+      collaborators: Colaboradores (%{collaboratorsCount})
+      collaborated_on: Colaborou em
+      affiliated_agents: Agentes afiliados (%{affiliatedAgentsCount})
+      metadata: Informações
+      statistics: Estatísticas
+      no_contributions: Este agente não tem contribuições no %{portalName}
+      keywords: Palavras-chave
+      tags: Temas relacionados
+      identifier: Identificador
+    save: Salvar
+    see_usages_count: Usos (%{count})
+    turbo_confirm: Tem certeza?
+    update_agent: Agente atualizado com sucesso
+  annotator:
+    api_documentation: Documentação da API do Anotador
+    certainty: Certeza
+    class: Classe
+    confidence_threshold: Filtrar por limiar de confiança
+    context: Contexto
+    description: Obtenha anotações de um texto com classes de ontologias
+    exclude_numbers: Excluir números
+    exclude_synonyms: Excluir sinônimos
+    experiencer: Experienciador
+    fastcontext: FastContext
+    get_annotation: Obter anotações
+    include_ancestors: Incluir ancestrais até o nível
+    include_mappings: Incluir mapeamentos
+    include_score: Incluir pontuação
+    input_hint: Digite ou cole um texto para anotar ...
+    insert_sample_text: Inserir texto de exemplo
+    lemmatize: Lematizar
+    match_longest_only: Somente a correspondência mais longa
+    negation: Negação
+    ontology: Ontologia
+    options: Opções
+    sample_text: There has been many recent studies on the use of microbial antagonists to control diseases incited by soilborne and airborne plant pathogenic bacteria and fungi, in an attempt to replace existing methods of chemical control and avoid extensive use of fungicides, which often lead to resistance in plant pathogens. In agriculture, plant growth-promoting and biocontrol microorganisms have emerged as safe alternatives to chemical pesticides. Streptomyces spp. and their metabolites may have great potential as excellent agents for controlling various fungal and bacterial phytopathogens.
+    score: Pontuação
+    score_threshold: Filtrar por limiar de pontuação
+    select_ontologies: Selecionar ontologias
+    select_umls_sementic_groups: Selecionar grupos semânticos UMLS
+    select_umls_sementic_types: Selecionar tipos semânticos UMLS
+    temporality: Temporalidade
+    title: Anotador
+    total_results: Total de resultados
+    whole_word_only: Somente palavras inteiras
+  application:
+    add_comment: Adicionar comentário
+    add_new_comment: Adicionar um novo comentário
+    add_new_proposal: Adicionar uma nova proposta
+    add_proposal: Adicionar proposta
+    beta_badge_text: Beta
+    beta_badge_tooltip: Este recurso é experimental e pode apresentar problemas
+    concept_not_found: Conceito %{concept} não encontrado
+    error_load: 'Erro: falha no carregamento'
+    error_simplify_class: 'Falha ao simplificar a classe: %{cls}'
+    errors_in_fields: Erros nos campos %{errors}
+    incomplete_simple_ontology: 'Ontologia simples incompleta: %{id}, %{ont}'
+    loading: Carregando...
+    missing_class: Classe ausente %{root_child}
+    missing_class_ontology: Classe ausente %{acronym} / %{concept_id}
+    missing_roots: Raízes ausentes %{id}
+    missing_roots_for_ontology: "@roots ausentes para %{acronym}"
+    no_cache: 'Sem cache ou cache expirado para a ontologia: %{id}'
+    not_found_message: Não encontrado
+    ontology_not_found: Ontologia %{acronym} não encontrada
+    powered_by: Desenvolvido com OntoPortal
+    projects: Projetos
+    provide_ontology_or_concept: Forneça um id de ontologia, ou um id de conceito com um id de ontologia.
+    reply: Responder
+    search_for_class: Pesquise uma classe usando o campo Jump To acima
+    try_again: Ocorreu um erro, tente novamente
+    watching: Acompanhar
+  change_requests:
+    change_request_success_message: Sua solicitação de alteração foi enviada com sucesso! Veja o %{url} no GitHub.
+    close: Fechar
+    comment: Comentário
+    label: Rótulo
+    submit: Enviar
+    type: Tipo
+  check_resolvability:
+    blocked: URL bloqueada
+    check_resolvability_message_1: 'A URL é resolvível e suporta os seguintes formatos: %{supported_format}'
+    check_resolvability_message_2: 'A URL é resolvível, mas não permite negociação de conteúdo; ela suporta apenas: %{supported_format}'
+    check_resolvability_message_3: A URL não é resolvível nem permite negociação de conteúdo (ela retorna %{status}).
+    content_negotiation:
+      content: No contexto da Web Semântica, a negociação de conteúdo é o mecanismo pelo qual duas partes que se comunicam, como um cliente e um servidor, chegam a um acordo sobre a representação mais adequada de um recurso durante a desreferenciação de uma URI ou IRI. Em outras palavras, quando um cliente solicita um recurso desreferenciando uma URI, ele indica suas preferências de formato para os dados da resposta por meio de cabeçalhos HTTP ou de outros mecanismos de negociação. O servidor, por sua vez, examina essas preferências e seleciona a representação mais adequada do recurso com base no que está disponível.
+      title: Negociação de conteúdo
+    format_not_specified: Formato não especificado
+    how_it_works:
+      content_1: |
+        A ferramenta de verificação de resolubilidade permite testar se uma determinada URL é resolvível. Ela se baseia no método HTTP HEAD.
+        Verificamos a resolubilidade de uma URL enviando uma requisição HEAD para a URL e verificando se o código de status da resposta é 200 (OK) e
+        se o tipo de conteúdo retornado é um dos seguintes %{resolvability_formats}.
+      content_2: |
+        Temos um tempo limite de %{resolvability_timeout} segundos; portanto, se a URL não for resolvida nesse tempo, a verificação falhará.
+        E um número máximo de redirecionamentos de %{resolvability_max_redirections}; portanto, se a URL não for resolvida dentro desse número de redirecionamentos, a verificação falhará.
+      title: Como funciona
+    resolving_uri:
+      content: |
+        No contexto da Web Semântica, desreferenciar é o processo de resolver e obter os dados reais associados a um Identificador Uniforme de Recurso (URI). Em termos mais simples, trata-se de seguir um link representado por uma URI/IRI para obter informações ou recursos ligados a esse identificador.
+        Na Web Semântica, as URIs são usadas para identificar recursos de forma única, e a desreferenciação permite que os sistemas acessem e obtenham dados relacionados a esses recursos. Quando uma URI/IRI é desreferenciada, isso normalmente leva à obtenção de dados RDF (Resource Description Framework) ou de outras informações estruturadas que descrevem o recurso em um formato legível por máquina. Isso permite que os sistemas compreendam e processem o significado dos dados ligados, facilitando a troca e a integração de informações na web.
+      title: Resolução de uma URI
+    show_help: Mostrar ajuda
+    uri_placeholder: Digite uma URI para testar sua resolubilidade
+  collections:
+    error_valid_collection: 'Erro: você deve fornecer um id de coleção válido'
+    id: ID
+    members_count: Número de membros
+    no_collections_alert: "%{acronym} não contém coleções (skos:Collection)"
+    preferred_name: Nome preferido
+    type: Tipo
+  components:
+    add_another_object: Adicionar outro %{object_name}
+    class: classe
+    contact: contato
+    portal: portal
+    all_languages: Todos os idiomas
+    back: Voltar
+    by: por
+    cancel_button: Cancelar
+    check_resolvability: verificando a resolubilidade...
+    classes: classes
+    close: Fechar
+    concepts: conceitos
+    copy_original_uri: Copiar URI original
+    copy_portal_uri: Copiar URI do %{portal_name}
+    creation_date: Data de criação %{date}
+    creative_commons_license: Licença Creative Commons
+    debug: Depurar
+    details_details: Detalhes FAIR...
+    empty_field: Os campos %{properties} estão vazios
+    error_block: o bloco child_data_generator não forneceu todos os argumentos filhos
+    fair_score: Pontuação FAIR
+    file_input_message: Solte seu arquivo aqui ou procure arquivos no seu dispositivo.
+    finish: Concluir
+    go_to_api: Ir para a API
+    instances: instâncias
+    join_the_count: Junte-se aos %{count} usuários que acompanham este recurso e seja notificado de todas as suas atualizações
+    loading: Carregando
+    next: Próximo
+    notes: notas
+    notified_of_all_updates: Seja o primeiro a acompanhar este recurso e seja notificado de todas as suas atualizações
+    open_source_license: Licença de código aberto
+    projects: projetos
+    resource: "%{sub_text} este recurso"
+    save_button: Salvar
+    see_less: Ver menos...
+    see_more: Ver mais...
+    select_anguage: Selecione um idioma
+    show_less: "- Mostrar menos..."
+    show_more: "+ Mostrar mais ..."
+    submitted: Enviado
+    tree_view_empty: Nenhum resultado encontrado
+    unwatch: Deixar de acompanhar
+    view: Visualização
+    view_of_the_ontology: Visualização da ontologia %{ontology}
+    watch: Acompanhar
+  concepts:
+    cancel: Cancelar
+    close: Fechar
+    date_sorted_list_error: As classes ou conceitos não fornecem datas de <strong>criação</strong> (dc:created) ou de <strong>modificação</strong> (dc:modified).
+    details: Detalhes
+    entity_graph:
+      tab: Grafo
+      large_title: Este grafo é grande
+      large_text: Ele tem %{count} conexões, o que pode deixá-lo lento ou difícil de ler.
+      render_anyway: Mostrar o grafo mesmo assim
+      empty: Esta classe está no topo da hierarquia — ela não tem superclasses para exibir no grafo.
+      ui:
+        all: Todas
+        choose_relationships: Escolher relações
+        choose_relationships_hidden: Escolher relações (%{count} ocultas)
+        close: Fechar
+        copied: 'Copiado: %{text}'
+        copied_png: Grafo copiado (PNG)
+        copied_svg: Grafo copiado (SVG)
+        copy_graph: Copiar grafo
+        copy_png: Copiar como imagem (PNG)
+        copy_svg: Copiar como SVG (vetorial)
+        dismiss: Dispensar
+        display_options: Opções de exibição
+        display_options_why: Opções de exibição (%{reason})
+        downloaded_png: Grafo baixado (PNG)
+        downloaded_svg: Grafo baixado (SVG)
+        exit_full_window: Sair da tela cheia
+        filter_placeholder: Filtrar…
+        fit_view: Ajustar à visualização
+        help_title: Legenda e atalhos do grafo
+        hidden_in: Oculto em %{ontology}
+        hidden_nodes: Nós ocultos
+        hide_map: Ocultar mapa
+        isa_only_active: mostrando apenas is-a — relações ocultas
+        legend_class: classe
+        legend_hint: Clique em um nó para destacar seu caminho até a raiz · clique duas vezes para abri-lo · role ou arraste para mover · ⌘/Ctrl+rolagem para ampliar · F para enquadrar o destaque
+        legend_isa: is-a (subclasse)
+        legend_rel: relação
+        legend_source: "● = extremidade de origem"
+        legend_upper_edge: para a ontologia de alto nível
+        legend_upper_node: ontologia de alto nível (esmaecida)
+        map: Mapa
+        menu_clear: Limpar destaque
+        menu_copy_id: Copiar %{id}
+        menu_copy_iri: Copiar IRI
+        menu_copy_short_id: Copiar id curto
+        menu_fit_graph: Enquadrar todo o grafo
+        menu_fit_highlight: Enquadrar o destaque (F)
+        menu_highlight: Destacar o caminho até a raiz
+        menu_never_show: Nunca mostrar em %{ontology}
+        menu_open: Abrir classe
+        menu_remove: Remover do grafo
+        menu_restore_removed: Restaurar nós removidos (%{count})
+        menu_show_hidden: Mostrar nós sempre ocultos (%{count})
+        none: Nenhuma
+        open_full_window: Abrir em tela cheia
+        opt_acronym: Mostrar a sigla da ontologia
+        opt_acronym_help: 'Marca cada nó com a sigla da sua ontologia de origem (ex.: UBERON, PATO).'
+        opt_isa_only: Mostrar apenas is-a
+        opt_isa_only_help: Oculta todas as arestas de relação, mostrando apenas a hierarquia is-a (subclasses).
+        opt_pills: Mostrar ids curtos
+        opt_pills_help: 'Mostra o identificador curto de cada classe (ex.: GO:0005634) como uma etiqueta dentro da sua caixa.'
+        opt_simplify: Simplificar links is-a
+        opt_simplify_help: 'Desenha apenas os links is-a para os pais diretos: remove as arestas redundantes para um ancestral já alcançável por uma cadeia is-a mais longa.'
+        opt_upper_info: Usar informações de referência do BFO/COB
+        opt_upper_info_help: Para uma classe BFO/COB, prefere o rótulo e a definição da própria ontologia de alto nível aos importados (muitas vezes incompletos).
+        relationships: Relações
+        relationships_panel: Relações e nós ocultos
+        removed: Removido do grafo
+        seg_fade: Esmaecer
+        seg_hide: Ocultar
+        seg_show: Mostrar
+        show_all: Mostrar tudo
+        show_map: Mostrar mapa
+        show_node: Mostrar %{label}
+        show_node_again: Mostrar este nó novamente
+        this_ontology: esta ontologia
+        tip_definition: Definição
+        tip_definition_help: Mostra a definição da classe na dica.
+        tip_example_label: Exemplo
+        tip_examples: Exemplos de uso
+        tip_examples_help: Mostra as frases de “exemplo de uso” da classe na dica.
+        tip_examples_label: Exemplos
+        tip_from: de %{source}
+        tip_hidden: "· oculto"
+        tip_isa: Pais is-a
+        tip_isa_help: Mostra os pais is-a diretos da classe na dica.
+        tip_isa_label: is-a
+        tip_more: "+%{count} a mais"
+        tip_no_parents: nenhum pai is-a
+        tip_synonym_label: Sinônimo
+        tip_synonyms: Sinônimos
+        tip_synonyms_help: Mostra os sinônimos da classe na dica.
+        tip_synonyms_label: Sinônimos
+        tooltip_section: Dica
+        tooltip_section_help: Escolha o que a dica de uma classe mostra. O nome e o id curto são sempre mostrados.
+        truncated: Este grafo é grande e foi truncado — alguns ancestrais não são mostrados.
+        unlabelled: "(sem rótulo)"
+        unreachable: Inacessível a partir da classe selecionada — mostrando seu caminho até a raiz
+        upper_hidden_active: ontologia de alto nível oculta
+        upper_section: Ontologia de alto nível (BFO / COB)
+        upper_section_help: BFO e COB são as classes abstratas de ontologia de alto nível (continuant, occurrent, quality…) que ficam acima dos termos do domínio. Estas opções controlam como elas aparecem.
+        zoom_in: Ampliar
+        zoom_in_hint: Ampliar (%{key}+rolagem)
+        zoom_out: Reduzir
+        zoom_out_hint: Reduzir (%{key}+rolagem)
+    error_valid_concept: 'Erro: você deve fornecer um id de conceito válido'
+    instances: Instâncias
+    list_error: A coleção não define nenhum membro
+    mappings: Mapeamentos
+    missing_roots: Raízes ausentes
+    new_term_requests: Solicitações de novos termos
+    notes: Notas
+    permanent_link_class: Obter um link permanente para esta classe
+    request_new_term: Solicitar nova classe ou conceito
+    request_term:
+      new_term_instructions: |
+        <p>Esta ontologia está integrada ao OntoloBridge, o que permite que os usuários da comunidade sugiram acréscimos à ontologia pública. Preencha o modelo abaixo para enviar uma solicitação de termo diretamente ao gestor da ontologia.</p>
+          <blockquote>
+            <p>Rótulo do termo (obrigatório)<br>Nome sugerido para o termo. Se um termo puder ser descrito por mais de um sinônimo, informe aqui apenas o nome preferido.</p>
+          </blockquote>
+          <blockquote>
+            <p>Descrição do termo (obrigatório)<br>Uma breve definição, descrição ou uso do termo sugerido. Sinônimos ou termos adicionais podem ser listados nesta seção.</p>
+          </blockquote>
+          <blockquote>
+            <p>Superclasse (obrigatório)<br>O termo pai do termo sugerido. O termo pai deve ser uma entrada existente na ontologia atual. A superclasse pode ser selecionada diretamente na árvore de classes.</p>
+          </blockquote>
+          <blockquote>
+            <p>Referências (opcional)<br>Forneça evidências de que o termo solicitado existe, como IDs de artigos ou links para outros recursos que descrevam o termo.</p>
+          </blockquote>
+          <blockquote>
+            <p>Justificativa (opcional)<br>Forneça aqui qualquer informação adicional sobre o termo solicitado.</p>
+          </blockquote>
+    request_terms_instructions: |-
+      O texto abaixo é exibido ao usuário como instruções sobre como solicitar novos termos para sua ontologia.
+      Você pode alterar este texto para a ontologia %{acronym} clicando em qualquer lugar do texto existente para abrir a caixa de diálogo de edição.
+      Clique em 'Enviar alterações' para salvar ou em 'Cancelar' para descartar suas alterações.
+    submit_changes: Enviar alterações
+    use_jump_to: Use o "Jump To" para encontrar uma classe e exibir detalhes, visualização, notas e mapeamentos
+    visualization: Visualização
+  cookies_modal:
+    accept_button: Aceitar
+    paragraph1: O %{portal} usa cookies para ajudar você a navegar com eficiência e para medição de audiência. Você encontrará informações detalhadas sobre todos os cookies no link "Política de privacidade"
+    paragraph2: Os cookies são funcionais e não opcionais. Ao permanecer no %{portal}, você reconhece que essas informações foram fornecidas a você.
+    privacy_link: Política de privacidade
+    privacy_policy_anchor: "#h-privacy-policy"
+    title: Gerenciar o consentimento de cookies
+  date:
+    formats:
+      month_day_year: "%-d %b %Y"
+      monthfull_day_year: "%-d de %B de %Y"
+      year_month_day_concise: "%d/%m/%Y"
+  definitions:
+    raw_data: Mostrar a origem, as datas e os dados brutos desta definição
+  errors:
+    error_message: Lamentamos, mas algo deu errado.
+    go_home_button: Ir para o início
+    not_found_page: Página não encontrada
+    notification_error: Fomos notificados sobre este erro.
+    send_feedback_button: Enviar um comentário
+  fair_score:
+    fairness_unreachable_warning: Serviço de avaliação de FAIRness inacessível
+    foops_unreachable_warning: Avaliação de FAIRness indisponível para esta ontologia
+    foops_no_assessment_warning: Não foi possível avaliar a FAIRness desta ontologia.
+    foops_no_file_hint: Esta ontologia precisaria de um arquivo para download para permitir a avaliação.
+    foops_description: 'Pontuação de avaliação de FAIRness calculada com a ferramenta FOOPS! (Ontology Pitfall Scanner for FAIR) a partir do arquivo carregado no portal. Mais detalhes aqui: https://foops.linkeddata.es/'
+    description: 'A pontuação FAIR avalia o quanto esta ontologia segue os princípios FAIR (Findable, Accessible, Interoperable, Reusable — Localizável, Acessível, Interoperável, Reutilizável). Duas avaliações complementares estão disponíveis: O''FAIRe e FOOPS!'
+    go_to_api: Ir para a API
+    metadata_properties: As propriedades de metadados listadas a seguir foram extraídas do %{mod_link}.
+    mod_link: MOD1.4
+    not_found: não encontrado
+    'null': 'null'
+    ontology_repository: Este repositório de ontologias implementa o %{mod_link}, mas não codifica necessariamente os metadados com as mesmas propriedades (%{submission_link}).
+    see_metadata_used_properties: Ver as propriedades de metadados utilizadas
+    see_possible_credits: Ver os créditos possíveis
+    see_the_used_properties: ver as propriedades utilizadas
+    view_fair_scores_definitions: 'Pontuação de avaliação de FAIRness calculada com a metodologia O''FAIRe (Ontology FAIRness Evaluator) a partir do registro de metadados local. Mais detalhes aqui: https://github.com/agroportal/fairness'
+  federation:
+    check_status: Verificando a disponibilidade de %{portal}
+    not_responding: não está respondendo.
+    results_from_external_portals: Resultados de portais externos
+  feedback_mail:
+    email: 'E-mail: %{email}'
+    feedback: Comentário
+    location: 'Localização: %{location}'
+    name: 'Nome: %{name}'
+    tags: Tags
+  hide_advanced_options: Ocultar opções avançadas
+  home:
+    account_title: Informações da conta
+    agroportal_figures: "%{site} em números"
+    average: Média
+    benefit1: Descubra novas perspectivas e conhecimentos explorando outras ontologias ou artefatos semânticos do repositório.
+    benefit2: Contribua para o compartilhamento de conhecimento e a interoperabilidade semântica no seu domínio.
+    benefit3: Mapeie sua ontologia com outras ontologias relevantes do domínio e colabore com outros usuários.
+    benefit4: Receba comentários e sugestões de outros usuários que podem usar e comentar sua ontologia.
+    benefit5: Descreva com precisão sua ontologia com metadados relevantes e obtenha uma pontuação FAIR para ela.
+    bug: Bug
+    classes: Classes
+    discover_ontologies_button: Descobrir ontologias
+    fair_details: Ver detalhes
+    fairness: Pontuação FAIR
+    feedback:
+      bug: Bug
+      email: E-mail
+      error_on_form: Erros no formulário
+      feedback: Comentários
+      feedback_complete:
+        message: Obrigado por dedicar seu tempo para compartilhar seus comentários conosco. Nossa equipe de suporte analisará sua mensagem e responderá o mais rápido possível. Valorizamos sua opinião e agradecemos sua ajuda para melhorar nossos serviços. Obrigado pelo seu apoio!
+        title: Comentário enviado com sucesso
+      feedback_hi_text: Olá
+      feedback_info_text: você pode usar o formulário abaixo ou nos enviar um e-mail diretamente para
+      feedback_info_text_rest: ou abrir uma issue no GitHub aqui
+      leave_your_feedback: Deixe seu comentário
+      name: Nome
+      ontology_submissions_request: Solicitação de submissão de ontologia
+      optional: "(opcional)"
+      proposition: Proposta
+      proposition_url_page: URL da página com erro/proposta
+      question: Pergunta
+      send: Enviar
+      tags: Tags
+    fill_text: Preencha com o texto correspondente à imagem fornecida
+    get_annotations: Obter anotações
+    get_recommendations: Obter recomendações
+    go_to_api: Ir para a API
+    include_comment: Inclua seu comentário
+    include_email: Inclua seu e-mail
+    include_name: Inclua seu nome
+    index:
+      agents_tooltip: Os 5 agentes com maior uso em ontologias
+      tagline: O lar das ontologias e artefatos semânticos em agroalimentação e domínios relacionados.
+      title: Bem-vindo ao %{site}
+      welcome: Bem-vindo ao %{site},
+    individuals: Indivíduos
+    info_tooltip_text: 'Você está vendo as pontuações médias de todas as ontologias públicas do AgroPortal. As pontuações FAIR são calculadas com a metodologia O''FAIRe. Mais detalhes aqui: https://github.com/agroportal/fairness'
+    mappings: Mapeamentos
+    max: Máx.
+    min: Mín.
+    notice_feedback: O comentário foi enviado
+    ontologies: Ontologias
+    ontology_submissions_request: Solicitação de submissão de ontologia
+    ontology_upload: Deseja compartilhar uma ontologia?
+    ontology_upload_benefits: 'Ao enviar e compartilhar sua ontologia no %{site}, você pode:'
+    ontology_upload_button: Submeter ontologia
+    ontology_upload_desc: Enviar uma ontologia ou outro artefato semântico (vocabulário, terminologia, tesauro, ...) é uma forma de compartilhar seu conhecimento com outras pessoas.
+    ontoportal_description: A OntoPortal Alliance %{ontoportal_link} é um consórcio de equipes de pesquisa e de infraestrutura dedicado a promover o desenvolvimento de repositórios de ontologias e catálogos de artefatos semânticos baseados no software OntoPortal %{github_link}, aberto e desenvolvido colaborativamente. A seguir estão os repositórios públicos e abertos atuais construídos com a tecnologia mantida pela Alliance.
+    ontoportal_instances: Outras instâncias do OntoPortal
+    paste_text_prompt: Digite um parágrafo de texto ou algumas palavras-chave...
+    projects: Projetos
+    properties: Propriedades
+    proposition: Proposta
+    question: Pergunta
+    recommender_annotator: Recomendador e Anotador
+    see_details: Ver detalhes
+    slices_description: As slices permitem que os usuários interajam (pela API ou pela interface) apenas com um subconjunto de ontologias do AgroPortal. Ao navegar em uma slice, todos os recursos do portal ficam restritos ao subconjunto escolhido, permitindo que os usuários se concentrem em seus casos de uso específicos. No AgroPortal, slices e grupos são sincronizados, de modo que cada grupo tem uma slice correspondente que exibe apenas as ontologias desse grupo.
+    suggest_slice: Sugerir um novo grupo/slice
+    support_and_collaborations: Apoio e colaborações
+    twitter_news: Notícias
+    users: Usuários
+    agents: Agentes
+    view_full_site: Ver o site completo
+    viewing_slice: 'Visualizando a slice:'
+  instances:
+    id: ID
+    label: Rótulo
+    type: Tipo
+  label_xl:
+    error_valid_label_xl: 'Erro: você deve fornecer um id de label_xl válido'
+  landscape:
+    as_contact_count: "%{count} como contato"
+    as_contributor_count: "%{count} como contribuidor"
+    as_creator_count: "%{count} como criador"
+    as_curator_count: "%{count} como curador"
+    average: Média
+    average_child_count: Número médio de filhos
+    average_metrics: Métricas médias
+    category: categoria
+    classes: Número de classes
+    classes_with_more_than_25_children: Classes com mais de 25 filhos
+    classes_with_no_definition: Classes sem definição
+    classes_with_one_child: Classes com um filho
+    contributions: 'Contribuições: %{title}'
+    endorsed_ontologies: Endossou %{count} ontologias
+    fairness_interface_details: Veja os detalhes de cada ontologia nas páginas de resumo da ontologia
+    fairness_interface_hover_instruction: passe o mouse sobre um princípio para ver os detalhes
+    fairness_interface_introduction: Como uma ontologia ou um grupo respondeu com sucesso às perguntas de avaliação de FAIRness do O’FAIRe
+    filter_network: Filtrar a rede
+    funded_ontologies: financiou %{count} ontologias
+    funding_endorsing_organizations: Organizações que mais financiam e endossam ontologias
+    group: grupo
+    groups_and_categories: Grupos e categorias
+    individuals: Número de indivíduos
+    intro: Visualize o panorama de todas as ontologias do %{site} por meio da agregação de metadados.
+    max_child_count: Número máximo de filhos
+    max_depth: Profundidade máxima
+    more_properties_charts: Mais gráficos de propriedades
+    most_active_ontologies: Ontologias mais ativas
+    most_active_organizations: Organizações mais ativas
+    most_active_people: Pessoas mais ativas
+    most_active_people_as_reviewer: Contas de usuário mais ativas
+    most_mentioned_people: Pessoas mais mencionadas como contato, criador, contribuidor ou curador
+    most_mentioned_people_as_reviewer: Contas de usuário que publicaram notas, avaliações e projetos
+    notes_count: "%{count} notas"
+    number_of_ontologies: Número de ontologias
+    number_of_ontologies_in_catalog: Número de ontologias neste catálogo
+    number_of_ontologies_of_formality_level: Número de ontologias deste nível de formalidade
+    number_of_ontologies_of_type: Número de ontologias deste tipo de ontologia
+    number_of_ontologies_using_format: Número de ontologias que usam este formato
+    number_of_ontologies_with_class_count_in_range: Número de ontologias com um número de classes neste intervalo
+    number_of_xioms_triples: Número de axiomas (triplas)
+    ontologies_activity_on: Atividade das ontologias
+    ontologies_by: Ontologias por %{type}
+    ontologies_contributors: Contribuidores para o desenvolvimento de ontologias
+    ontologies_count_by_catalog: Número de ontologias em cada catálogo de artefatos semânticos
+    ontologies_formats: Linguagem de representação
+    ontologies_languages: Idiomas naturais
+    ontologies_licenses: Licenças
+    ontologies_properties: Propriedades das ontologias
+    ontologies_with_notes_reviews_projects: Ontologias com notas, avaliações e projetos
+    ontology_fairness_evaluator: Avaliador de FAIRness de ontologias (O’FAIRe)
+    ontology_formality_levels: Níveis de formalidade
+    ontology_properties_pie_charts: Gráficos de pizza relacionados às propriedades de descrição de objetos (isto é, propriedades de metadados usadas para descrever os objetos da ontologia).
+    ontology_relations_network: Rede de relações entre ontologias
+    ontology_tools: Ferramentas mais usadas para construir ontologias
+    owl_ontology_author_uris: Propriedades usadas para especificar o autor dos objetos
+    owl_ontology_definition_uris: Propriedades usadas para especificar a definição dos objetos
+    owl_ontology_preflabel_uris: Propriedades usadas para especificar o rótulo preferido dos objetos
+    owl_ontology_synonym_uris: Propriedades usadas para especificar os sinônimos dos objetos
+    projects_count: "%{count} projetos"
+    properties: Número de propriedades
+    properties_usage_proportion: Gráficos de pizza relacionados aos valores mais frequentes de certas propriedades de metadados
+    properties_use: Uso de propriedades
+    published_ontologies: publicou %{count} ontologias
+    relations_between_stored_ontologies: Conjunto de relações entre as ontologias do %{site}, conforme registradas nos metadados. As ontologias em verde estão armazenadas no repositório, enquanto as em azul são recursos externos.
+    reviews_count: "%{count} avaliações"
+    size: tamanho
+    title: Panorama
+  language:
+    content_language_help_text_1: Indique o idioma em que o conteúdo deste recurso será exibido.
+    content_language_help_text_2: Os idiomas disponíveis são definidos pelo administrador do recurso.
+    portal_language_help_text: Indique o idioma em que as interfaces devem aparecer
+    search_language_help_text: Indique o idioma em que a pesquisa será feita, restringindo os resultados a termos nesse idioma
+    translation_not_available: Tradução para %{language} não disponível
+  layout:
+    footer:
+      about: Sobre
+      about_us: Quem somos
+      acknowledgments: Agradecimentos
+      agreements: Aspectos legais
+      agro_documentation: Documentação do AgroPortal
+      api: API
+      cite_us: Cite-nos
+      contact_us: Fale conosco
+      documentation: Documentação
+      issues_and_requests: Problemas e solicitações
+      legal_notices: Avisos legais
+      legal_notices_anchor: "#h-legal-notice"
+      ontoportal: OntoPortal
+      privacy_policy: Política de privacidade
+      privacy_policy_anchor: "#h-privacy-policy"
+      products: Produtos
+      projects: D2KAB
+      release_notes: Notas de versão
+      sparql: SPARQL
+      support: Suporte
+      team: Equipe
+      terms: Termos e condições
+      terms_anchor: "#h-agroportal-terms-and-conditions-english"
+      tools: Ferramentas
+      wiki: Wiki
+    header:
+      account_setting: Configurações da conta
+      annotator: Anotador
+      user_ontologies: Minhas ontologias
+      browse: Navegar
+      cite_us: Cite-nos
+      documentation: Documentação
+      help: Ajuda
+      landscape: Panorama
+      login: Entrar
+      logout: Sair
+      mappings: Mapeamentos
+      publications: Publicações
+      recommender: Recomendador
+      release_notes: Notas de versão
+      search_prompt: Pesquisar no %{portal_name} ...
+      submit_feedback: Enviar comentário
+      support: Suporte
+      agents: Agentes
+      sparql_editor: Editor SPARQL
+      mcp_server: Servidor MCP
+      explore: Explorar
+    notices:
+      at: em
+      slice: Slice
+      visit_the_site: visite o site completo
+  login:
+    admin_logged_out: "<b>%{old_user}</b> desconectado, de volta a <b>%{user}</b>"
+    authentication_failed: Falha na autenticação com %{provider}
+    back_home_button: Voltar ao início
+    custom_ontology_set: A exibição agora se baseia no seu <a href='/account#custom_ontology_set'>conjunto personalizado de ontologias</a>.
+    email: E-mail
+    email_address_associated: Informe o endereço de e-mail associado à sua conta e enviaremos um e-mail com instruções para redefinir sua senha.
+    email_placeholder: Informe o e-mail
+    enter_email: Informe seu nome de usuário
+    enter_password: Informe sua senha
+    error_account_name: Informe um nome de conta
+    error_password: Informe uma senha
+    forgot_password: Esqueceu a senha?
+    invalid_account_combination: Combinação de nome de conta e senha inválida
+    invalid_login: Erros no formulário
+    login_with_provider: Entrar com %{provider}
+    no_account: Não tem uma conta?
+    password: Senha
+    private_ontology: Esta ontologia é privada. Faça login.
+    recover_password: Recuperar senha
+    register: Cadastrar-se
+    reset_password_again: ". Redefina sua senha novamente."
+    reset_password_message: Um e-mail de redefinição de senha foi enviado para o seu endereço de e-mail; siga as instruções para redefinir sua senha.
+    send_instructions: Enviar instruções
+    title: Entrar
+    try_again_notice: ". Tente novamente."
+    user: Usuário
+    user_logged_out: Você saiu com sucesso
+    username_or_email: Nome de usuário
+    welcome: Bem-vindo(a) <b>
+  mappings:
+    all: Todos
+    bubble_view_legend:
+      bubble_size: 'Tamanho da bolha:'
+      bubble_size_desc: O número total de mapeamentos com todas as outras ontologias.
+      color_degree: 'Intensidade da cor:'
+      color_degree_desc: O número de mapeamentos com a ontologia selecionada.
+      less_mappings: Menos mapeamentos
+      more_mappings: Mais mapeamentos
+      selected_bubble: A bolha selecionada.
+      yellow_bubble: 'Bolha amarela:'
+    bulk_loader:
+      loaded_mappings:
+        actions: Ações
+        id: Id
+        mappings_created: "%{size} mapeamentos criados com sucesso"
+        properties: Propriedades
+        relation: Relação
+        see_other_properties: Ver outras propriedades
+        source: Origem
+        target: Destino
+      loader:
+        example_of_valid_file: Ver um exemplo de arquivo válido
+        save: Salvar
+    count:
+      mappings: Mapeamentos
+      no_mappings: Não há mapeamentos de ou para esta ontologia
+      ontology: Ontologia
+    create_new_mapping: Criar novo mapeamento
+    description: Tenha uma visão geral dos mapeamentos na visualização em bolhas, localize com eficiência uma ontologia específica na visualização em tabela ou envie seus próprios mapeamentos.
+    error_of_source_and_target: As classes ou conceitos de origem e de destino devem ser especificados
+    external_mappings: Mapeamentos externos (%{number_with_delimiter})
+    filter_bubbles: Filtrar bolhas
+    filter_ontologies: Filtrar ontologias na visualização em bolhas
+    find_mappings: Encontrar os mapeamentos de uma classe/conceito
+    form:
+      contact_info: Informações de contato
+      mapping_comment: Comentário
+      mapping_name: Descrição do mapeamento (nome)
+      mapping_relation: Tipo de relação do mapeamento
+      mapping_source_name: Nome da origem (id do conjunto de mapeamentos)
+      save: Salvar
+      source_class: Classe de origem
+    interportal_mappings: Mapeamentos entre portais - %{acronym} (%{number_with_delimiter})
+    intro: Encontre todos os mapeamentos de uma ontologia
+    loading_mappings: Carregando mapeamentos...
+    mapping_created: Mapeamento criado
+    mapping_deleted: "%{map_id} excluído com sucesso"
+    mapping_issue: 'Problema no mapeamento ''%{mapping}'': %{message}'
+    mapping_not_found: Mapeamento %{id} não encontrado
+    mapping_table:
+      actions: Ações
+      mapping_to: Mapeamento para
+      no_mappings: Não há mapeamentos para esta classe ou conceito no momento.
+      relations: Relações
+      source: Origem
+      type: Tipo
+    mapping_type_selector:
+      class: Classe
+      class_uri_placeholder: Informe a URI da classe
+      details: Detalhes
+      external: Externo
+      internal: Interno
+      interportal: Entre portais
+      mapping_type: Tipo de mapeamento
+      ontology_acronym: Ontologia (sigla)
+      ontology_acronym_placeholder: Informe a sigla da ontologia
+      ontology_uri_placeholder: Informe a URI da ontologia
+      target_class: Classe de destino
+    mapping_updated: Mapeamento atualizado
+    no_mappings_available: Nenhum mapeamento disponível
+    select_ontologies_list: Selecionar ontologias
+    show:
+      no_mappings_found: Nenhum mapeamento encontrado
+    show_line:
+      delete_button: Excluir
+      edit_mapping: Editar o mapeamento de %{preflabel}
+      edit_modal: Editar
+      turbo_confirm: Tem certeza?
+    tabs:
+      bubble_view: Visualização em bolhas
+      table_view: Visualização em tabela
+      upload_mappings: Enviar mapeamentos
+    test_bulk_load: Estes são os mapeamentos gerados para testar o carregamento em lote
+    title: Mapeamentos
+    types_description:
+      cui: Criado entre 2 conceitos que têm o mesmo CUI (Concept Unique Identifier)
+      loom: Mapeamentos lexicais criados entre 2 conceitos com rótulos (nome preferido) muito semelhantes
+      rest: Um mapeamento adicionado por um usuário pela API REST (ou pela interface, que chama a API para criá-lo)
+      same_uri: Criado entre 2 conceitos com a mesma URI.
+      skos: 'Mapeamentos baseados em relações SKOS (ex.: skos:exactMatch ou skos:closeMatch)'
+    upload_mappings: Enviar mapeamentos
+  no_result_was_found: Nenhum resultado foi encontrado
+  mcp:
+    title: Servidor MCP
+    description: Faça perguntas ao %{portal} em linguagem natural a partir do seu assistente de IA. Ele responde consultando o endpoint SPARQL em tempo real.
+    url:
+      title: URL do servidor
+      note: Transporte Streamable HTTP. Não é necessária conta nem chave de API.
+    approach:
+      title: 'A abordagem: MCP sobre SPARQL'
+      intro: 'O Model Context Protocol (MCP) permite que um assistente de IA chame ferramentas em um servidor. Este servidor dá ao assistente acesso somente leitura ao endpoint SPARQL do %{portal}: ele mesmo escreve as consultas e responde com base nos dados atuais, e não no que memorizou.'
+      flow:
+        assistant: Seu assistente de IA
+        assistant_detail: Escreve SPARQL, lê as orientações, tenta de novo
+        server: Servidor MCP
+        server_detail: Ficha do esquema, busca de ontologias, salvaguardas
+        endpoint: Endpoint SPARQL
+        endpoint_detail: Dados do %{portal} em tempo real
+      pitfalls: 'É fácil errar em SPARQL no %{portal}: campos que parecem Dublin Core aqui são OMV, os metadados ficam divididos em grafos nomeados, e uma consulta no grafo errado retorna zero linhas sem erro. Por isso, o servidor faz mais do que repassar consultas. Ele fornece ao assistente:'
+      aids:
+        schema_card: 'Uma ficha do esquema: cada grafo de metadados com todos os seus predicados, a organização dos grafos e padrões de consulta comprovados.'
+        grounding: Busca de ontologias, para que um nome ou sigla leve ao IRI real e ao conteúdo atual em vez de um palpite.
+        guardrails: Execução protegida. Escritas são recusadas, o tamanho dos resultados é limitado, e cada falha ou resultado vazio volta com orientações sobre como corrigir a consulta.
+      not_rag: 'Por que não recuperação aumentada (RAG)? Os dados aqui são altamente estruturados: registros tipados em grafos nomeados, ligados por um conjunto fixo de predicados. As perguntas sobre eles são respondidas com junções, filtros e contagens exatas, que o SPARQL calcula e a busca por similaridade não consegue. E o vocabulário relevante, cerca de 200 predicados em 13 grafos, cabe no contexto do assistente: recuperar algo que já cabe só pode perder o predicado necessário. Os erros que realmente acontecem (predicados inventados, grafo errado, consultas caras demais para o endpoint) são corrigidos com uma lista completa de predicados, a busca de ontologias, salvaguardas e um ciclo de correção.'
+    tools:
+      title: Ferramentas
+      get_schema_card: Cada grafo de metadados com seus predicados e contagens de uso, a organização dos grafos, as categorias, os grupos e padrões de consulta comprovados.
+      resolve_ontology: Um nome ou sigla de ontologia → seu IRI e o grafo nomeado que contém seu conteúdo atual.
+      run_sparql: Execução protegida, somente leitura. Retorna as linhas, ou uma falha com orientações de correção.
+      list_terms: As categorias temáticas ou os grupos, com seus IRIs.
+    privacy: Cada chamada de ferramenta, incluindo a consulta, é registrada para melhorar o serviço. Nenhum endereço IP ou conta é registrado.
+    setup:
+      title: Configuração
+      intro: Adicione a URL do servidor ao seu cliente MCP. Clientes que carregam os servidores na inicialização precisam ser reiniciados.
+      clients:
+        claude_code: Claude Code
+        opencode: opencode
+        vscode: VS Code, em .vscode/mcp.json
+        claude_app: Claude (aplicativos web e desktop)
+        other: Outros clientes
+      claude_app_steps: Configurações → Conectores → Adicionar conector personalizado e, em seguida, cole a URL do servidor.
+      other_steps: Qualquer cliente compatível com o transporte Streamable HTTP funciona. Use a URL do servidor, sem autenticação.
+    examples:
+      title: Perguntas para experimentar
+      intro: Cada uma aborda um erro que os assistentes de IA costumam cometer no %{portal}.
+      groups:
+        size: Tamanho e versão atual
+        catalogue: Categorias, grupos e licenças
+        people: Pessoas e organizações
+        links: Projetos
+        content: Conteúdo
+        missing: Dados ausentes e versões com falha
+      plants_classes:
+        question: No %{portal}, quais são as 5 ontologias da categoria Plants com mais classes, contando apenas a versão atual delas?
+        note: Os tamanhos ficam no grafo Metrics, não em omv:numberOfClasses. Só a versão atual conta, e os valores das métricas devem ser ordenados como números.
+      largest_in_group:
+        question: No %{portal}, qual é a maior ontologia do grupo INRAE e quantas propriedades ela tem?
+        note: Relaciona um grupo aos tamanhos e pede um tamanho diferente do número de classes.
+      soil_inrae:
+        question: No %{portal}, quais ontologias da categoria Soil também pertencem ao grupo INRAE?
+        note: 'Uma categoria e um grupo no mesmo registro: dois vocabulários de IRIs, ligados por dois predicados diferentes.'
+      wheat_licenses:
+        question: No %{portal}, quais ontologias do grupo Wheat Data Interoperability estão sob a licença CC BY 4.0?
+        note: 'A licença fica na versão atual, escrita como IRI de duas formas (http e https): uma correspondência exata encontra só a metade.'
+      ror_organizations:
+        question: No %{portal}, quais organizações estão ligadas ao maior número de ontologias e quais são seus identificadores ROR?
+        note: Organizações versus pessoas, criadores versus contribuidores.
+      shared_projects:
+        question: No %{portal}, quais projetos usam ao mesmo tempo o AGROVOC e uma ontologia do grupo Crop Ontology?
+        note: Os projetos apontam para as ontologias, e não o contrário, e é preciso uma junção dupla.
+      maize_labels:
+        question: No %{portal}, quais são os rótulos em francês e em espanhol do conceito AGROVOC "maize"?
+        note: Lê o conteúdo da própria ontologia e suas etiquetas de idioma.
+      crushing_definition:
+        question: Sur %{portal}, quel terme désigne « l'action de réduire en fragments plus petits par pression ou chocs » ?
+        note: Uma busca pelo significado, em francês. A definição exata existe, então uma paráfrase é a resposta errada.
+      milling_narrower:
+        question: No %{portal}, quais conceitos são mais específicos que "milling" no tesauro do INRAE?
+        note: '"milling" é apenas um rótulo alternativo de broyage, então uma busca nos rótulos preferidos não encontra nada. Depois, um passo para baixo na hierarquia, não para cima.'
+      air_temperature_variables:
+        question: No %{portal}, encontre 10 variáveis que descrevam a temperatura do ar, indicando a ontologia de origem de cada variável.
+        note: 'Uma busca por rótulo no conteúdo de todas as ontologias. Termos importados também aparecem em cada ontologia que os importa: a temperatura do ar do SAREF4AGRI está em quatro, mas só o SAREF4AGRI a define.'
+      missing_license:
+        question: No %{portal}, quais ontologias não têm licença na versão atual?
+        note: Um campo ausente, sem aproveitar a licença de uma versão arquivada.
+      failed_parse:
+        question: No %{portal}, quais ontologias têm uma versão cujo processamento falhou?
+        note: O status da versão, que os padrões de consulta comprovados quase não cobrem.
+  notes:
+    change_property_value_proposal: Proposta de alteração de valor de propriedade
+    comment: Comentário
+    filter_hide_archived: Ocultar arquivadas
+    new_class_proposal: Proposta de nova classe/conceito
+    new_comment:
+      comment: Comentário
+      save: Salvar
+      subject: Assunto
+    new_comment_added: Novo comentário adicionado com sucesso
+    new_proposal:
+      class_id: ID da classe
+      definition: Definição
+      label: Rótulo
+      new_target: Novo destino
+      new_value: Novo valor
+      old_target: Destino anterior
+      old_value: Valor anterior
+      parent: Pai
+      property_id: ID da propriedade
+      reason_for_change: Motivo da alteração
+      relationship_type: Tipo de relação
+      save: salvar
+      synonym: Sinônimo
+    new_relationship_proposal: Proposta de nova relação
+    no_notes: Nenhuma nota para exibir
+    note_deleted_successfully: A nota %{note_id} foi excluída com sucesso
+    note_line:
+      alert_text: Tem certeza de que deseja excluir a nota <span style='color:red;font-weight:bold;'> ''%{subject}''</span> criada por <span style='color:red;font-weight:bold;'>%{creator}</span>?<br/><b>Esta ação NÃO PODE ser desfeita!!!</b>
+      archived: arquivada
+      comment: Comentário
+      delete: Excluir
+    note_not_found: A nota %{note_id} não foi encontrada no sistema
+    reply:
+      about_note_decorator: sobre %{note_decorator}
+      cancel: Cancelar
+      comment: Comentário
+      save: salvar
+    thread:
+      submitted_by: enviado por
+  ontolobridge:
+    error_saving_new_term_instructions: Não foi possível salvar as instruções de novo termo para %{acronym} devido a um erro no servidor
+    new_term_instructions_saved: Instruções de solicitação de novo termo para %{acronym} salvas
+    problem_of_creating_new_term: 'Problema ao criar um novo termo %{endpoint}: %{class} - %{message}'
+  ontologies:
+    access_rights_information: Informações adicionais sobre licença e direitos de acesso
+    admin:
+      title: Administração
+      sections:
+        general: Geral
+        object_description: Propriedades de descrição de objetos
+        oops: Relatório de qualidade
+      oops:
+        title: Relatório de qualidade (OOPS!)
+        description: 'Armadilhas de modelagem detectadas com o OOPS! (OntOlogy Pitfall Scanner!), desenvolvido pelo Ontology Engineering Group (UPM), no arquivo carregado no portal. Mais detalhes aqui: https://github.com/oeg-upm/OOPS'
+        unavailable: Nenhum relatório OOPS! foi gerado para esta ontologia.
+        summary: "%{total} armadilhas encontradas: %{critical} críticas, %{important} importantes, %{minor} menores."
+        code: Código
+        pitfall: Armadilha
+        importance: Importância
+        affected: Elementos afetados
+      object_description:
+        save: Salvar
+        saved: Propriedades de descrição de objetos de %{acronym} salvas.
+        error: Não foi possível salvar as propriedades de descrição de objetos de %{acronym}.
+        no_submission: "%{acronym} ainda não tem submissão."
+      submissions:
+        title: Submissões
+        table:
+          select: Selecionar
+          submission_id: ID da submissão
+          status: Status
+          actions: Ações
+        delete: Excluir
+        confirm_delete: Tem certeza de que deseja excluir a submissão %{submission_id}?
+        delete_selected: Excluir selecionadas
+        confirm_delete_selected: Tem certeza de que deseja excluir as submissões selecionadas?
+        submission_deleted: Submissão %{submission_id} excluída
+        submissions_deleted: 'Submissões na fila para exclusão: %{submission_ids}'
+        error_deleting_submissions: 'Erro ao excluir as submissões: %{message}'
+        loading: Carregando submissões...
+        processing:
+          title: Submissão %{id}
+          states:
+            ready: Pronta
+            failed: Com falha
+            failed_at: Falha na etapa %{stage}
+            archived: Arquivada
+            not_parsed: Não analisada
+          summaries:
+            ready: 'O arquivo foi analisado: a ontologia pode ser navegada.'
+            failed: O processamento falhou antes da análise do arquivo.
+            partly_failed: O arquivo foi analisado, mas uma etapa posterior do processamento falhou.
+            archived: Uma submissão mais recente substituiu esta. Seus dados foram excluídos; apenas o arquivo foi mantido.
+            not_parsed: 'O arquivo não foi analisado: o processamento ainda não foi executado ou foi interrompido.'
+          stages:
+            parse: Análise
+            index: Indexação
+            metrics: Métricas
+            annotator: Anotador
+            diff: Diff
+            fair: FAIR
+            other: Outros
+          outcomes:
+            done: Concluído
+            failed: Com falha
+            not_run: Não executado
+          steps:
+            uploaded: O arquivo da ontologia foi recebido.
+            tdv5: O arquivo XLSX é verificado em relação ao modelo TDv5 da Crop Ontology.
+            rdf: O arquivo é analisado e carregado no triplestore.
+            rdf_labels: Um rótulo é gerado para cada classe que não tem nenhum.
+            obsolete: As classes descontinuadas são marcadas como obsoletas.
+            indexed: Os termos são indexados para a pesquisa.
+            indexed_properties: As propriedades são indexadas para a pesquisa.
+            indexed_all_data: Todos os dados, cada tripla, são indexados para a pesquisa.
+            metrics: Classes, propriedades, indivíduos e profundidade da hierarquia são medidos.
+            annotator: Os termos são adicionados ao dicionário do Anotador.
+            diff: As alterações desde a submissão anterior são calculadas.
+            fairness_foops: A ontologia é avaliada com o FOOPS!
+      log:
+        title: Log de erros da última submissão
+        loading: Carregando log...
+        no_log: Nenhum log disponível.
+        no_errors: O log de processamento da última submissão da ontologia %{acronym} não contém erros.
+        download: Baixar o log
+        parse_error: 'Erro ao analisar o log: %{message}'
+      danger_zone:
+        title: Zona de perigo
+      administrators:
+        title: Gerenciar os administradores desta ontologia
+        description: Os administradores podem ver e modificar seus metadados, mesmo quando ela é privada.
+        manage: Gerenciar administradores
+        modal_title: Administradores de %{acronym}
+        picker: Administradores
+        save: Salvar
+        saved: Administradores de %{acronym} salvos.
+        none: "%{acronym} precisa de pelo menos um administrador."
+        error: Não foi possível salvar os administradores de %{acronym}.
+      visibility:
+        title: Alterar a visibilidade da ontologia
+        change: Alterar visibilidade
+        current:
+          public: Esta ontologia é pública no momento.
+          private: 'Esta ontologia é privada no momento: apenas seus administradores e as contas autorizadas podem vê-la.'
+        to:
+          public: Tornar pública
+          private: Tornar privada
+        confirm:
+          public: Tornar %{acronym} pública? Todos poderão vê-la.
+          private: Tornar %{acronym} privada? Apenas seus administradores e as contas autorizadas poderão vê-la.
+        changed:
+          public: "%{acronym} agora é pública."
+          private: "%{acronym} agora é privada."
+        error: Não foi possível alterar a visibilidade de %{acronym}.
+        accounts:
+          list: 'Contas autorizadas: %{accounts}.'
+          none: Nenhuma conta é autorizada além dos administradores.
+      ontology:
+        title: Excluir esta ontologia
+        restricted: A exclusão de uma ontologia é restrita aos administradores do portal. Entre em contato com o suporte.
+    add_new_submission: Adicionar nova submissão
+    admin_links: Links de administração
+    administrator: 'Administrador:'
+    allow_users: Permitir que os usuários vejam apenas os metadados da sua ontologia (Resumo).
+    browser:
+      admin_welcome: Bem-vindo, administrador; esta cor indica recursos exclusivos para administradores
+      search_placeholder: 'Filtrar ontologias, ex.: AGROVOC, planta'
+      show_my_ontologies: Mostrar apenas minhas ontologias
+      show_ontology_views: Mostrar visões de ontologias
+      show_public_ontology: Mostrar apenas ontologias públicas
+      show_private_ontology: Mostrar apenas ontologias privadas
+      show_retired_ontologies: Mostrar apenas ontologias descontinuadas
+    user_ontologies:
+      no_ontology_found: |-
+        Pronto para contribuir?
+         Submeta sua primeira ontologia e comece a montar sua coleção.
+    taxonomy_information_tooltip: Veja mais informações sobre %{taxonomy_type} em
+    categories: Categorias
+    change_notes: Notas de alteração
+    collapse_all: Recolher tudo
+    collecting_data: Ainda estamos coletando dados para %{acronym}
+    collecting_data_message: Ainda estamos coletando dados para %{acronym}
+    concepts_browsers:
+      collection_view: Visualização por coleções
+      date_view: Visualização por datas
+      filter: Filtrar
+      hierarchy_view: Visualização hierárquica
+      label_jump: 'Ir para:'
+      missing_roots: Raízes ausentes para %{acronym} (skos:topConceptOf)
+      placeholder_jump: Ir para
+      select_collection: Selecione uma coleção para exibir
+      select_scheme: Selecione um esquema para exibir
+    contact_support: Contatar o suporte
+    contact_support_at: 'Se tiver dúvidas ou problemas, envie um e-mail para a equipe de suporte do %{site} em:'
+    create_new_project: Criar novo projeto
+    create_new_view: Criar nova visão
+    create_new_view_submission: Criar nova submissão de visão
+    created_by: 'Criado por:'
+    date_of_original_creation: Data de criação original
+    dates_and_contacts: Datas e contatos
+    definition: 'Definição:'
+    description: 'Descrição:'
+    details: Detalhes
+    downloads: Downloads
+    edit_available_languages: Clique aqui para editar os idiomas disponíveis
+    edit_link: Editar
+    edit_metadata: Editar metadados
+    edit_natural_languages: Editar os idiomas naturais de %{acronym}
+    expand_all: Expandir tudo
+    exploring_and_searching: 'em nossa lista de ontologias, mas não podem explorá-la nem pesquisá-la. Para permitir a exploração e a pesquisa, envie uma versão completa da sua ontologia.
+
+      '
+    fairness_assessment_questions_ofaire: Perguntas de avaliação de FAIRness do O'FAIRe
+    fairness_assessment_questions_foops: Perguntas de avaliação de FAIRness do FOOPS!
+    filters: Filtros
+    formality_levels: Níveis de formalidade
+    general_information: Informações gerais
+    go_to_api: Ir para a API
+    groups: Grupos
+    home_page: Página inicial
+    htaccess_modal_title: Regras de reescrita para a ontologia %{acronym}
+    htaccess_redirection:
+      instruction_1: 'Acesse o arquivo .htaccess:'
+      instruction_1_content: Localize o arquivo .htaccess no diretório raiz do seu site; se ele não existir, crie um. Esse arquivo controla o comportamento do seu servidor web e é frequentemente usado para reescrita e redirecionamento de URLs.
+      instruction_2: 'Copie e cole as regras de redirecionamento no arquivo .htaccess:'
+      instruction_2_content: Copie as regras de reescrita fornecidas no retângulo preto. Abra o arquivo .htaccess e cole nele as regras de redirecionamento copiadas
+      instruction_3: 'Ative o módulo rewrite (Linux):'
+      instruction_3_content: você precisará garantir que o módulo Apache chamado 'rewrite' esteja ativado executando o comando `sudo a2enmod rewrite`
+    htaccess_redirection_description: Oferecemos uma solução simples para tornar as URIs da sua ontologia resolvíveis e com negociação de conteúdo, permitindo o redirecionamento das URIs da sua ontologia para as nossas URIs do AgroPortal. Para facilitar esse processo, fornecemos um conjunto de regras de reescrita .htaccess. Seguindo as instruções simples abaixo, você poderá implementar essas regras de forma rápida e eficiente, garantindo um redirecionamento tranquilo
+    instructions_servers: Instruções para servidores %{server}
+    load_from_url: Carregar a partir de URL
+    location: Localização
+    metadata_only: Somente metadados (sem arquivo)
+    metadata_properties: das propriedades de metadados de %{acronym} estão preenchidas
+    modification_date: Data de modificação
+    natural_languages: Idiomas naturais
+    new_ontology_is_processing: A ontologia está sendo processada. Seções como %{ontology} estarão disponíveis assim que o processamento for concluído.
+    new_versions_loaded: Novas submissões carregadas diariamente, durante a noite. Observe que esta URL será exposta publicamente na API se a própria ontologia for pública.
+    nginx_redirection:
+      instruction_1: 'Acesse o arquivo de configuração do Nginx:'
+      instruction_1_content: A localização desse arquivo pode variar conforme o seu sistema, mas os locais comuns incluem /etc/nginx/nginx.conf, /etc/nginx/sites-available/default ou /usr/local/etc/nginx/nginx.conf.
+      instruction_2: 'Localize o bloco server ou o bloco location em que você deseja ativar a reescrita de URLs:'
+      instruction_2_content: Normalmente, fica dentro do bloco server { ... }.
+      instruction_3: 'Copie e cole as regras de redirecionamento:'
+      instruction_3_content: Copie as regras de reescrita fornecidas no retângulo preto. Dentro do bloco apropriado, adicione as regras copiadas para ativar a reescrita de URLs
+      instruction_4: 'Teste a configuração quanto a erros de sintaxe:'
+      instruction_4_content: Execute o seguinte comando para testar a configuração de redirecionamento `sudo nginx -t`
+      instruction_5: 'Recarregue o Nginx para aplicar as alterações:'
+      instruction_5_content: Recarregue o servidor nginx para aplicar o redirecionamento usando este comando `sudo systemctl reload nginx`
+    no_license: Sem licença
+    no_projects_using_ontology: Nenhum projeto usa %{acronym}
+    no_views: Nenhuma visão disponível para %{acronym}.
+    notification_message: 'Quando sua ontologia estiver pronta para visualização, você receberá uma notificação por e-mail e ela estará disponível aqui:'
+    ontology_is_processing: A ontologia está sendo processada. Seções como %{ontology} serão atualizadas assim que o processamento for concluído.
+    ontology_parsing_succeeded: 'A análise da ontologia foi bem-sucedida, mas algumas etapas de processamento falharam; estes são os status atuais: %{status}'
+    ontology_processing_failed: 'O processamento da ontologia falhou, com os seguintes status: %{status}'
+    ontology_search_prompt: 'Pesquise uma ontologia ou um termo (ex.: altura da planta)'
+    class_search_prompt: 'Pesquise uma classe (ex.: altura da planta)'
+    ontology_submitted: Ontologia submetida com sucesso!
+    ontology_types: Tipos de ontologia
+    outside: fora
+    private_ontology: Ontologia privada
+    processing_message: |
+      Agora vamos colocar sua ontologia na fila de processamento. Lembre-se de que pode levar várias
+      horas até que os usuários do %{site} possam explorar e pesquisar sua ontologia.
+    projects_using_ontology: Projetos que usam %{acronym}
+    redirection_note: |-
+      Este redirecionamento funciona apenas para URIs no formato: url/path/resource_id
+      Não funcionará para URIs no formato: url/path/to/something#resource_id OU url/path/to/something:resource_id
+    referred_to: Também pode ser chamada de
+    relation_with_other_ontologies: Relação com outras ontologias, seja %{inside} ou %{outside}
+    release_date: Data de lançamento
+    sections:
+      add_acronym_widgets: Adicione widgets web de %{acronym} ao seu site
+      additional_parameters: Parâmetros adicionais estão documentados no
+      autocomplete_widget_accesses: O widget de autocompletar acessa o conteúdo da versão mais recente da ontologia.
+      average_number_of_children: Número médio de filhos
+      can_also_view: Você também pode ver uma
+      class_name_description: 'coloque o nome preferido da classe (ex.: "Common Neoplasm");'
+      class_shortid_description: 'coloque o id curto da classe, como usado no %{site} (ex.: "Common_Neoplasm");'
+      class_uri_description: 'Coloque a URI completa da classe (ex.:'
+      class_uri_example: 'coloque a URI completa da classe (ex.: %{link})'
+      classes: Classes
+      classes_with_a_single_child: Classes com um único filho
+      classes_with_more_than_25_children: Classes com mais de 25 filhos
+      classes_with_no_definition: Classes sem definição
+      collections_search_placeholder: Pesquisar uma coleção em %{acronym}
+      community: Comunidade
+      configuration_metadata: Metadados de configuração
+      content: Conteúdo
+      copy_and_paste: Copie o código abaixo e cole-o na sua página HTML
+      create_new_view: Criar nova visão
+      dates: Datas
+      detailed_demonstration: demonstração detalhada
+      download: Baixe o
+      download_as_csv: Baixar como CSV
+      enter_list_of_ontologies: Você pode informar uma lista de ids de ontologias separados por vírgulas
+      example_1: Exemplo 1 (comece a digitar o nome da classe para obter sua URI completa)
+      example_2: Exemplo 2 (obter o ID de uma classe)
+      example_3: Exemplo 3 (obter o nome preferido de uma classe)
+      example_to_use_code: 'Por exemplo, se você colocar o arquivo quick_jump.js no mesmo diretório que o seu arquivo HTML, este é o código que você usaria:'
+      file: arquivo.
+      for_example: Por exemplo,
+      help_visit: Para mais ajuda, visite
+      hidden_elements_description: 'Além do elemento de entrada que você definiu, há quatro elementos ocultos de formulário que são criados e preenchidos quando um usuário seleciona uma classe na lista. Por exemplo, se você criar um campo com este código:'
+      hidden_elements_example: 'O atributo ''name'' é usado para criar os quatro campos a seguir (observe como o ''a'' do atributo name é acrescentado ao atributo id):'
+      identifiers: Identificadores
+      identifiers_tooltip: Identificadores principais da ontologia.
+      include_definitions: 'Para incluir definições na lista suspensa Jump To, adicione a seguinte variável em Javascript:'
+      include_file: No cabeçalho da página onde você quer o campo do formulário, inclua o
+      individuals: Indivíduos
+      info_pasted_code: No código que você acabou de colar, altere o caminho do arquivo quick_jump.js para apontar para o local onde você colocou o arquivo (relativo ao seu arquivo HTML)
+      info_tooltip_community_dropdown: Propriedades de metadados relacionadas a informações da comunidade, como o repositório de código e o rastreador de issues, a lista de e-mails ou o público-alvo. Isso inclui também os Grupos do %{site}. Veja mais informações sobre Grupos e Categorias.
+      info_tooltip_configuration: Reúne todas as propriedades de metadados usadas pelo portal para configurar o comportamento do recurso
+      info_tooltip_links: Propriedades de metadados que destacam os links que permitem o acesso a conjuntos de dados, o download de ontologias etc.
+      info_tooltip_projects: Detalhes relativos ao uso da ontologia.
+      info_tooltip_properties_dropdown: Propriedades de metadados que abrangem principalmente o design, os métodos e as ações para criar a ontologia. Isso inclui elementos como as ferramentas e os softwares usados pelo criador da ontologia durante sua configuração.
+      instances_search_placeholder: Pesquisar uma instância em %{acronym}
+      label_groups: Grupos
+      maximum_depth: Profundidade máxima
+      maximum_number_of_children: Número máximo de filhos
+      metadata:
+        abstract: Resumo
+        additional_information: Para mais informações, entre em contato com
+        categories: Categorias
+        subjects: Assuntos
+        description: Descrição
+        export_metadata: Exportar todos os metadados
+        fair_score_title: Pontuação FAIR
+        general_information: Informações gerais
+        initial_created_on: Criada inicialmente em
+        keywords: Palavras-chave
+        languages: Idiomas
+        metrics: Métricas
+        metrics_link_title: Informações e gráficos de evolução sobre as métricas e outras medidas da ontologia.
+        not_calculated_metrics: Ainda não calculamos métricas para %{acronym}
+        pull_location: Local de obtenção
+        relations_network: Rede de relações entre ontologias
+        see_all_metrics: Ver todas as métricas de %{acronym}
+        show_modal_title_1: Todas as métricas de %{acronym}
+        show_modal_title_2: Evolução do número de %{metric} em %{acronym} por submissão.
+        submissions: Submissões
+        submissions_link_title: Conjunto de todos os arquivos submetidos ao %{site}. Cada registro de metadados anterior está acessível, mas apenas o conteúdo do último arquivo analisado está acessível pelos serviços do %{site}
+        total_score: 'Pontuação total: %{score} ( %{normalized_score}%)'
+      methodology_and_provenance: Metodologia e proveniência
+      more_help_visit: Para mais ajuda, visite
+      name: nome
+      ncbo_widget_wiki: Wiki dos widgets
+      no_class_concept_found: Nenhuma classe/conceito encontrado
+      note: 'Observação:'
+      or: OU
+      other_links: Outros links
+      person_and_organization: Agentes
+      projects_and_usage_information: Projetos e informações de uso
+      properties: Propriedades
+      properties_search_placeholder: Pesquisar uma propriedade em %{acronym}
+      put_on_server: e coloque-o no seu servidor.
+      schemes_search_placeholder: Pesquisar um esquema em %{acronym}
+      scroll_down_to_see_more: Role para baixo para ver mais
+      set_the_variable: 'Você pode definir a variável como ''all'' para pesquisar em todas as ontologias do %{site}:'
+      shortid: shortid
+      submissions: Submissões
+      uri: uri
+      use_all_to_search: 'use ''all'' para pesquisar em todas as ontologias do %{site}:'
+      use_following_parameters: 'Você pode usar os seguintes parâmetros para escolher qual valor será colocado no campo de entrada visível para o usuário:'
+      use_list: 'Além de ids de ontologias individuais, você pode usar uma lista:'
+      use_ontology: usará uma ontologia (o id da ontologia é a sigla) e colocará a URI da classe no campo depois que o usuário selecionar a classe na lista suspensa.
+      use_quick_jump: Se você quiser usar o Quick Jump em várias ontologias
+      use_widget: 'No seu formulário, nos campos em que você quer usar o widget de seleção de classes, especifique a classe do campo no seguinte formato:'
+      views: Visões de %{acronym}
+      visits: Visitas
+      widget_block_component_description_1: Digite o nome de uma classe de %{acronym} e vá até ela no %{site}
+      widget_block_component_description_2: Preencha os campos do seu formulário com classes de %{acronym}
+      widget_block_component_description_3: Exiba uma visualização de uma classe/conceito de %{acronym}
+      widget_block_component_description_4: Exiba a árvore hierárquica de classes/conceitos com um campo de pesquisa para a ontologia %{acronym}
+      widget_block_component_title_1: Ir para
+      widget_block_component_title_2: Autocompletar
+      widget_block_component_title_3: Visualização
+      widget_block_component_title_4: Widget de árvore
+      widgets: Os widgets estão disponíveis apenas para ontologias armazenadas no %{site}.
+    see_details: Ver detalhes
+    self: Ontologias
+    showing: Mostrando
+    showing_ontologies_user_size: Mostrando %{ontologies_size} de %{analytics_size} ontologias em %{time}s
+    showing_ontologies_size: Mostrando %{ontologies_size} de %{analytics_size} de %{portals}
+    submission: Submissão
+    submit_new_ontology: Submeter nova ontologia
+    submitting_ontology: Obrigado por submeter sua ontologia ao %{site}.
+    submitting_ontology_view: Obrigado por submeter sua visão de ontologia ao %{site}.
+    upload_an_ontology: Envio da ontologia. Seções como %{ontology} estarão disponíveis quando ele for concluído.
+    upload_date: Data de envio
+    upload_local_file: Enviar arquivo local
+    uri: URI
+    users_can_see: Os usuários agora podem ver
+    view_license: Ver licença
+    views: Visões
+    your_ontology: sua ontologia
+  ontologies_metadata_curator:
+    alert_success_submissions: As submissões foram atualizadas com sucesso
+    apply_the_change_for_all: Aplicar a alteração a todas
+    get_values: Obter valores
+    include_all_submissions: Incluir todas as submissões
+    ontologies: Ontologias
+    save: Salvar
+    select_ontologies_and_metadata: Selecionar ontologias e propriedades de metadados
+    start_the_bulk_edit: Selecione na tabela as submissões (linhas) e as propriedades de metadados (colunas) para iniciar a edição em lote
+    update_the_current_displayed_content: 'atualizará o conteúdo exibido atualmente em todas as seguintes submissões:'
+  ontologies_selector:
+    apply: Aplicar
+    cancel: Cancelar
+    clear_selection: Limpar seleção
+    hide_retired_ontologies: Ocultar ontologias descontinuadas
+    ontologies_advanced_selection: Seleção avançada de ontologias
+    search_hint: Filtrar ontologias ...
+    select_all: Selecionar tudo
+    show_ontology_view: Mostrar visões de ontologias
+    tabs_title:
+      categories: Categorias
+      formality_levels: Níveis de formalidade
+      format: Formato
+      groups: Grupos
+      natural_languages: Idiomas naturais
+      ontology_types: Tipos de ontologia
+    unselect_all: Desmarcar tudo
+  ontology_details:
+    concept:
+      definitions: Definições
+      id: ID
+      in_schemes: Nos esquemas
+      member_of: Membro de
+      no_preferred_name_for_selected_language: Nenhum nome preferido para o idioma selecionado.
+      obsolete: Obsoleto
+      preferred_name: Nome preferido
+      show_all_synonyms: Mostrar todos os sinônimos
+      synonyms: Sinônimos
+      type: Tipo
+    header:
+      last_submission_date: Data da última submissão
+    metadata:
+      additional_metadata: Metadados adicionais
+    sections:
+      classes: Classes
+      collections: Coleções
+      concepts: Conceitos
+      instances: Instâncias
+      mappings: Mapeamentos
+      notes: Notas
+      properties: Propriedades
+      schemes: Esquemas
+      sparql: SPARQL
+      summary: Resumo
+      widgets: Widgets
+  ontoportal_virtual_appliance:
+    admin_add_users:
+      accounts_with_access: Contas com acesso
+      add_user_button: Adicionar usuário
+      bioportal_user: ID de usuário do BioPortal
+      export_users_link: Exportar os usuários do appliance como CSV
+      label_account_name: 'Nome da conta:'
+      title: 'Admin: adicionar usuários'
+    annotator: Anotador
+    archives:
+      archival_distribution: |
+        O OntoPortal 2.5 Virtual Appliance não é mais oferecido a novos
+        usuários. Esta distribuição de arquivo está disponível apenas como cópia de segurança para
+        quem se registrou para o Appliance antes de junho de 2020
+      title: Arquivo
+      version: versão 2.5
+    download_button_text: Baixar a versão mais recente do OntoPortal
+    included_software: 'Os seguintes softwares estão incluídos no appliance:'
+    intro_paragraph:
+      main: |
+        A distribuição do OntoPortal Virtual Appliance contém uma versão pré-instalada e
+        pré-configurada de softwares de código aberto do NCBO de uso comum, executados
+        em um sistema operacional Linux.
+    more_information: para mais informações sobre como trabalhar com o Appliance.
+    ontologies_api: API de ontologias (serviço web REST)
+    problem_adding_account: 'Problema ao adicionar a conta <strong>%{id}</strong>: a conta não existe'
+    recommender: Recomendador
+    require_login: Você precisa estar conectado para acessar esta seção
+    see_documentation: Consulte nossa
+    title: Download do OntoPortal Virtual Appliance
+    web_user_interface: Interface web do BioPortal (incluindo a visualização de ontologias, os widgets e a interface do Anotador)
+  projects:
+    contacts: Contatos
+    create_new_project: Criar novo projeto
+    created: Criado
+    creator: Usuário
+    delete_admin_only: Excluir (somente administradores)
+    delete_confirm: Tem certeza?
+    description: Descrição
+    description_text: Texto da descrição
+    edit:
+      cancel: Cancelar
+      editing_project: Editando projeto
+      title: Editando o projeto %{name}
+      update_project: Atualizar projeto
+    edit_text: Editar
+    error_delete_project: 'Falha ao excluir o projeto: %{errors}'
+    error_unique_acronym: Já existe um projeto com a sigla %{acronym}. Informe uma sigla única.
+    form:
+      acronym: 'Sigla: *'
+      administrators: 'Administradores: *'
+      description: Descrição:*
+      errors_on_form: Erros no formulário
+      example: 'Exemplo:'
+      home_page: 'Página inicial: *'
+      name: 'Nome: *'
+      select_administrators: Selecionar administradores
+      select_ontologies: Selecionar as ontologias usadas
+    home_page: Página inicial
+    index:
+      intro: Navegue por uma seleção de projetos que usam ontologias do %{site}
+    institutions: Instituições
+    new:
+      create_project: Criar projeto
+      new_project: Novo projeto
+      title: Adicionar um projeto
+    ontologies: Ontologias
+    project_description: Descrição do projeto
+    project_not_found: 'Projeto não encontrado: %{id}'
+    project_successfully_created: Projeto criado com sucesso
+    project_successfully_deleted: Projeto excluído com sucesso
+    project_successfully_updated: Projeto atualizado com sucesso
+    self: Projetos
+    show:
+      contacts: 'Contatos:'
+      description: 'Descrição:'
+      edit_project: Editar projeto
+      home_page: 'Página inicial:'
+      institution: 'Instituição:'
+      no_ontologies_associated: Nenhuma ontologia está associada a este projeto no momento
+      ontologies_used: Ontologias usadas
+      title: Projeto %{name}
+    title: Lista de projetos
+    view_projects_help: Ver a ajuda sobre projetos
+  properties:
+    definitions: Definições
+    domain: Domínio
+    id: ID
+    no_properties_alert: "%{acronym} não contém propriedades"
+    parent: Pai
+    preferred_name: Nome preferido
+    range: Contradomínio
+    type: Tipo
+  recommender:
+    acceptance: Aceitação
+    call_annotator: Chamar o Anotador com a mesma entrada
+    cite: Citar
+    coverage: Cobertura
+    edit: Editar
+    get_recommendations: Obter recomendações
+    hint: Cole um parágrafo de texto ou algumas palavras-chave ...
+    input: Entrada
+    intro: Obtenha recomendações das ontologias mais relevantes a partir de um trecho de texto ou de uma lista de palavras-chave
+    keywords: Palavras-chave
+    knowledge_detail: Detalhamento do conhecimento
+    max_ont_set: Número máximo de ontologias por conjunto
+    ontologies: Ontologias
+    ontologies_configuration: Configuração das ontologias
+    ontology_sets: Conjuntos de ontologias
+    options: Opções
+    output: Saída
+    results_table:
+      acceptance_score: Pontuação de aceitação
+      annotations: Anotações
+      coverage_score: Pontuação de cobertura
+      detail_score: Pontuação de detalhamento
+      final_score: Pontuação final
+      ontology: Ontologia
+      specialization_score: Pontuação de especialização
+    results_title: Ontologias recomendadas
+    select_ontologies: Selecionar ontologias
+    specialization: Especialização
+    text: Texto
+    title: Recomendador
+    weights_configuration: Configuração dos pesos
+  register:
+    accept_terms_and_conditions: Declaro que li e aceito os
+    account_errors: 'Erros ao criar sua conta:'
+    confirm_password: Confirmar senha
+    create_account: Criar nova conta
+    email: E-mail
+    first_name: Nome
+    last_name: Sobrenome
+    mailing_list: Inscrever-se na lista de e-mails do %{site}
+    optional: "(opcional)"
+    password: Senha
+    terms_and_conditions: termos e condições do %{site}.
+    title: Cadastrar-se
+    username: Nome de usuário
+  resource_term:
+    ontology: ontologia
+    ontology_plural: ontologias
+    ontology_single: uma ontologia
+    semantic_artefact: artefato semântico
+    semantic_artefact_plural: artefatos semânticos
+    semantic_artefact_single: um artefato semântico
+    semantic_resource: recurso semântico
+    semantic_resource_plural: recursos semânticos
+    semantic_resource_single: um recurso semântico
+    terminology: terminologia
+    terminology_plural: terminologias
+    terminology_single: uma terminologia
+    vocabulary: vocabulário
+    vocabulary_plural: vocabulários
+    vocabulary_single: um vocabulário
+  schemes:
+    error_valid_scheme_id: 'Erro: você deve fornecer um id de esquema válido'
+    id: ID
+    no_main_scheme_alert: Nenhum esquema principal definido na propriedade URI
+    no_schemes_alert: "%{acronym} não contém esquemas (skos:ConceptScheme)"
+    preferred_name: Nome preferido
+    type: Tipo
+  search:
+    autocomplete:
+      agents: Agentes
+      content: Conteúdo
+      ontologies: Ontologias
+    advanced_options:
+      include_in_search_title: Incluir na pesquisa
+      include_in_search_values:
+        obolete_classses: Classes obsoletas
+        ontology_views: Visões de ontologias
+        property_values: Valores de propriedades
+      ontologies: Ontologias
+      search_language: Idioma da pesquisa
+      show_only_title: Mostrar apenas
+      show_only_values:
+        classes_with_definitions: Classes com definições
+        exact_matches: Correspondências exatas
+    hide_advanced_options: Ocultar opções
+    match_in: Correspondência em
+    no_search_class_provided: Nenhuma classe de pesquisa informada
+    ontologies: ontologias
+    from: de
+    result_component:
+      details: Detalhes
+      more_from_ontology: mais desta ontologia
+      reuses_in: Reutilizado em
+      visualize: Visualizar
+    search_place_holder: 'Digite um termo, ex.: altura da planta'
+    show_advanced_options: Mostrar opções
+  show_advanced_options: Mostrar opções avançadas
+  statistics:
+    agents: Agentes
+    date: Data
+    description: Evolução dos recursos do %{portal} em números (últimos %{last_years} anos).
+    lead: "(últimos %{last_years} anos)"
+    menu: Estatísticas
+    ontologies: Ontologias
+    ontology_visits: Visitas às ontologias
+    projects: Projetos
+    this_month: este mês
+    title: Estatísticas do %{portal}
+    users: Usuários
+  submission_inputs:
+    name: Nome
+    acronym: Sigla
+    categories: Categorias
+    accounts_allowed: Adicione ou remova as contas autorizadas a ver esta ontologia no %{portal_name}.
+    administrators: Administradores
+    contact: Contato
+    contact_email: E-mail de %{name}
+    contact_name: Nome de %{name}
+    deprecated_help: Uma ontologia com status retired (descontinuada) deve necessariamente ser também deprecated (obsoleta), mas não o contrário.
+    edit_metadata_instruction: Edite aqui os metadados da sua ontologia. Alguns desses valores são usados por funcionalidades do %{portal_name}, inclusive para a avaliação de FAIRness. %{link}
+    edit_metadata_instruction_link: Veja aqui as diretrizes e recomendações para metadados.
+    edit_ontology_title: Editar ontologia
+    equivalents: Equivalentes
+    groups: Grupos
+    help_creator: As propriedades a seguir têm como valor um 'agente' no %{portal_name} (uma pessoa ou uma organização). Esses agentes são compartilhados entre todas as ontologias e sugeridos com autocompletar se já existirem. Editar um agente aqui o altera em todas as ontologias em que ele está envolvido.
+    help_text: Texto de ajuda
+    known_usage_help: Considere também declarar %{metadata_knownUsage_help}
+    known_usage_help_link: os projetos que usam a ontologia
+    license_help: O %{portal_name} exige uma URI para a licença. Se você não encontrar sua opção aqui, %{link}, entre em contato com o suporte.
+    license_help_link: Escolha uma URI a partir daqui.
+    metadata_selector_label: Filtrar as propriedades a exibir
+    metadata_selector_placeholder: Selecionar propriedades
+    ontology_obo_language_help: 'As ontologias OBO submetidas ao %{portal_name} serão analisadas pela OWL-API, que integra %{link} As triplas RDF resultantes serão então carregadas no triplestore do %{portal_name}.
+
+      '
+    ontology_obo_language_link: o parser OBOinOWL.
+    ontology_owl_language_help: 'As ontologias OWL submetidas ao %{portal_name} serão analisadas pela OWL-API. Uma forma fácil de verificar se sua ontologia poderá ser analisada é abri-la com %{link}, software que usa o mesmo componente.
+
+      '
+    ontology_owl_language_link: o Protégé
+    ontology_skos_language_help: 'Os vocabulários SKOS submetidos ao %{portal_name} devem seguir algumas restrições (ex.: conter no mínimo um skos:ConceptScheme também tipado como owl:Ontology) e declarações de conceitos de topo. %{link}
+
+      '
+    ontology_skos_language_link: Consulte a documentação para mais detalhes.
+    ontology_umls_language_help: 'Os recursos UMLS-RRF geralmente são produzidos %{link}
+
+      '
+    ontology_umls_language_link: pela ferramenta UMLS2RDF.
+    ontology_xlsx_language_help: Modelo da Crop Ontology (TDV5). O arquivo deve conter uma planilha chamada "Template for submission" com as colunas Variable, Trait, Method e Scale. O modelo TDV5 enviado será convertido automaticamente para OWL pelo %{portal_name}. %{link}
+    ontology_xlsx_language_link: Consulte as diretrizes da Crop Ontology para a especificação TDV5.
+    ontology_view_of_another_ontology: Esta ontologia é uma visão de outra ontologia?
+    validators: Validadores
+    version_help: Para mais informações sobre como codificar informações de versão em uma ontologia, consulte %{link}
+    version_helper_link: as diretrizes e recomendações.
+    visibility: Visibilidade
+    view_of: Visão de
+    sample_queries: Consultas de exemplo
+    subjects: Assuntos
+    theme_taxonomy_not_set: Defina o campo themeTaxonomy na página de administração para usá-lo na pesquisa de assuntos
+    subjects_notice: 'Os ''Assuntos'' devem ser selecionados no seguinte conjunto de ontologias: %{ontologies}. Se quiser adicionar outra palavra-chave ou termo controlado, use a propriedade ''Palavras-chave''.'
+    description: Descrição
+    status: Status
+    valid: Data de validade
+    hasOntologyLanguage: Linguagem de representação
+  submissions:
+    actions: Ações
+    delete_submission_alert:
+      content_1: Tem certeza de que deseja excluir a submissão <span style='color:red;font-weight:bold;'>
+      content_2: "</span> da ontologia <span style='color:red;font-weight:bold;'>"
+      content_3: "</span>?<br/><b>Esta ação NÃO PODE ser desfeita!!!</b>"
+    download: Baixar
+    download_metadata: Metadados
+    edit_button: Editar
+    filter:
+      all_formats: Formatos
+      sort: Ordenar
+      sort_by_classes: Número de classes
+      sort_by_creation_date: Data de criação
+      sort_by_fair_score: Pontuação FAIR
+      sort_by_instances_concepts: Número de instâncias
+      sort_by_name: Nome
+      sort_by_notes: Notas
+      sort_by_popularity: Popularidade
+      sort_by_projects: Projetos
+      sort_by_submitted_date: Data de submissão
+    go_to_api: Ir para a API
+    id: ID
+    modified: Modificada
+    no_submissions_for_ontology: 'Nenhuma submissão para a ontologia: %{ontology}'
+    save_button: Salvar
+    submission: Submissão
+    submission_updated_successfully: Submissão atualizada com sucesso
+    submitted: Submetida
+    toggle_dropdown: Alternar menu suspenso
+    version: Versão
+  taxonomy:
+    description: '"No %{portal}, as ontologias são organizadas em grupos e marcadas com categorias. Normalmente, os grupos reúnem ontologias do mesmo projeto ou da mesma organização para identificar melhor a sua proveniência. Já as categorias tratam de assuntos/temas e permitem classificar as ontologias. Em 2016, as categorias do %{portal} foram estabelecidas em cooperação com a FAO AIMS. Em 2024, passamos a usar o Tesauro da UNESCO (https://vocabularies.unesco.org). Os grupos e as categorias, assim como outros metadados, podem ser usados na página “Navegar” do %{portal} para filtrar a lista de ontologias."'
+    groups_and_categories: Grupos e categorias
+    no_taxonomy_created: Nenhum(a) %{type} foi criado(a) ainda
+    show_sub_categories: Mostrar subcategorias (%{count})
+    ontologies_count: "%{count} ontologias"
+    see_all_ontologies: Ver todas as ontologias ...
+    groups: Grupos
+    categories: Categorias
+  tools:
+    converter:
+      description: 'A ferramenta Conversor de conteúdo permite exportar qualquer recurso RDF em vários formatos, como RDF/XML, Turtle, Ntriples ou JSON. Essa funcionalidade permite que os usuários serializem dados RDF em sintaxes adequadas a diferentes finalidades.
+
+        '
+      title: Conversor de conteúdo (em breve)
+    search:
+      description: 'Esta ferramenta permite que os usuários pesquisem qualquer recurso RDF no repositório. Os usuários podem pesquisar pelo identificador único (URI) associado ao recurso RDF ou pelo seu rótulo.
+
+        '
+      title: Pesquisar conteúdo (em breve)
+    url_checker:
+      description: Esta ferramenta verifica a resolubilidade de Identificadores Uniformes de Recurso (URIs) e a negociação de conteúdo. Ela verifica se uma determinada URI está acessível e se o conteúdo associado a ela pode ser negociado de acordo com as preferências do cliente.
+      title: Verificador de resolubilidade de URIs
+  users:
+    account_successfully_created: Conta criada com sucesso
+    account_successfully_updated: Conta atualizada com sucesso
+    custom_ontologies_cleared: As ontologias personalizadas foram removidas
+    custom_ontologies_saved: As ontologias personalizadas foram salvas
+    edit:
+      admin_privileges: Tem certeza de que deseja revogar os privilégios de administrador deste usuário?
+      change_password: Alterar senha
+      confirm_password: Confirmar senha
+      edit_information: Editar informações pessoais
+      email: E-mail
+      errors_creating_account: 'Erros ao criar sua conta:'
+      first_name: Nome
+      github_id: Conta do GitHub
+      last_name: Sobrenome
+      new_password: Nova senha
+      orcid_id: ORCID
+      user_to_admin: Tem certeza de que deseja tornar este usuário um administrador?
+      username: Nome de usuário
+    error_saving_custom_ontologies: Erro ao salvar as ontologias personalizadas, tente novamente
+    error_subscribe: Algo deu errado ...
+    first_name_required: O campo Nome é obrigatório
+    index:
+      actions: Ações
+      created: Criado em
+      delete: Excluir
+      detail: Detalhe
+      email: E-mail
+      error_delete_message: Não é possível excluir este usuário porque ele ainda está em uso
+      first_name: Nome
+      last_login: Último acesso
+      last_name: Sobrenome
+      login_as: Entrar como
+      ontologies: Ontologias
+      project: Projeto
+      roles: Papéis
+      turbo_confirm: Tem certeza?
+      username: Nome de usuário
+    last_name_required: O campo Sobrenome é obrigatório
+    not_permitted: Não permitido
+    recaptcha_validation: Preencha com o texto correspondente à imagem fornecida
+    show:
+      accessible_semantic_resources: Ontologias acessíveis
+      api_documentation: Documentação da API
+      api_key_description: Sua chave de API pode ser usada para acessar os serviços web do %{portal}
+      custom_semantic_resource: Conjunto personalizado de ontologias
+      customize_portal_display: 'Personalize a exibição do %{portal}: escolha as ontologias que você deseja ver no %{portal}; todas as outras ontologias serão ocultadas.'
+      email: 'E-mail:'
+      first_name: 'Nome:'
+      github_id: 'Conta do GitHub:'
+      last_name: 'Sobrenome:'
+      mailing_list_description: Inscreva-se na lista de e-mails do %{portal}.
+      mailing_list_subscription: Inscrição na lista de e-mails
+      modify_custom_semantic_resource: |
+        visite o site principal
+        para modificar seu conjunto personalizado de ontologias.
+      my_account: Minha conta
+      no_project_created: Nenhum projeto criado
+      no_semantic_resources: Você ainda não escolheu nenhuma ontologia
+      no_uploaded_resources: Você ainda não enviou nenhuma ontologia
+      not_subscribed: Sem inscrição em nenhuma ontologia
+      note_feature_logged_in: 'Observação: este recurso só funciona quando você está conectado.'
+      notes: Notas
+      orcid_id: 'ORCID:'
+      please: Por favor,
+      projects_created: Projetos criados
+      save_custom_semantic_resources: Salvar ontologias personalizadas
+      select_semantic_resources: Selecionar ontologias
+      submitted_semantic_resources: Ontologias submetidas
+      subscribe: Inscrever-se
+      subscriptions: Inscrições
+      unsubscribe: Cancelar inscrição
+      upload_semantic_resources: Enviar ontologias
+      username: 'Nome de usuário:'
+    subscribe_flash_message: 'Operação %{action} %{to_or_from} nossa lista de e-mails de usuários concluída com sucesso: %{list}'
+    user_deleted_successfully: Usuário excluído com sucesso
+    valid_email_adresse: Informe um endereço de e-mail válido
+    validate_email_address: Informe um endereço de e-mail
+    validate_orcid: Informe um ORCID válido
+    validate_password: Informe uma senha
+    validate_password_confirmation: A senha e a confirmação da senha não coincidem
+    validate_terms_and_conditions: É obrigatório aceitar os termos e condições; marque a caixa para continuar.
+    validate_username: informe um nome de usuário válido
+  visits:
+    count: conceitos
+    name: nome
+    ontology_visits: Visitas às ontologias
+    visits: visitas
+  sparql_endpoint:
+    description: 'Consulte conjuntos de dados estruturados usando SPARQL para obter, filtrar e manipular artefatos semânticos com eficiência. '
+    title: Editor de consultas SPARQL
+    private_ontology_warning: Torne a ontologia pública para permitir o acesso pelo endpoint SPARQL.
+    edit_sample_queries: Editar consultas de exemplo
