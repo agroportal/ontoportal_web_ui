@@ -1304,6 +1304,8 @@ pt:
     relation_with_other_ontologies: Relação com outras ontologias, seja %{inside} ou %{outside}
     release_date: Data de lançamento
     sections:
+      visualization_unavailable: Nenhuma visualização foi gerada para a última submissão desta ontologia.
+      visualization_load_failed: Não foi possível carregar a visualização.
       add_acronym_widgets: Adicione widgets web de %{acronym} ao seu site
       additional_parameters: Parâmetros adicionais estão documentados no
       autocomplete_widget_accesses: O widget de autocompletar acessa o conteúdo da versão mais recente da ontologia.
@@ -1472,6 +1474,7 @@ pt:
     metadata:
       additional_metadata: Metadados adicionais
     sections:
+      visualization: WebVOWL
       classes: Classes
       collections: Coleções
       concepts: Conceitos
@@ -1743,6 +1746,7 @@ pt:
     valid: Data de validade
     hasOntologyLanguage: Linguagem de representação
   submissions:
+    vowl: Visualizar a ontologia (WebVOWL)
     actions: Ações
     delete_submission_alert:
       content_1: Tem certeza de que deseja excluir a submissão <span style='color:red;font-weight:bold;'>
