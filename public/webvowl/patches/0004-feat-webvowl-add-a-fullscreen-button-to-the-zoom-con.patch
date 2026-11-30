@@ -1,0 +1,42 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: wailkouicemm <kw_kouicem@esi.dz>
+Date: Mon, 30 Nov 2026 11:02:43 +0100
+Subject: [PATCH] feat(webvowl): add a fullscreen button to the zoom control
+
+---
+ public/webvowl/index.html | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/public/webvowl/index.html b/public/webvowl/index.html
+index 340435930..8b1dcd5e2 100644
+--- a/public/webvowl/index.html
++++ b/public/webvowl/index.html
+@@ -327,6 +327,7 @@
+             <div class="noselect" id="scrollRightButton"></div>
+             <div class="noselect" id="scrollLeftButton"></div>
+             <div id="zoomSlider" class="btn_shadowed">
++                <p class="noselect hidden" id="fullscreenButton" title="Fullscreen"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6" fill="none" stroke="#000" stroke-width="2.5"/></svg></p>
+                 <p class="noselect" id="centerGraphButton">&#8982;</p>
+                 <p class="noselect" id="zoomInButton">+</p>
+                 <p class="noselect" id="zoomSliderParagraph"></p>
+@@ -552,6 +553,20 @@
+     <script>
+         window.onload = webvowl.app().initialize;
+     </script>
++    <style>
++        #fullscreenButton { border: 1px solid #000000; text-align: center; margin: -1px 0 0 0; padding: 0; height: 28px; line-height: 30px; }
++    </style>
++    <script>
++        (function (){
++            var button = document.getElementById("fullscreenButton");
++            if ( !document.fullscreenEnabled ) return;
++            button.classList.remove("hidden");
++            button.addEventListener("click", function (){
++                if ( document.fullscreenElement ) document.exitFullscreen();
++                else document.documentElement.requestFullscreen();
++            });
++        })();
++    </script>
+ </body>
+ 
+ </html>
