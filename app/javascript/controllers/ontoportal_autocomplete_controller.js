@@ -10,7 +10,7 @@ export default class extends Controller {
     connect() {
         jQuery(document).ready(() => {
             useBioportalAutoComplete(this.element, "/search/json_search/" + this.ontologyAcronymValue,{
-                extraParams: {objecttypes: this.objectTypesValue},
+                extraParams: {objecttypes: this.objectTypesValue, lang: 'all'},
                 selectFirst: true,
                 lineSeparator: "~!~",
                 matchSubset: 0,
