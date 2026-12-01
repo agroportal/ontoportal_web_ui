@@ -1353,7 +1353,11 @@ fr:
       hierarchy_view: Vue hiérarchique
       label_jump: 'Aller à :'
       missing_roots: Racines manquantes pour %{acronym} (skos:topConceptOf)
+      parent_paths: Afficher les chemins parents
+      parent_paths_tooltip: Afficher tous les chemins parents de cette classe dans la hiérarchie
       placeholder_jump: Aller à
+      roots_all: Toutes les racines
+      roots_preferred: Racines préférées
       select_collection: Veuillez sélectionner une collection à afficher
       select_scheme: Veuillez sélectionner un schéma à afficher
     contact_support: Contacter le support

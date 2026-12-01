@@ -325,14 +325,14 @@ class ApplicationController < ActionController::Base
     else
 
       # not ignoring 'bp_fake_root' here
-      include = 'prefLabel,hasChildren,obsolete'
+      class_tree = class_tree_service(params, lang)
       ignore_concept_param = params[:conceptid].nil? ||
         params[:conceptid].empty? ||
         params[:conceptid].eql?("root")
       if ignore_concept_param
         # get the top level nodes for the root
         # TODO_REV: Support views? Replace old view call: @ontology.top_level_classes(view)
-        @roots = @ontology.explore.roots(concept_schemes: params[:concept_schemes], lang: lang) rescue nil
+        @roots = class_tree.roots rescue nil
 
         if @roots.blank? || response_error?(@roots) || @roots.compact&.empty?
           LOG.add :debug, t('application.missing_roots_for_ontology', acronym: @ontology.acronym)
@@ -363,9 +363,9 @@ class ApplicationController < ActionController::Base
         end
 
         # Create the tree
-        rootNode = @concept.explore.tree(include: include, concept_schemes: params[:concept_schemes], lang: lang)
+        rootNode = class_tree.tree_to(@concept)
         if rootNode.nil? || rootNode.empty?
-          @roots = @ontology.explore.roots(concept_schemes: params[:concept_schemes], lang: lang)
+          @roots = class_tree.roots
           if @roots.nil? || response_error?(@roots) || @roots.compact&.empty?
             LOG.add :debug, t('application.missing_roots_for_ontology', acronym: @ontology.acronym)
             @concept = @ontology.explore.classes.collection.first.explore.self(full: true)
@@ -448,6 +448,17 @@ class ApplicationController < ActionController::Base
   end
 
   private
+
+  # Tree builder for the root set and path mode the URL asks for. The classes
+  # page has @submission_latest (all attributes); the tree frame has only
+  # @submission, fetched with the root terms (see ConceptsController#show_tree).
+  def class_tree_service(params, lang)
+    ClassTreeService.new(@ontology, @submission_latest || @submission,
+                         lang: lang, concept_schemes: params[:concept_schemes],
+                         root_set: ClassTreeService::RootSet.parse(params[:tree_roots]),
+                         path_mode: ClassTreeService::PathMode.parse(params[:tree_mode]))
+  end
+
   def not_found_record(exception)
     @error_message = exception.message
 

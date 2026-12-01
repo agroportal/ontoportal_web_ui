@@ -14,14 +14,36 @@
                        locals: {multiple: true, id: 'collection-color-filter',
                        data: {action: 'changed->skos-collection-colors#updateCollectionTags' ,
                         'skos-collections-selector-enable-colors-value': 'true'}}
-  -# Class tree
-  %div#sd_content.px-1{style: 'overflow-y: scroll; height: 60vh;'}
-    - if skos? && @roots&.empty?
-      %div.text-wrap
-        = render Display::AlertComponent.new do
-          = t("ontologies.concepts_browsers.missing_roots", acronym: @ontology.acronym)
-    - else
-      - concept_schemes = skos? ? "&concept_schemes=#{params[:concept_schemes]}" : ''
-      = render TurboFrameComponent.new(id: 'concepts_tree_view',
-                                     src: "/ajax/classes/treeview?ontology=#{@ontology.acronym}&conceptid=#{escape(@concept.id)}#{concept_schemes}&auto_click=false&language=#{request_lang}",
-                                     data: {'turbo-frame-target': 'frame'})
+  -# Class tree. The wrapper anchors the "Show parent paths" button over the
+  -# tree's top-right corner, so it takes no row from the hierarchy.
+  - paths_on = ClassTreeService::PathMode.parse(params[:tree_mode]) == ClassTreeService::PathMode::ALL
+  %div.tree-with-toggle
+    %button.rounded-button.tree-paths-toggle{type: 'button', class: ('active' if paths_on),
+      title: t('ontologies.concepts_browsers.parent_paths_tooltip'),
+      aria: {label: t('ontologies.concepts_browsers.parent_paths'), pressed: paths_on.to_s},
+      data: {controller: 'tree-paths-toggle tooltip', action: 'tree-paths-toggle#toggle',
+             'tree-paths-toggle-active-class': 'active'}}
+      = inline_svg_tag 'icons/list-tree.svg', class: 'svg-icon'
+    %div#sd_content.px-1{style: 'overflow-y: scroll; height: 60vh;'}
+      - if skos? && @roots&.empty?
+        %div.text-wrap
+          = render Display::AlertComponent.new do
+            = t("ontologies.concepts_browsers.missing_roots", acronym: @ontology.acronym)
+      - else
+        - concept_schemes = skos? ? "&concept_schemes=#{params[:concept_schemes]}" : ''
+        = render TurboFrameComponent.new(id: 'concepts_tree_view',
+                                       src: "/ajax/classes/treeview?ontology=#{@ontology.acronym}&conceptid=#{escape(tree_start_id(@concept, @submission_latest))}#{concept_schemes}#{tree_mode_query}&auto_click=false&language=#{request_lang}",
+                                       data: {'turbo-frame-target': 'frame'})
+    -# Where the tree starts: the ontology's IAO:0000700 roots or all roots.
+    -# Shown only when the ontology declares some, else both are the same.
+    - if ClassTreeService.declares_roots?(@submission_latest)
+      - full_roots = ClassTreeService::RootSet.parse(params[:tree_roots]) == ClassTreeService::RootSet::ALL
+      %div.tree-roots-control{data: {controller: 'tree-roots-toggle', 'tree-roots-toggle-ontology-value': @ontology.acronym}}
+        %label.tree-roots-option
+          %input{type: 'radio', name: 'tree_roots_mode', value: ClassTreeService::RootSet::PREFERRED, checked: !full_roots,
+                 data: {action: 'tree-roots-toggle#select', 'tree-roots-toggle-target': 'preferred'}}
+          %span= t('ontologies.concepts_browsers.roots_preferred')
+        %label.tree-roots-option
+          %input{type: 'radio', name: 'tree_roots_mode', value: ClassTreeService::RootSet::ALL, checked: full_roots,
+                 data: {action: 'tree-roots-toggle#select', 'tree-roots-toggle-target': 'all'}}
+          %span= t('ontologies.concepts_browsers.roots_all')

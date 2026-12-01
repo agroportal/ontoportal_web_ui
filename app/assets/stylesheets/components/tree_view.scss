@@ -1,3 +1,64 @@
+// Anchors the "Show parent paths" button over the tree's top-right corner
+.tree-with-toggle {
+    position: relative;
+}
+
+// Circular .rounded-button floating over the tree. The halo keeps its outline
+// apart from the tree labels behind it. Active: filled, white icon.
+.tree-paths-toggle {
+    position: absolute;
+    top: 4px;
+    right: 20px;
+    z-index: 2;
+    height: 32px;
+    width: 32px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px #fff;
+
+    &.active {
+        background-color: var(--primary-color);
+
+        .svg-icon path {
+            fill: #fff;
+        }
+    }
+}
+
+// "Preferred roots / All roots" radios, below the tree
+.tree-roots-control {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    padding: 6px 8px 3px;
+    border-top: 1px solid #DFDFDF;
+    font-size: 13px;
+    line-height: 1;
+
+    .tree-roots-option {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+        color: #737373;
+        cursor: pointer;
+
+        input[type="radio"] {
+            width: 14px;
+            height: 14px;
+            margin: 0;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        &:has(input:checked) {
+            color: var(--primary-color);
+        }
+    }
+}
+
 .tree-view-reuse-icon{
     display: inline;
 }

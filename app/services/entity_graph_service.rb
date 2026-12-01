@@ -11,15 +11,6 @@
 # `helpers` is the view-helper proxy (for main_language_label / link_last_part) and
 # `lang` is the request language — both passed in so the service stays a plain object.
 class EntityGraphService < ApplicationService
-  # The API client raises a bare Exception, not a StandardError, when the API
-  # answers 5xx (AgroPortal: paths_to_root on every SKOS ontology). Match that
-  # class only, so Interrupt and the other Exception subclasses still propagate.
-  module ApiServerError
-    def self.===(error)
-      error.instance_of?(Exception)
-    end
-  end
-
   # Past this many is-a edges the client shows a "large graph" gate rather than
   # rendering an unreadable graph (WebProtege does the same).
   LARGE_EDGE_COUNT = 200
