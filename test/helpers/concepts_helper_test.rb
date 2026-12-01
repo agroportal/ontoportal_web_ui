@@ -27,4 +27,27 @@ class ConceptsHelperTest < ActionView::TestCase
   test 'graph node links keep the page language' do
     assert_equal '/ontologies/PO?p=classes&view=concept-graph&language=FR', entity_graph_class_url('PO', 'FR')
   end
+
+  test 'the tree frame carries the tree modes' do
+    assert_equal '', tree_mode_query
+
+    params[:tree_mode] = 'paths'
+    params[:tree_roots] = 'full'
+    assert_equal '&tree_mode=paths&tree_roots=full', tree_mode_query
+  end
+
+  test 'a first visit to an ontology with declared roots opens its root list' do
+    concept = OpenStruct.new(id: 'http://example.org/first_root')
+    declaring = OpenStruct.new(hasOntologyLanguage: 'OWL', hasOntologyRootTerm: [concept.id])
+
+    assert_equal 'root', tree_start_id(concept, declaring)
+    assert_equal concept.id, tree_start_id(concept, OpenStruct.new(hasOntologyRootTerm: []))
+
+    params[:tree_roots] = 'full'
+    assert_equal concept.id, tree_start_id(concept, declaring)
+
+    params.delete(:tree_roots)
+    params[:conceptid] = concept.id
+    assert_equal concept.id, tree_start_id(concept, declaring)
+  end
 end

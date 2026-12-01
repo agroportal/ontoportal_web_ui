@@ -135,3 +135,9 @@ application.register("concept-graph", ConceptGraphController)
 
 import BulkSelectController from "./bulk_select_controller.js"
 application.register("bulk-select", BulkSelectController)
+
+import TreePathsToggleController from "./tree_paths_toggle_controller.js"
+application.register("tree-paths-toggle", TreePathsToggleController)
+
+import TreeRootsToggleController from "./tree_roots_toggle_controller.js"
+application.register("tree-roots-toggle", TreeRootsToggleController)
