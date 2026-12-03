@@ -1220,7 +1220,11 @@ pt:
       hierarchy_view: Visualização hierárquica
       label_jump: 'Ir para:'
       missing_roots: Raízes ausentes para %{acronym} (skos:topConceptOf)
+      parent_paths: Mostrar os caminhos dos pais
+      parent_paths_tooltip: Mostrar todos os caminhos dos pais até esta classe na hierarquia
       placeholder_jump: Ir para
+      roots_all: Todas as raízes
+      roots_preferred: Raízes preferenciais
       select_collection: Selecione uma coleção para exibir
       select_scheme: Selecione um esquema para exibir
     contact_support: Contatar o suporte
