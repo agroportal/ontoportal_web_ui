@@ -1,14 +1,14 @@
 GIT
   remote: https://github.com/ontoportal/ontologies_api_ruby_client.git
-  revision: 7dec9112b60375cffb4eda9ce6b804d57c47a6ff
+  revision: bbd5221403aaa6ab108268ac4672199949e3dc3b
   branch: master
   specs:
     ontologies_api_client (2.2.0)
       activesupport (>= 7.0, < 9)
       benchmark
-      excon (= 0.112.0)
-      faraday
-      faraday-excon (~> 2.0.0)
+      excon (~> 1.5)
+      faraday (~> 2.14, >= 2.14.3)
+      faraday-excon (~> 2.4)
       faraday-multipart
       lz4_flex (~> 1.1.2)
       multi_json
@@ -94,12 +94,16 @@ GEM
       securerandom (>= 0.3)
       tzinfo (~> 2.0, >= 2.0.5)
       uri (>= 0.13.1)
-    addressable (2.8.7)
-      public_suffix (>= 2.0.2, < 7.0)
+    addressable (2.10.0)
+      public_suffix (>= 2.0.2, < 8.0)
     aes_key_wrap (1.1.0)
     airbrussh (1.5.3)
       sshkit (>= 1.6.1, != 1.7.0)
+    anonymous_loader (0.1.5)
+      version_gem (~> 1.1, >= 1.1.17)
     ast (2.4.3)
+    auth-sanitizer (0.2.5)
+      version_gem (~> 1.1, >= 1.1.16)
     autoprefixer-rails (10.4.21.0)
       execjs (~> 2)
     base64 (0.3.0)
@@ -112,10 +116,9 @@ GEM
     bindex (0.8.1)
     bootsnap (1.18.6)
       msgpack (~> 1.2)
-    bootstrap (4.2.1)
+    bootstrap (4.6.2.1)
       autoprefixer-rails (>= 9.1.0)
-      popper_js (>= 1.14.3, < 2)
-      sassc-rails (>= 2.0.0)
+      popper_js (>= 1.16.1, < 2)
     brakeman (7.0.2)
       racc
     builder (3.3.0)
@@ -150,7 +153,7 @@ GEM
       logger (~> 1.5)
     coderay (1.1.3)
     color (1.8)
-    concurrent-ruby (1.3.4)
+    concurrent-ruby (1.3.8)
     connection_pool (2.5.5)
     countries (5.7.2)
       unaccent (~> 0.3)
@@ -161,7 +164,8 @@ GEM
     css_parser (1.21.1)
       addressable
     csv (3.3.5)
-    dalli (3.2.8)
+    dalli (3.2.17)
+      logger
     date (3.6.0)
     debug (1.11.0)
       irb (~> 1.10)
@@ -182,41 +186,48 @@ GEM
     erb (6.0.7)
     erubi (1.13.1)
     erubis (2.7.0)
-    excon (0.112.0)
+    excon (1.12.0)
     execjs (2.10.0)
-    faraday (2.0.1)
-      faraday-net_http (~> 2.0)
-      ruby2_keywords (>= 0.0.4)
-    faraday-excon (2.0.0)
-      excon (>= 0.27.4)
-      faraday (~> 2.0.0.alpha.pre.2)
+    faraday (2.15.1)
+      faraday-net_http (>= 2.0, < 3.6)
+      json
+      logger
+    faraday-excon (2.4.0)
+      excon (>= 1.0.0)
+      faraday (>= 2.11.0, < 3)
     faraday-follow_redirects (0.3.0)
       faraday (>= 1, < 3)
     faraday-multipart (1.2.0)
       multipart-post (~> 2.0)
     faraday-net_http (2.1.0)
-    ffi (1.16.3)
+    ffi (1.17.4-aarch64-linux-gnu)
+    ffi (1.17.4-aarch64-linux-musl)
+    ffi (1.17.4-arm64-darwin)
+    ffi (1.17.4-x86_64-linux-gnu)
+    ffi (1.17.4-x86_64-linux-musl)
     fiber-storage (1.0.1)
     flag-icons-rails (3.4.6.1)
       sass-rails
-    flipper (1.3.6)
+    flipper (1.5.0)
       concurrent-ruby (< 2)
-    flipper-active_record (1.3.6)
+      logger (< 2)
+      pstore (< 1)
+    flipper-active_record (1.5.0)
       activerecord (>= 4.2, < 9)
-      flipper (~> 1.3.6)
-    flipper-active_support_cache_store (1.3.6)
+      flipper (~> 1.5.0)
+    flipper-active_support_cache_store (1.5.0)
       activesupport (>= 4.2, < 9)
-      flipper (~> 1.3.6)
-    flipper-ui (1.3.6)
+      flipper (~> 1.5.0)
+    flipper-ui (1.5.0)
       erubi (>= 1.0.0, < 2.0.0)
-      flipper (~> 1.3.6)
+      flipper (~> 1.5.0)
       rack (>= 1.4, < 4)
       rack-protection (>= 1.5.3, < 5.0.0)
       rack-session (>= 1.0.2, < 3.0.0)
       sanitize (< 8)
     globalid (1.4.0)
       activesupport (>= 6.1)
-    graphql (2.5.9)
+    graphql (2.6.16)
       base64
       fiber-storage
       logger
@@ -283,7 +294,7 @@ GEM
       railties (>= 3.2.16)
     jsbundling-rails (1.3.1)
       railties (>= 6.0.0)
-    json (2.12.2)
+    json (2.21.2)
     json-canonicalization (1.0.0)
     json-jwt (1.16.7)
       activesupport (>= 4.2)
@@ -300,7 +311,7 @@ GEM
       rack (>= 2.2, < 4)
       rdf (~> 3.3)
       rexml (~> 3.2)
-    jwt (3.1.2)
+    jwt (3.3.2)
       base64
     language_server-protocol (3.17.0.5)
     launchy (3.1.1)
@@ -352,16 +363,14 @@ GEM
     mime-types-data (3.2025.0701)
     mini_mime (1.1.5)
     minitest (5.27.0)
-    msgpack (1.8.0)
+    msgpack (1.8.7)
     multi_json (1.15.0)
     multi_xml (0.6.0)
     multipart-post (2.4.1)
     mysql2 (0.5.6)
-    net-ftp (0.2.1)
+    net-ftp (0.3.9)
       net-protocol
       time
-    net-http (0.3.2)
-      uri
     net-http-persistent (4.0.6)
       connection_pool (~> 2.2, >= 2.2.4)
     net-imap (0.6.8)
@@ -390,21 +399,23 @@ GEM
       racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-musl)
       racc (~> 1.4)
-    oauth2 (2.0.12)
+    oauth2 (2.1.0)
+      anonymous_loader (~> 0.1, >= 0.1.5)
+      auth-sanitizer (~> 0.2, >= 0.2.5)
       faraday (>= 0.17.3, < 4.0)
       jwt (>= 1.0, < 4.0)
       logger (~> 1.2)
       multi_xml (~> 0.5)
       rack (>= 1.2, < 4)
-      snaky_hash (~> 2.0, >= 2.0.3)
-      version_gem (>= 1.1.8, < 3)
-    oj (3.16.11)
+      snaky_hash (~> 2.0, >= 2.0.9)
+      version_gem (~> 1.1, >= 1.1.17)
+    oj (3.17.8)
       bigdecimal (>= 3.0)
-      ostruct (>= 0.2)
-    omniauth (2.1.3)
-      hashie (>= 3.4.6)
-      rack (>= 2.2.3)
-      rack-protection
+    omniauth (2.4.2)
+      hashie (>= 3.5.2)
+      logger
+      rack (>= 2.2.8)
+      rack-protection (>= 2.2.0)
     omniauth-github (2.0.1)
       omniauth (~> 2.0)
       omniauth-oauth2 (~> 1.8)
@@ -440,21 +451,23 @@ GEM
     pry (0.15.2)
       coderay (~> 1.1)
       method_source (~> 1.0)
+    pstore (0.3.0)
     public_suffix (6.0.2)
-    puma (5.6.9)
+    puma (8.1.3)
       nio4r (~> 2.0)
     racc (1.8.1)
-    rack (2.2.25)
-    rack-protection (3.2.0)
+    rack (3.2.9)
+    rack-protection (4.2.2)
       base64 (>= 0.1.0)
-      rack (~> 2.2, >= 2.2.4)
-    rack-session (1.0.2)
-      rack (< 3)
+      logger (>= 1.6.0)
+      rack (>= 3.0.0, < 4)
+    rack-session (2.1.2)
+      base64 (>= 0.1.0)
+      rack (>= 3.0.0)
     rack-test (2.3.0)
       rack (>= 1.3)
-    rackup (1.0.1)
-      rack (< 3)
-      webrick
+    rackup (2.3.1)
+      rack (>= 3)
     rails (8.1.4.1)
       actioncable (= 8.1.4.1)
       actionmailbox (= 8.1.4.1)
@@ -535,7 +548,7 @@ GEM
       http-cookie (>= 1.0.2, < 2.0)
       mime-types (>= 1.16, < 4.0)
       netrc (~> 0.8)
-    rexml (3.4.1)
+    rexml (3.4.4)
     rouge (4.5.2)
     rspec-core (3.13.5)
       rspec-support (~> 3.13.0)
@@ -569,15 +582,14 @@ GEM
       parser (>= 3.3.7.2)
       prism (~> 1.4)
     ruby-progressbar (1.13.0)
-    ruby2_keywords (0.0.5)
     ruby_dig (0.0.2)
     ruby_parser (3.21.1)
       racc (~> 1.5)
       sexp_processor (~> 4.16)
     rubyzip (2.4.1)
-    sanitize (6.1.3)
-      crass (~> 1.0.2)
-      nokogiri (>= 1.12.0)
+    sanitize (7.0.2)
+      crass (~> 1.0.8)
+      nokogiri (>= 1.19.7)
     sass-rails (6.0.0)
       sassc-rails (~> 2.1, >= 2.1.1)
     sassc (2.4.0)
@@ -612,9 +624,9 @@ GEM
       simplecov (~> 0.19)
     simplecov-html (0.13.1)
     simplecov_json_formatter (0.1.4)
-    snaky_hash (2.0.3)
+    snaky_hash (2.0.9)
       hashie (>= 0.1.0, < 6)
-      version_gem (>= 1.1.8, < 3)
+      version_gem (~> 1.1, >= 1.1.16)
     sparql (3.3.2)
       builder (~> 3.2, >= 3.2.4)
       ebnf (~> 2.5)
@@ -675,7 +687,7 @@ GEM
     unicode-types (1.10.0)
     uri (1.1.2)
     useragent (0.16.11)
-    version_gem (1.1.8)
+    version_gem (1.1.17)
     view_component (4.24.0)
       actionview (>= 7.1.0)
       activesupport (>= 7.1.0)
@@ -689,12 +701,11 @@ GEM
       addressable (>= 2.8.0)
       crack (>= 0.3.2)
       hashdiff (>= 0.4.0, < 2.0.0)
-    webrick (1.9.2)
     websocket (1.2.11)
-    websocket-driver (0.8.2)
+    websocket-driver (0.9.1)
       base64
-      websocket-extensions (>= 0.1.0)
-    websocket-extensions (0.1.5)
+      websocket-extensions (>= 0.2.0)
+    websocket-extensions (0.3.0)
     will_paginate (3.3.1)
     xpath (3.2.0)
       nokogiri (~> 1.8)
@@ -711,7 +722,7 @@ PLATFORMS
 DEPENDENCIES
   bcrypt_pbkdf (>= 1.0, < 2.0)
   bootsnap
-  bootstrap (~> 4.2.0)
+  bootstrap (~> 4.6)
   brakeman
   capistrano (~> 3.11)
   capistrano-bundler
@@ -722,13 +733,11 @@ DEPENDENCIES
   capybara
   chart-js-rails
   color (~> 1.8)
-  concurrent-ruby (= 1.3.4)
   countries (~> 5.7)
   dalli
   debug
   deepl-rb
   ed25519 (>= 1.2, < 2.0)
-  ffi (~> 1.16.3)
   flag-icons-rails (~> 3.4)
   flipper
   flipper-active_record
@@ -753,8 +762,7 @@ DEPENDENCIES
   minitest (~> 5.27)
   multi_json
   mysql2
-  net-ftp (~> 0.2.0)
-  net-http (~> 0.3.2)
+  net-ftp
   nokogiri (~> 1.18)
   oj
   omniauth
@@ -765,7 +773,7 @@ DEPENDENCIES
   omniauth-rails_csrf_protection (~> 2.0)
   ontologies_api_client!
   pry
-  puma (~> 5.0)
+  puma (~> 8.1)
   rails (~> 8.1.0)
   rails-i18n (~> 8.0)
   rdf-rdfxml
@@ -796,4 +804,4 @@ DEPENDENCIES
   will_paginate (~> 3.0)
 
 BUNDLED WITH
-   2.6.3
+  4.1.1

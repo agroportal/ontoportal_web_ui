@@ -14,8 +14,9 @@ export default class extends Controller {
   }
 
   select (event) {
-    this.element.querySelector('a.active')?.classList.toggle('active')
-    event.currentTarget.classList.toggle('active')
+    // Parent paths mode highlights every occurrence of the selected class
+    this.element.querySelectorAll('a.active').forEach(link => link.classList.remove('active'))
+    event.currentTarget.classList.add('active')
     this.#afterClick(event.currentTarget)
   }
 

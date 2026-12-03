@@ -33,7 +33,7 @@ if %w[production staging appliance].include?(rails_env)
   # This directive tells Puma to first boot the application and load code
   # before forking the application. This takes advantage of Copy On Write
   # process behavior so workers use less memory. If you use this option
-  # you need to make sure to reconnect any threads in the `on_worker_boot`
+  # you need to make sure to reconnect any threads in the `before_worker_boot`
 
   preload_app!
 
@@ -51,7 +51,7 @@ if %w[production staging appliance].include?(rails_env)
   # recommended that you close any connections to the database before workers
   # are forked to prevent connection leakage.
 
-  on_worker_boot do
+  before_worker_boot do
     puts "Puma: Reconnecting after fork..."
     ActiveRecord::Base.establish_connection if defined?(ActiveRecord)
 

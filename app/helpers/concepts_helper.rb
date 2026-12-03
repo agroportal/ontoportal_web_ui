@@ -2,6 +2,9 @@
 module ConceptsHelper
   include TermsReuses, UrlsHelper
 
+  # conceptid asking the tree for its top level
+  TREE_ROOT_ID = 'root'
+
   def concept_path(id, ontology_id, language)
     "/ontologies/#{ontology_id}?p=classes&conceptid=#{escape(id)}&language=#{language}"
   end
@@ -32,6 +35,28 @@ module ConceptsHelper
                                            auto_click: auto_click, submission: submission) do |child|
       concept_tree_data(acronym, child, language, concept_schemes)
     end
+  end
+
+  # Tree mode params the tree frame carries, so the modes survive reloads and
+  # shared links. Example: "&tree_mode=paths&tree_roots=full".
+  def tree_mode_query
+    path_mode = ClassTreeService::PathMode.parse(params[:tree_mode])
+    root_set = ClassTreeService::RootSet.parse(params[:tree_roots])
+
+    query = ''
+    query += "&tree_mode=#{path_mode}" if path_mode == ClassTreeService::PathMode::ALL
+    query += "&tree_roots=#{root_set}" if root_set == ClassTreeService::RootSet::ALL
+    query
+  end
+
+  # Concept the tree frame opens on. With no class requested, an ontology with
+  # declared roots opens on its root list rather than drilling into the first.
+  def tree_start_id(concept, submission)
+    return concept.id if concept_id_param_exist?(params)
+    return concept.id if ClassTreeService::RootSet.parse(params[:tree_roots]) == ClassTreeService::RootSet::ALL
+    return concept.id unless ClassTreeService.declares_roots?(submission)
+
+    TREE_ROOT_ID
   end
 
   def exclude_relation?(relation_to_check, ontology = nil)
