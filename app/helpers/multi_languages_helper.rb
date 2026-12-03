@@ -43,6 +43,8 @@ module MultiLanguagesHelper
     {
       en: { badge: nil, disabled: false },
       fr: { badge: nil, disabled: false },
+      # Brazilian Portuguese wording; beta until Embrapa reviews the translation
+      pt: { badge: 'beta', disabled: false, flag: 'br' },
       it: { badge: 'coming', disabled: true },
       de: { badge: 'coming', disabled: true }
     }
@@ -62,7 +64,7 @@ module MultiLanguagesHelper
         languages.each do |lang, metadata|
           s.with_item do
             text = content_tag(:div, class: 'd-flex align-items-center') do
-              content_tag(:span, render(LanguageFieldComponent.new(value: lang, auto_label: true)), class: 'mr-1') + beta_badge(metadata[:badge])
+              content_tag(:span, render(LanguageFieldComponent.new(value: lang, auto_label: true, flag: metadata[:flag])), class: 'mr-1') + beta_badge(metadata[:badge])
             end
             link_options = { data: { turbo: false } }
 
@@ -87,7 +89,7 @@ module MultiLanguagesHelper
 
   def search_languages
     # top ten spoken languages
-    portal_languages.keys + %w[zh es hi ar bn pt ru ur id]
+    portal_languages.keys + %w[zh es hi ar bn ru ur id]
   end
 
   def search_language_selector(id: 'search_language', name: 'search_language', selected: nil)
