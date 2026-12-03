@@ -6,7 +6,8 @@ const TREE_MODE_PARAMS = ["tree_mode", "tree_roots"]
 // Connects to data-controller="class-search"
 export default class extends OntoportalAutocompleteController {
     static values = {
-        spinnerSrc: String
+        spinnerSrc: String,
+        language: String
     }
     connect() {
         super.connect()
@@ -22,7 +23,7 @@ export default class extends OntoportalAutocompleteController {
         // Appropriate value selected
         if (li.extra) {
             let sValue = jQuery("#jump_to_concept_id").val()
-            Turbo.visit("/ontologies/" + jQuery(document).data().bp.ontology.acronym + "/?p=classes&conceptid=" + encodeURIComponent(sValue) + "&jump_to_nav=true" + this.#treeModeQuery())
+            Turbo.visit("/ontologies/" + jQuery(document).data().bp.ontology.acronym + "/?p=classes&conceptid=" + encodeURIComponent(sValue) + "&jump_to_nav=true&language=" + encodeURIComponent(this.languageValue) + this.#treeModeQuery())
         }
     }
 

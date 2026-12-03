@@ -5,6 +5,7 @@
   = text_field_tag("search_box", nil, class: "form-control rounded-right", placeholder: t("ontologies.concepts_browsers.placeholder_jump"), aria: {label: t("ontologies.concepts_browsers.label_jump")},
                 data: {controller: 'class-search-auto-complete',
                        'class-search-auto-complete-ontology-acronym-value': @ontology.acronym,
+                       'class-search-auto-complete-language-value': request_lang,
                           'class-search-auto-complete-spinner-src-value': asset_path("jquery.simple.tree/spinner.gif")})
   = hidden_field_tag("jump_to_concept_id")
   - if skos?

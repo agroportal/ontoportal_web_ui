@@ -48,6 +48,7 @@ class SearchController < ApplicationController
       params.delete("ontologies")
     end
     search_page = LinkedData::Client::Models::Class.search(params[:q], params)
+    @search_query = params[:q].delete_suffix('*')
 
     @results = search_page.collection
 
@@ -84,7 +85,7 @@ class SearchController < ApplicationController
       # This is nasty, but hard to workaround unless we rewrite everything (form_autocomplete, jump_to, crossdomain_autocomplete)
       # to use JSON from the bottom up. To avoid this, we pass a tab separated column list
       # Columns: synonym
-      json << "|#{(result.synonym || []).join(";")}"
+      json << "|#{all_languages(result.synonym).join(";")}"
       if params[:id] && params[:id].split(",").length == 1
         json << "|#{CGI.escape(definition_text(result.definition))}#{separator}"
       else
@@ -186,7 +187,14 @@ class SearchController < ApplicationController
   # is an autocomplete answering while the user types - so a node is left out
   # rather than pasted in as the sentence it is not.
   def definition_text(definitions)
-    Array(definitions).reject { |value| link?(value) }.join('. ')
+    all_languages(definitions).reject { |value| link?(value) }.join('. ')
+  end
+
+  # With lang=all the API gives one list of values per language
+  def all_languages(values)
+    values = language_hash(values, multiple: true)
+    values = values.values if values.is_a?(Hash)
+    Array(values).flatten
   end
 
   def check_params_query(params)
