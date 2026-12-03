@@ -1,0 +1,63 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: wailkouicemm <kw_kouicem@esi.dz>
+Date: Wed, 28 Oct 2026 12:11:59 +0100
+Subject: [PATCH] feat(webvowl): receive the graph data from the portal page
+
+---
+ public/webvowl/index.html | 43 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+
+diff --git a/public/webvowl/index.html b/public/webvowl/index.html
+index 7dc5c9f3e..340435930 100644
+--- a/public/webvowl/index.html
++++ b/public/webvowl/index.html
+@@ -504,6 +504,49 @@
+ 
+     </main>
+     <script src="js/d3.min.js"></script>
++    <script>
++        if ( location.pathname.indexOf("/webvowl/") === 0 && window.parent !== window ) {
++            (function (){
++                var documentId = Math.random().toString(36).slice(2),
++                    received = false;
++
++                function askForJson(){
++                    if ( !received ) {
++                        window.parent.postMessage({ type: "vowl-ready", id: documentId }, "*");
++                    }
++                }
++
++                var receivedJson = new Promise(function ( resolve ){
++                    window.addEventListener("message", function ( event ){
++                        if ( event.source !== window.parent || !event.data ) return;
++                        if ( event.data.type === "vowl-json" && !received ) {
++                            received = true;
++                            resolve(new TextDecoder().decode(event.data.buffer));
++                        } else if ( event.data.type === "vowl-ping" ) {
++                            askForJson();
++                        }
++                    });
++                });
++                var xhr = d3.xhr;
++                d3.xhr = function ( url, mimeType, callback ){
++                    if ( url === "./data/ontology.json" && callback instanceof Function ) {
++                        receivedJson.then(function ( text ){
++                            callback(null, { responseText: text });
++                        });
++                        return;
++                    }
++                    return xhr.apply(this, arguments);
++                };
++                var drawn = setInterval(function (){
++                    if ( document.querySelector("svg .node") ) {
++                        clearInterval(drawn);
++                        window.parent.postMessage({ type: "vowl-drawn" }, "*");
++                    }
++                }, 250);
++                askForJson();
++            })();
++        }
++    </script>
+     <script src="js/webvowl.js"></script>
+     <script src="js/webvowl.app.js"></script>
+     <script>

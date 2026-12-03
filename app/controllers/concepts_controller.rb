@@ -100,7 +100,7 @@ class ConceptsController < ApplicationController
     if @ontology.nil? || @ontology.errors
       ontology_not_found(params[:ontology])
     else
-      @submission = @ontology.explore.latest_submission(include: 'uriRegexPattern,preferredNamespaceUri,naturalLanguage')
+      @submission = @ontology.explore.latest_submission(include: 'uriRegexPattern,preferredNamespaceUri,naturalLanguage,hasOntologyRootTerm,hasOntologyLanguage')
       get_class(params) # application_controller
 
       not_found(t('concepts.missing_roots')) if @root.nil?

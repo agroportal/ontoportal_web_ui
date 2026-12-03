@@ -485,6 +485,7 @@ module OntologiesHelper
       sections += %w[schemes collections] if skos?
       sections += %w[instances] unless skos?
       sections += %w[notes mappings widgets]
+      sections << 'visualization' if vowl_enabled? && vowl_ready?(@submission_latest)
       sections << 'sparql' if sparql_enabled?
     end
     sections
@@ -494,7 +495,32 @@ module OntologiesHelper
     Array(submission&.submissionStatus).include?('DOCUMENTATION')
   end
 
+  def oops_report_url(acronym)
+    "#{rest_url}/ontologies/#{acronym}/oops"
+  end
 
+  def oops_report(acronym)
+    conn = Faraday.new do |f|
+      f.options.timeout = 10
+      f.options.open_timeout = 5
+      f.headers['Authorization'] = "apikey token=#{get_apikey}"
+    end
+    response = conn.get(oops_report_url(acronym))
+    return nil unless response.status.eql?(200)
+
+    MultiJson.load(response.body.force_encoding('UTF-8'))
+  rescue StandardError => e
+    Rails.logger.warn "Stored OOPS report unavailable for #{acronym}: #{e.message}"
+    nil
+  end
+
+  def oops_importance_class(importance)
+    case importance
+    when 'CRITICAL' then 'bg-danger'
+    when 'IMPORTANT' then 'bg-warning'
+    else 'bg-secondary'
+    end
+  end
 
   def not_ready_submission_alert(ontology: @ontology, submission: @submission, old_submission_ready: @old_submission_ready)
     if ontology.admin?(session[:user])
@@ -690,6 +716,15 @@ module OntologiesHelper
       title = "<b>#{label}</b>" + values.map { |v| "<br>" + link_to(v, v, target: '_blank') }.join
       ontology_icon_button(icon, "javascript:void(0);", title, interactive: true)
     end
+  end
+
+  def vowl_enabled?
+    user = session[:user] rescue nil
+    Flipper.enabled?('WEBVOWL', user)
+  end
+
+  def vowl_ready?(submission = @submission_latest)
+    Array(submission&.submissionStatus).include?('VOWL')
   end
 
   def ontology_icon_button(icon, url, title, interactive: false, **options)
