@@ -3,6 +3,7 @@ import { Controller } from '@hotwired/stimulus'
 // Remembered across ontologies and visits until turned off
 const STORAGE_KEY = 'tree-paths-mode'
 const TREE_MODE_PARAM = 'tree_mode'
+const CONCEPT_PARAM = 'conceptid'
 // tree_mode values, as in ClassTreeService::PathMode
 const PathMode = Object.freeze({ SINGLE: 'single', ALL: 'paths' })
 
@@ -26,6 +27,26 @@ export default class extends Controller {
     this.#setMode(this.#frameMode() === PathMode.ALL ? PathMode.SINGLE : PathMode.ALL)
   }
 
+  // Keeps paths mode on the class selected in the tree. Clicking a node only
+  // updates the details pane, so the tree would keep showing the previous
+  // class's paths, or the root list when the tab opened on none.
+  follow (event) {
+    if (this.#frameMode() !== PathMode.ALL) {
+      return
+    }
+
+    const frame = document.getElementById(this.frameIdValue)
+    if (!frame?.contains(event.target)) {
+      return
+    }
+
+    if (event.detail?.data?.conceptid === this.#frameConceptId()) {
+      return
+    }
+
+    this.#setMode(PathMode.ALL)
+  }
+
   #setMode (mode) {
     const frame = document.getElementById(this.frameIdValue)
     const src = frame?.getAttribute('src')
@@ -44,7 +65,7 @@ export default class extends Controller {
     // updates the details pane, leaving the frame's conceptid stale
     const conceptId = this.#selectedConceptId()
     if (conceptId) {
-      url.searchParams.set('conceptid', conceptId)
+      url.searchParams.set(CONCEPT_PARAM, conceptId)
     }
 
     this.#storeMode(mode)
@@ -65,6 +86,16 @@ export default class extends Controller {
 
     const mode = new URL(src, document.location.origin).searchParams.get(TREE_MODE_PARAM)
     return mode === PathMode.ALL ? PathMode.ALL : PathMode.SINGLE
+  }
+
+  // Class the tree was built around, e.g. "root" when the tab opened on none
+  #frameConceptId () {
+    const src = document.getElementById(this.frameIdValue)?.getAttribute('src')
+    if (!src) {
+      return null
+    }
+
+    return new URL(src, document.location.origin).searchParams.get(CONCEPT_PARAM)
   }
 
   #reflect (mode) {

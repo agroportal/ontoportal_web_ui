@@ -21,7 +21,8 @@
     %button.rounded-button.tree-paths-toggle{type: 'button', class: ('active' if paths_on),
       title: t('ontologies.concepts_browsers.parent_paths_tooltip'),
       aria: {label: t('ontologies.concepts_browsers.parent_paths'), pressed: paths_on.to_s},
-      data: {controller: 'tree-paths-toggle tooltip', action: 'tree-paths-toggle#toggle',
+      data: {controller: 'tree-paths-toggle tooltip',
+             action: 'tree-paths-toggle#toggle clicked@document->tree-paths-toggle#follow',
              'tree-paths-toggle-active-class': 'active'}}
       = inline_svg_tag 'icons/list-tree.svg', class: 'svg-icon'
     %div#sd_content.px-1{style: 'overflow-y: scroll; height: 60vh;'}
