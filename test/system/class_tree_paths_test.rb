@@ -14,6 +14,8 @@ class ClassTreePathsTest < ApplicationSystemTestCase
 
   PATHS_MODE = 'tree_mode=paths'
   TOGGLE = '.tree-paths-toggle'
+  SEARCH_BOX = '#search_box'
+  SEARCH_RESULT = '.ac_results li'
   TREE = '#concepts_tree_view'
   # Sub-trees reuse the frame id, without a src
   TREE_FRAME = 'turbo-frame#concepts_tree_view[src]'
@@ -39,6 +41,21 @@ class ClassTreePathsTest < ApplicationSystemTestCase
     click_link 'Classes'
     assert_tree_frame ":not([src*='#{PATHS_MODE}'])"
     assert_selector "#{TOGGLE}[aria-pressed='false']"
+  end
+
+  test 'parent paths turn on after a jump from the search box' do
+    visit STY_PATH
+    click_link 'Classes'
+    assert_tree_frame "[src*='#{ENTITY_ID}']"
+
+    # The jump opens the Classes tab on Physical Object
+    find(SEARCH_BOX).send_keys(PHYSICAL_OBJECT)
+    find(SEARCH_RESULT, text: PHYSICAL_OBJECT).click
+    assert_tree_frame "[src*='#{PHYSICAL_OBJECT_ID}']"
+
+    find(TOGGLE).click
+    assert_tree_frame "[src*='#{PATHS_MODE}'][src*='#{PHYSICAL_OBJECT_ID}']"
+    assert_selector "#{TOGGLE}[aria-pressed='true']"
   end
 
   private

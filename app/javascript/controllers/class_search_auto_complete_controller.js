@@ -23,7 +23,9 @@ export default class extends OntoportalAutocompleteController {
         // Appropriate value selected
         if (li.extra) {
             let sValue = jQuery("#jump_to_concept_id").val()
-            Turbo.visit("/ontologies/" + jQuery(document).data().bp.ontology.acronym + "/?p=classes&conceptid=" + encodeURIComponent(sValue) + "&jump_to_nav=true" + this.#treeModeQuery())
+            // Full page load, as with Turbo Drive off: a Turbo visit re-runs
+            // the bundle from <body>, so every controller would connect twice
+            window.location.assign("/ontologies/" + jQuery(document).data().bp.ontology.acronym + "/?p=classes&conceptid=" + encodeURIComponent(sValue) + "&jump_to_nav=true" + this.#treeModeQuery())
         }
     }
 
