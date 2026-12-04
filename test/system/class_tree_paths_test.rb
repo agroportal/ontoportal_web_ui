@@ -23,25 +23,38 @@ class ClassTreePathsTest < ApplicationSystemTestCase
     WebMock.disable!
   end
 
-  test 'parent paths follow the class selected in the tree' do
-    # Classes opened from the summary, on Entity
+  test 'parent paths turn off on another class' do
+    open_paths_of_physical_object
+
+    # Selecting Entity rebuilds its tree, parent paths off
+    find("#{TREE} a.tree-link", exact_text: ENTITY).click
+    assert_tree_frame "[src*='#{ENTITY_ID}']:not([src*='#{PATHS_MODE}'])"
+    assert_selector "#{TOGGLE}[aria-pressed='false']"
+  end
+
+  test 'parent paths start off on a new visit' do
+    open_paths_of_physical_object
+
+    visit STY_PATH
+    click_link 'Classes'
+    assert_tree_frame ":not([src*='#{PATHS_MODE}'])"
+    assert_selector "#{TOGGLE}[aria-pressed='false']"
+  end
+
+  private
+
+  # Classes opened from the summary, on Entity, then the paths of
+  # Physical Object: Entity > Physical Object
+  def open_paths_of_physical_object
     visit STY_PATH
     click_link 'Classes'
     assert_tree_frame "[src*='#{ENTITY_ID}']"
 
-    # Paths of Physical Object: Entity > Physical Object
     find("#{TREE} ##{ENTITY_ID}_open_link a").click
     find("#{TREE} a.tree-link", text: PHYSICAL_OBJECT).click
     find(TOGGLE).click
     assert_tree_frame "[src*='#{PATHS_MODE}'][src*='#{PHYSICAL_OBJECT_ID}']"
-
-    # Selecting Entity rebuilds the tree around it, still in paths mode
-    find("#{TREE} a.tree-link", exact_text: ENTITY).click
-    assert_tree_frame "[src*='#{PATHS_MODE}'][src*='#{ENTITY_ID}']"
-    assert_selector "#{TOGGLE}[aria-pressed='true']"
   end
-
-  private
 
   def assert_tree_frame(attributes)
     assert_selector "#{TREE_FRAME}[complete]#{attributes}", visible: :all, wait: TREE_LOAD_WAIT_S

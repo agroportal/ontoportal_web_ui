@@ -1,7 +1,8 @@
 import OntoportalAutocompleteController from "./ontoportal_autocomplete_controller";
 
-// Tree frame params set by tree-paths-toggle and tree-roots-toggle
-const TREE_MODE_PARAMS = ["tree_mode", "tree_roots"]
+// Tree frame params set by tree-roots-toggle. Parent paths start off on
+// each class.
+const TREE_MODE_PARAMS = ["tree_roots"]
 
 // Connects to data-controller="class-search"
 export default class extends OntoportalAutocompleteController {
@@ -26,8 +27,8 @@ export default class extends OntoportalAutocompleteController {
         }
     }
 
-    // The tree frame's modes (parent paths, all roots), so the full page visit
-    // keeps them. Example: "&tree_mode=paths&tree_roots=full"
+    // The tree frame's root set, so the full page visit keeps it.
+    // Example: "&tree_roots=full"
     #treeModeQuery() {
         const src = document.getElementById("concepts_tree_view")?.getAttribute("src")
         if (!src) {

@@ -1,7 +1,5 @@
 import { Controller } from '@hotwired/stimulus'
 
-// Remembered across ontologies and visits until turned off
-const STORAGE_KEY = 'tree-paths-mode'
 const TREE_MODE_PARAM = 'tree_mode'
 const CONCEPT_PARAM = 'conceptid'
 // tree_mode values, as in ClassTreeService::PathMode
@@ -11,25 +9,18 @@ const PathMode = Object.freeze({ SINGLE: 'single', ALL: 'paths' })
 //
 // Switches the class tree between the single path to the selected class and
 // every parent path to it, by setting tree_mode=paths on the tree frame's src,
-// which reloads the frame.
+// which reloads the frame. Off on each newly opened class.
 export default class extends Controller {
   static values = { frameId: { type: String, default: 'concepts_tree_view' } }
   static classes = ['active']
-
-  connect () {
-    // A stored preference applies to pages opened without tree_mode
-    if (this.#storedMode() === PathMode.ALL && this.#frameMode() !== PathMode.ALL) {
-      this.#setMode(PathMode.ALL)
-    }
-  }
 
   toggle () {
     this.#setMode(this.#frameMode() === PathMode.ALL ? PathMode.SINGLE : PathMode.ALL)
   }
 
-  // Keeps paths mode on the class selected in the tree. Clicking a node only
-  // updates the details pane, so the tree would keep showing the previous
-  // class's paths, or the root list when the tab opened on none.
+  // Turns paths mode off on another class selected in the tree. Clicking a
+  // node only updates the details pane, so the tree would keep showing the
+  // previous class's paths.
   follow (event) {
     if (this.#frameMode() !== PathMode.ALL) {
       return
@@ -44,7 +35,7 @@ export default class extends Controller {
       return
     }
 
-    this.#setMode(PathMode.ALL)
+    this.#setMode(PathMode.SINGLE)
   }
 
   #setMode (mode) {
@@ -68,7 +59,6 @@ export default class extends Controller {
       url.searchParams.set(CONCEPT_PARAM, conceptId)
     }
 
-    this.#storeMode(mode)
     this.#reflect(mode)
     frame.setAttribute('src', url.pathname + url.search)
   }
@@ -104,27 +94,5 @@ export default class extends Controller {
       this.element.classList.toggle(this.activeClass, on)
     }
     this.element.setAttribute('aria-pressed', on.toString())
-  }
-
-  // localStorage throws when disabled (private mode): the mode then works for
-  // this page only
-  #storedMode () {
-    try {
-      return window.localStorage.getItem(STORAGE_KEY)
-    } catch {
-      return null
-    }
-  }
-
-  #storeMode (mode) {
-    try {
-      if (mode === PathMode.ALL) {
-        window.localStorage.setItem(STORAGE_KEY, mode)
-      } else {
-        window.localStorage.removeItem(STORAGE_KEY)
-      }
-    } catch {
-      // not remembered, see #storedMode
-    }
   }
 }
