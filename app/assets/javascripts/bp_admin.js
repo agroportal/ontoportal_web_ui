@@ -358,7 +358,8 @@ function ProcessOntologies(action) {
     run_metrics: "CALCULATION OF ONTOLOGY METRICS",
     generate_foops: "FAIRNESS ASSESSMENT WITH FOOPS!",
     generate_oops: "SCAN OF ONTOLOGY MODELLING PITFALLS (OOPS!)",
-    generate_vowl: "VISUALISATION DATA GENERATION (WEBVOWL)"
+    generate_vowl: "VISUALISATION DATA GENERATION (WEBVOWL)",
+    generate_documentation: "DOCUMENTATION GENERATION (WIDOCO)"
   };
   AjaxAction.call(this, "PUT", actions[action], "ontologies", false, {actions: action});
   this.setSelectedOntologies();
@@ -616,7 +617,7 @@ jQuery(".admin.index").ready(function() {
   displayOntologies({}, DUMMY_ONTOLOGY);
 
 
-  jQuery("div.ontology_nav").html('<span class="toggle-row-display">' + showOntologiesToggleLinks(problemOnly) + '</span><span style="padding-left:30px;">Apply to Selected Rows:&nbsp;&nbsp;&nbsp;&nbsp;<select id="admin_action" name="admin_action"><option value="">Please Select</option><option value="delete">Delete</option><option value="all">Process</option><option value="process_annotator">Annotate</option><option value="diff">Diff</option><option value="index_search">Index</option><option value="run_metrics">Metrics</option><option value="generate_foops">FOOPS!</option><option value="generate_oops">OOPS!</option><option value="generate_vowl">WebVOWL</option></select>&nbsp;&nbsp;&nbsp;&nbsp;<a class="link_button ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" href="javascript:;" id="admin_action_submit"><span class="ui-button-text">Go</span></a></span>');
+  jQuery("div.ontology_nav").html('<span class="toggle-row-display">' + showOntologiesToggleLinks(problemOnly) + '</span><span style="padding-left:30px;">Apply to Selected Rows:&nbsp;&nbsp;&nbsp;&nbsp;<select id="admin_action" name="admin_action"><option value="">Please Select</option><option value="delete">Delete</option><option value="all">Process</option><option value="process_annotator">Annotate</option><option value="diff">Diff</option><option value="index_search">Index</option><option value="run_metrics">Metrics</option><option value="generate_foops">FOOPS!</option><option value="generate_oops">OOPS!</option><option value="generate_vowl">WebVOWL</option><option value="generate_documentation">Widoco</option></select>&nbsp;&nbsp;&nbsp;&nbsp;<a class="link_button ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" href="javascript:;" id="admin_action_submit"><span class="ui-button-text">Go</span></a></span>');
 
   // toggle between all and problem ontologies
   jQuery.fn.dataTable.ext.search.push(
