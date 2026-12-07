@@ -18,6 +18,9 @@ class HomeController < ApplicationController
       end
     end
     @portals_instances = active_ontoportal_instances
+
+    catalog = portal_catalog
+    @json_ld = SchemaOrg.data_catalog(catalog) if catalog
   end
 
   # Add a new action for the metrics frame
@@ -207,6 +210,15 @@ class HomeController < ApplicationController
 
     # Describe this portal from its own API rather than from the publicly advertised one
     portal.merge(api: helpers.rest_url)
+  end
+
+  # The API root is this portal's catalog record
+  def portal_catalog
+    catalog = LinkedData::Client::Models::SemanticArtefactCatalog.get
+    catalog if catalog.is_a?(LinkedData::Client::Models::SemanticArtefactCatalog)
+  rescue StandardError, ApiServerError => e
+    Rails.logger.warn("Could not read the portal catalog: #{e.message}")
+    nil
   end
 
   def get_portal_config

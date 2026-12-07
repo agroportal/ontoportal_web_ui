@@ -18,6 +18,7 @@
     <% if @title.nil? %><%= $ORG_SITE %>
     <% else %><%= "#{@title} | #{$ORG_SITE}" %>
     <% end %></title>
+  <%= json_ld_tag(@json_ld) %>
 
   <link rel="shortcut icon" href="/fav.ico" type="image/x-icon"/>
   <!-- Fonts -->

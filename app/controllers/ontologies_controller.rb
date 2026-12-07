@@ -386,6 +386,7 @@ class OntologiesController < ApplicationController
     if request.xhr?
       render partial: 'ontologies/sections/metadata', layout: false
     else
+      @json_ld = SchemaOrg.dataset(@ontology, @submission_latest) if @submission_latest
       render partial: 'ontologies/sections/metadata', layout: 'ontology_viewer'
     end
   end

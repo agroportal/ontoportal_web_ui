@@ -6,6 +6,7 @@
     <meta name="turbo-cache-control" content="no-cache">
 
     %title= @title.nil? ? "#{$ORG_SITE}" : "#{@title} | #{$ORG_SITE}"
+    = json_ld_tag(@json_ld)
 
     = csrf_meta_tag
 
