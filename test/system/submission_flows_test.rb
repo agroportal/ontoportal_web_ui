@@ -12,6 +12,11 @@ class SubmissionFlowsTest < ApplicationSystemTestCase
     @groups = create_groups
     @categories = create_categories
     @user_bob = create_user(@user_bob)
+
+    # Unique per test: ncbo_cron can still be processing the previous test's
+    # ontology when its teardown deletes it, and the late writes land on the
+    # next ontology with that acronym (e.g. statuses of a run it never had)
+    @new_ontology[:acronym] = "ONT#{SecureRandom.hex(3).upcase}"
     @new_ontology[:administeredBy] = [@logged_user.username, @user_bob.username]
     @new_ontology[:hasDomain] = @categories[0..3]
     @new_ontology[:group] = @groups[0..3]
