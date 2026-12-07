@@ -15,7 +15,7 @@ class SchemaOrgPagesTest < ActionDispatch::IntegrationTest
     get '/ontologies/STY', headers: { 'Accept' => 'text/html' }
 
     assert_response :success
-    assert_equal %w[Dataset STY], json_ld.values_at('@type', 'identifier')
+    assert_equal ['Dataset', ['STY']], json_ld.values_at('@type', 'identifier')
   end
 
   private

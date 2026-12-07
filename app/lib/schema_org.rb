@@ -31,7 +31,7 @@ module SchemaOrg
         'url' => submission.URI,                                  # omv:URI
         'sameAs' => submission.homepage,                          # foaf:homepage
         'name' => ontology.name,                                  # omv:name
-        'identifier' => ontology.acronym,                         # omv:acronym
+        'identifier' => identifiers(ontology, submission),        # omv:acronym + dcterms:identifier
         'alternateName' => alternate_names(ontology, submission), # omv:acronym + dcterms:alternative
         'description' => description(submission),                # omv:description, else dcterms:abstract
         'keywords' => keywords(submission),                       # omv:keywords + omv:hasDomain
@@ -54,7 +54,13 @@ module SchemaOrg
         'dateCreated' => submission.creationDate,                 # bpm:creationDate
         'dateModified' => submission.modificationDate,            # omv:modificationDate
         'includedInDataCatalog' => catalogs(submission),          # schema:includedInDataCatalog
-        'distribution' => distribution(submission)                # void:dataDump, omv:hasOntologyLanguage
+        'distribution' => distribution(submission),               # void:dataDump, omv:hasOntologyLanguage
+
+        # Beyond the sheet: submission fields with a 1:1 schema.org property.
+        # dcterms:identifier, mostly DOIs, joins the acronym in identifier.
+        'abstract' => submission.abstract,                        # dcterms:abstract
+        'citation' => submission.publication,                     # bpm:publication
+        'additionalType' => submission.isOfType                   # omv:isOfType
       }.compact_blank
     end
 
@@ -93,6 +99,11 @@ module SchemaOrg
     # The name is no alternate name: AGROVOC's acronym is its name
     def alternate_names(ontology, submission)
       ([ontology.acronym] + Array(submission.alternative)).uniq - [ontology.name]
+    end
+
+    # CROPUSAGE => ["CROPUSAGE", "https://doi.org/10.15454/QHFTMX"]
+    def identifiers(ontology, submission)
+      ([ontology.acronym] + Array(submission.identifier)).uniq
     end
 
     def description(submission)

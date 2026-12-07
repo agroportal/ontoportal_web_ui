@@ -40,7 +40,10 @@ class SchemaOrgTest < ActiveSupport::TestCase
       modificationDate: '2024-04-23T00:00:00.000+00:00',
       includedInDataCatalog: %w[https://agroportal.eu https://fairsharing.org],
       dataDump: 'https://data.agroportal.eu/ontologies/CROPUSAGE/download',
-      hasOntologyLanguage: 'SKOS'
+      hasOntologyLanguage: 'SKOS',
+      identifier: ['https://doi.org/10.15454/QHFTMX'],
+      publication: ['https://doi.org/10.3389/frai.2023.1188036'],
+      isOfType: 'http://omv.ontoware.org/2005/05/ontology#Vocabulary'
     })
 
     assert_equal({
@@ -49,7 +52,7 @@ class SchemaOrgTest < ActiveSupport::TestCase
       'url' => 'https://opendata.inrae.fr/fcu-res/3.3',
       'sameAs' => 'http://ontology.inrae.fr/pmwiki.php/Site/FrenchCropUsage',
       'name' => 'French Crop Usage',
-      'identifier' => 'CROPUSAGE',
+      'identifier' => %w[CROPUSAGE https://doi.org/10.15454/QHFTMX],
       'alternateName' => %w[CROPUSAGE FCU],
       'description' => 'Crops grown in France, by usage',
       'keywords' => ['crops, vegetable, arboriculture', 'http://aims.fao.org/aos/agrovoc/c_1972'],
@@ -75,7 +78,10 @@ class SchemaOrgTest < ActiveSupport::TestCase
                                   { '@type' => 'DataCatalog', 'url' => 'https://fairsharing.org' }],
       'distribution' => { '@type' => 'DataDownload',
                           'contentUrl' => 'https://data.agroportal.eu/ontologies/CROPUSAGE/download',
-                          'encodingFormat' => 'SKOS' }
+                          'encodingFormat' => 'SKOS' },
+      'abstract' => 'Plantes cultivées en France, par usage',
+      'citation' => ['https://doi.org/10.3389/frai.2023.1188036'],
+      'additionalType' => 'http://omv.ontoware.org/2005/05/ontology#Vocabulary'
     }, SchemaOrg.dataset(ontology, submission))
   end
 
@@ -87,6 +93,7 @@ class SchemaOrgTest < ActiveSupport::TestCase
       description: '',
       abstract: 'Covers all areas of interest to FAO',
       keywords: [],
+      identifier: [],
       hasCreator: [person(nil), 'https://data.agroportal.eu/Agents/2ae73dd0'],
       logo: nil
     })
@@ -96,8 +103,9 @@ class SchemaOrgTest < ActiveSupport::TestCase
       '@type' => 'Dataset',
       'url' => 'http://aims.fao.org/aos/agrovoc/',
       'name' => 'AGROVOC',
-      'identifier' => 'AGROVOC',
-      'description' => 'Covers all areas of interest to FAO'
+      'identifier' => ['AGROVOC'],
+      'description' => 'Covers all areas of interest to FAO',
+      'abstract' => 'Covers all areas of interest to FAO'
     }, SchemaOrg.dataset(ontology, submission))
   end
 
