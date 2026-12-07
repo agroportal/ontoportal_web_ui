@@ -108,7 +108,20 @@ class SchemaOrgTest < ActiveSupport::TestCase
       landingPage: 'http://agroportal.eu',
       description: 'AgroPortal is an open, community-oriented repository of ontologies',
       keyword: %w[agriculture food],
-      publisher: [agent(INRAE)]
+      publisher: [agent(INRAE)],
+      identifier: 'https://doi.org/10.17616/R31NJNQH',
+      logo: 'https://example.org/agroportal.png',
+      license: 'https://opensource.org/licenses/BSD-2-Clause',
+      language: ['English'],
+      created: '2015-03-01',
+      creator: [person('Ada Creator')],
+      contributor: [person('Bob Contributor')],
+      rightsHolder: agent(INRAE),
+      bibliographicCitation: ['https://doi.org/10.1016/j.compag.2017.10.012'],
+      # No @type in the API answer, so the client builds an OpenStruct
+      fundedBy: [OpenStruct.new(img_src: 'https://agroportal.eu/assets/logos/inrae.png', url: 'https://www.inrae.fr/')],
+      accessRights: 'public',
+      status: 'production'
     })
 
     assert_equal({
@@ -119,7 +132,19 @@ class SchemaOrgTest < ActiveSupport::TestCase
       'description' => 'AgroPortal is an open, community-oriented repository of ontologies',
       'keywords' => %w[agriculture food],
       'isAccessibleForFree' => true,
-      'publisher' => [INRAE_NODE]
+      'publisher' => [INRAE_NODE],
+      'alternateName' => 'AgroPortal, The home of ontologies and semantic artefacts in agri-food and related domains.',
+      'identifier' => 'https://doi.org/10.17616/R31NJNQH',
+      'image' => 'https://example.org/agroportal.png',
+      'license' => 'https://opensource.org/licenses/BSD-2-Clause',
+      'inLanguage' => ['English'],
+      'dateCreated' => '2015-03-01',
+      'creator' => [{ '@type' => 'Person', 'name' => 'Ada Creator' }],
+      'contributor' => [{ '@type' => 'Person', 'name' => 'Bob Contributor' }],
+      'copyrightHolder' => INRAE_NODE,
+      'citation' => ['https://doi.org/10.1016/j.compag.2017.10.012'],
+      'funder' => [{ '@type' => 'Organization', 'url' => 'https://www.inrae.fr/' }],
+      'conditionsOfAccess' => 'public'
     }, SchemaOrg.data_catalog(catalog))
   end
 

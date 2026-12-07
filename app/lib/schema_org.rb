@@ -38,7 +38,7 @@ module SchemaOrg
         'version' => submission.version,                          # omv:version
         'license' => submission.hasLicense,                       # omv:hasLicense
         'usageInfo' => submission.useGuidelines,                  # cc:useGuidelines
-        'inLanguage' => languages(submission),                    # omv:naturalLanguage
+        'inLanguage' => languages(submission.naturalLanguage),    # omv:naturalLanguage
         'image' => submission.logo,                               # foaf:logo
         'creator' => agents(submission.hasCreator),               # omv:hasCreator
         'publisher' => agents(submission.publisher),              # dcterms:publisher
@@ -63,12 +63,28 @@ module SchemaOrg
       {
         '@context' => CONTEXT,
         '@type' => DATA_CATALOG,
-        'name' => catalog.acronym,                    # omv:acronym
-        'url' => catalog.landingPage,                 # dcat:landingPage
-        'description' => catalog.description,         # dcterms:description
-        'keywords' => catalog.keyword,                # dcat:keyword
-        'isAccessibleForFree' => ACCESSIBLE_FOR_FREE, # NA
-        'publisher' => agents(catalog.publisher)      # dcterms:publisher
+        'name' => catalog.acronym,                        # omv:acronym
+        'url' => catalog.landingPage,                     # dcat:landingPage
+        'description' => catalog.description,             # dcterms:description
+        'keywords' => catalog.keyword,                    # dcat:keyword
+        'isAccessibleForFree' => ACCESSIBLE_FOR_FREE,     # NA
+        'publisher' => agents(catalog.publisher),         # dcterms:publisher
+
+        # Beyond the sheet: catalog fields with a 1:1 schema.org property.
+        # mod:status (creativeWorkStatus) left out on purpose; logo is no
+        # CreativeWork property, so foaf:logo goes to image as for a Dataset.
+        'alternateName' => catalog.title,                 # dcterms:title
+        'identifier' => catalog.identifier,               # dcterms:identifier
+        'image' => catalog.logo,                          # foaf:logo
+        'license' => catalog.license,                     # dcterms:license
+        'inLanguage' => languages(catalog.language),      # dcterms:language
+        'dateCreated' => catalog.created,                 # dcterms:created
+        'creator' => agents(catalog.creator),             # dcterms:creator
+        'contributor' => agents(catalog.contributor),     # dcterms:contributor
+        'copyrightHolder' => agent(catalog.rightsHolder), # dcterms:rightsHolder
+        'citation' => catalog.bibliographicCitation,      # dcterms:bibliographicCitation
+        'funder' => funders(catalog),                     # foaf:fundedBy
+        'conditionsOfAccess' => catalog.accessRights      # dcterms:accessRights
       }.compact_blank
     end
 
@@ -88,9 +104,10 @@ module SchemaOrg
       (Array(submission.keywords) + Array(submission.hasDomain)).uniq
     end
 
-    # inLanguage takes BCP 47 codes: http://lexvo.org/id/iso639-1/fr => fr
-    def languages(submission)
-      Array(submission.naturalLanguage).map { |uri| uri.to_s.split('/').last }
+    # inLanguage takes BCP 47 codes: http://lexvo.org/id/iso639-1/fr => fr.
+    # Names pass as stored: the catalog says "English".
+    def languages(values)
+      Array(values).map { |value| value.to_s.split('/').last }
     end
 
     def agents(values)
@@ -105,6 +122,13 @@ module SchemaOrg
 
       type = value.agentType == ORGANIZATION_AGENT ? ORGANIZATION : PERSON
       { '@type' => type, 'name' => name, 'url' => value.homepage }.compact_blank
+    end
+
+    # The catalog lists its funders as logo links, without names:
+    # { img_src: "https://agroportal.eu/assets/logos/.../inrae.png", url: "https://www.inrae.fr/" }
+    def funders(catalog)
+      urls = Array(catalog.fundedBy).filter_map { |funder| funder.try(:url).presence }
+      urls.map { |url| { '@type' => ORGANIZATION, 'url' => url } }
     end
 
     # The submission lists catalog URLs: https://fairsharing.org
