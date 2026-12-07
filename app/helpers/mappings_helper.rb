@@ -32,8 +32,7 @@ module MappingsHelper
       ont_name = target_concept.links['ontology']
       ont_link = link_to ont_name, get_inter_portal_ui_link(ont_name, process['name']), target: '_blank'
       source_tooltip = 'Internal-portal'
-    elsif internal_mapping?(target_concept)
-      ont_name = target_concept.links['ontology'].split('/').last
+    elsif (ont_name = portal_acronym(target_concept))
       ont_link = link_to ont_name, ontology_path(ont_name), 'data-turbo-frame': '_top'
       cls_link = raw(get_link_for_cls_ajax(target_concept.id, ont_name, '_top'))
       source_tooltip = 'Internal'
@@ -189,5 +188,15 @@ module MappingsHelper
         (1..6).map { |i| content_tag(:div, '', class: "bubble bubble#{i}") }.join.html_safe +
         content_tag(:div, t('mappings.bubble_view_legend.more_mappings'), class: 'mappings-legend-text')
     end
+  end
+
+  private
+
+  # The acronym of the portal ontology hosting +cls+, or nil. The API returns a
+  # SKOS mapping target as external even when an ontology here hosts it.
+  def portal_acronym(cls)
+    return cls.links['ontology'].split('/').last if internal_mapping?(cls)
+
+    HostingOntologyService.call(cls.id)
   end
 end
