@@ -99,10 +99,10 @@
                         %div
                           -if !not_implemented?(question[1]) && !default_score?(question[1])
                             -if question[1]["points"]
-                              %button.btn.btn-outline-primary{'data-toggle':"collapse" ,'data-target':"#collapse-credits-"+get_name_with_out_dot(question[0])}
+                              %button.btn.btn-outline-primary{'data-bs-toggle':"collapse" ,'data-bs-target':"#collapse-credits-"+get_name_with_out_dot(question[0])}
                                 = t("fair_score.see_possible_credits")
                             -if question[1]["properties"]
-                              %button.btn.btn-outline-primary{'data-toggle':"collapse" ,'data-target':"#collapse-properties-"+get_name_with_out_dot(question[0])}
+                              %button.btn.btn-outline-primary{'data-bs-toggle':"collapse" ,'data-bs-target':"#collapse-properties-"+get_name_with_out_dot(question[0])}
                                 = t("fair_score.see_metadata_used_properties")
                         %div.mt-2
                           -if question[1]["points"]

@@ -4,9 +4,8 @@
     %div.modal-content
       %div.modal-header
         %h5#classPermalinkLabel.modal-title= t('concepts.permanent_link_class')
-        %button.close{type: "button", "data-dismiss": "modal", "aria-label": "Close"}
-          %span{"aria-hidden": "true"} &times;
+        %button.btn-close{type: "button", "data-bs-dismiss": "modal", "aria-label": "Close"}
       %div.modal-body
         = text_field_tag("purl_input", nil, class: "form-control")
       %div.modal-footer
-        %button.btn.btn-secondary{"data-dismiss": "modal"}= t('concepts.close')
+        %button.btn.btn-secondary{"data-bs-dismiss": "modal"}= t('concepts.close')

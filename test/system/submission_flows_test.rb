@@ -609,7 +609,7 @@ class SubmissionFlowsTest < ApplicationSystemTestCase
   end
 
   def open_dropdown(target)
-    find(".dropdown-container .dropdown-title-bar[data-target=\"#{target}\"]").click
+    find(".dropdown-container .dropdown-title-bar[data-bs-target=\"#{target}\"]").click
     sleep 1
   end
 

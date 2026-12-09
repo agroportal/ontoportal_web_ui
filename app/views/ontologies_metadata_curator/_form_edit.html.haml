@@ -5,7 +5,7 @@
       input.value = value
     }
 
-    $('#ontologies-pills-tab a[data-toggle="pill"]').on('shown.bs.tab',  (e) => {
+    $('#ontologies-pills-tab a[data-bs-toggle="pill"]').on('shown.bs.tab',  (e) => {
       saveSelectedTab(e.target.innerHTML.trim())
     })
 
@@ -20,7 +20,7 @@
           - @selected_ontologies.each_with_index do |value, index|
             - onto, sub_i = value
             %li.nav-item
-              %a.nav-link{id: "pills-"+onto+sub_i+"-tab", "data-toggle": "pill", href: "#pills-"+onto+sub_i, class: index.zero? ? 'active' : ''}
+              %a.nav-link{id: "pills-"+onto+sub_i+"-tab", "data-bs-toggle": "pill", href: "#pills-"+onto+sub_i, class: index.zero? ? 'active' : ''}
                 = ontology_submission_id_label(onto, sub_i)
       %div#change_all_warning_container
         = render Display::AlertComponent.new(type: 'warning') do

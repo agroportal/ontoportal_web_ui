@@ -14,15 +14,15 @@
     %lable= t("mappings.mapping_type_selector.mapping_type")
     %div#display_options.mb-3
       %div.mb-3
-        %div.custom-control.custom-radio.custom-control-inline
-          = radio_button_tag "mapping_type", "internal", type?('internal'), {id: 'internal_form_radio', class:'mapping_radio custom-control-input',data: {target:"#internal_form"}, disabled: disabled}
-          %label.custom-control-label{for: "internal_form_radio"}= t("mappings.mapping_type_selector.internal")
-        %div.custom-control.custom-radio.custom-control-inline
-          = radio_button_tag "mapping_type", "interportal", type?('interportal'), {id: 'interportal_form_radio', class:'mapping_radio custom-control-input',data: {target:"#interportal_form"}, disabled: disabled}
-          %label.custom-control-label{for: "interportal_form_radio"}= t("mappings.mapping_type_selector.interportal")
-        %div.custom-control.custom-radio.custom-control-inline
-          = radio_button_tag "mapping_type", "external", type?('external'), {id: 'external_form_radio', class:'mapping_radio custom-control-input', data: {target:"#external_form"}, disabled: disabled}
-          %label.custom-control-label{for: "external_form_radio"}= t("mappings.mapping_type_selector.external")
+        %div.form-check.form-check-inline
+          = radio_button_tag "mapping_type", "internal", type?('internal'), {id: 'internal_form_radio', class:'mapping_radio form-check-input',data: {target:"#internal_form"}, disabled: disabled}
+          %label.form-check-label{for: "internal_form_radio"}= t("mappings.mapping_type_selector.internal")
+        %div.form-check.form-check-inline
+          = radio_button_tag "mapping_type", "interportal", type?('interportal'), {id: 'interportal_form_radio', class:'mapping_radio form-check-input',data: {target:"#interportal_form"}, disabled: disabled}
+          %label.form-check-label{for: "interportal_form_radio"}= t("mappings.mapping_type_selector.interportal")
+        %div.form-check.form-check-inline
+          = radio_button_tag "mapping_type", "external", type?('external'), {id: 'external_form_radio', class:'mapping_radio form-check-input', data: {target:"#external_form"}, disabled: disabled}
+          %label.form-check-label{for: "external_form_radio"}= t("mappings.mapping_type_selector.external")
 
 
     %div#internal_form.mapping_form{style: "display: #{type?('internal') ? 'block':'none'}"}
@@ -40,7 +40,7 @@
       %div.mb-3
         %label{for: :map_to_interportal}= t("mappings.mapping_type_selector.interportal")
         - options = interportal_options
-        = select_tag :map_to_interportal, options_for_select(options, @map_to_interportal), class: "form-control", disabled: disabled
+        = select_tag :map_to_interportal, options_for_select(options, @map_to_interportal), class: "form-select", disabled: disabled
       %div.mb-3
         %label{for:  :map_to_interportal_ontology}= t("mappings.mapping_type_selector.ontology_acronym")
         = text_field_tag :map_to_interportal_ontology, @map_to_interportal_ontology, placeholder: t("mappings.mapping_type_selector.ontology_acronym_placeholder"), class: "form-control", disabled: disabled

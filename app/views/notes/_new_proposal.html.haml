@@ -15,7 +15,7 @@
     .mb-3.d-flex.align-items-center
       %label.w-25{for: 'proposal_type'}
         Proposal type:
-      = select_tag 'proposal[type]', options_for_select(types, type), class: 'proposal_type form-control', id: 'proposal_type', onChange: 'updateProposalForm(event)'
+      = select_tag 'proposal[type]', options_for_select(types, type), class: 'proposal_type form-select', id: 'proposal_type', onChange: 'updateProposalForm(event)'
 
     - if type.eql?('ProposalChangeHierarchy')
       .mb-3

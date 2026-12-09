@@ -407,7 +407,7 @@ module OntologiesHelper
     link_to(section_name(section_title), ontology_path(@ontology.acronym, p: section_title),
             id: "ont-#{section_title}-tab", class: "nav-link #{selected_section?(section_title) ? 'active show' : ''}",
             data: { action: 'click->ontology-viewer-tabs#selectTab',
-                    toggle: "tab", target: "#ont_#{section_title}_content", 'bp-ont-page': section_title,
+                    bs_toggle: "tab", bs_target: "#ont_#{section_title}_content", 'bp-ont-page': section_title,
                     'bp-ont-page-name': ontology_viewer_page_name(@ontology.name, @concept&.prefLabel || '', section_title) })
   end
 
@@ -576,7 +576,7 @@ module OntologiesHelper
 
   def render_permalink_link
     content_tag(:div, class: 'mx-1') do
-      link_to("#classPermalinkModal", class: "class-permalink nav-link", title: t('concepts.permanent_link_class'), aria: { label: t('concepts.permanent_link_class') }, data: { toggle: "modal", current_purl: @current_purl }) do
+      link_to("#classPermalinkModal", class: "class-permalink nav-link", title: t('concepts.permanent_link_class'), aria: { label: t('concepts.permanent_link_class') }, data: { bs_toggle: "modal", current_purl: @current_purl }) do
         content_tag(:i, '', class: "fas fa-link", aria: { hidden: "true" })
       end
     end
@@ -720,7 +720,7 @@ module OntologiesHelper
       content_tag(:div, class: 'dropdown d-inline-block') do
         trigger = link_to(inline_svg("#{icon}.svg", width: '32', height: '32'), '#',
                           class: 'text-decoration-none', id: "dropdown_icon_#{attr}",
-                          data: { toggle: 'dropdown', bs_toggle: 'dropdown' },
+                          data: { bs_toggle: 'dropdown' },
                           aria: { haspopup: 'true', expanded: 'false' },
                           style: 'width: 30px; height: 30px;')
 
