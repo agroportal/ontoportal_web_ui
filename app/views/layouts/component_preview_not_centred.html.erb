@@ -1,8 +1,8 @@
-<html>
+<html data-theme="<%= ui_theme %>">
 <head>
   <title>Component Preview</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <%= stylesheet_link_tag "application" %>
+  <%= stylesheet_tags %>
   <meta name="turbo-prefetch" content="false">
   <%= javascript_include_tag "application_esbuild", "data-turbo-track": "reload", type: "module" %>
   <%= javascript_include_tag "vendor" %>

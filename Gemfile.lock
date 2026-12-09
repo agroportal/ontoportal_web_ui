@@ -160,6 +160,8 @@ GEM
     crass (1.0.8)
     css_parser (1.21.1)
       addressable
+    cssbundling-rails (1.4.3)
+      railties (>= 6.0.0)
     csv (3.3.5)
     dalli (3.2.17)
       logger
@@ -730,6 +732,7 @@ DEPENDENCIES
   chart-js-rails
   color (~> 1.8)
   countries (~> 5.7)
+  cssbundling-rails (~> 1.4)
   dalli
   debug
   deepl-rb
@@ -779,7 +782,6 @@ DEPENDENCIES
   rexml
   rspec-rails
   rubocop
-  sassc-rails
   selenium-webdriver
   sentry-rails (~> 5.23)
   sentry-ruby (~> 5.23)

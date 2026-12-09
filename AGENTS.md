@@ -30,7 +30,8 @@ Browser ──> Rails UI (this repo) ──ontologies_api_client──> OntoPort
 - **View Components**: ViewComponent 4 + Lookbook 2 (`/lookbook`)
 - **JavaScript**: esbuild 0.25 (`jsbundling-rails`, ESM), Stimulus 3.2,
   Turbo 8 (Drive disabled); legacy jQuery scripts through Sprockets
-- **CSS**: SCSS (`sassc-rails`), Bootstrap 4.2
+- **CSS**: Dart Sass (`cssbundling-rails`, `yarn build:css`), Bootstrap 4.6
+  from npm; gem stylesheets (jQuery UI, flags) through Sprockets
 - **Feature flags**: Flipper, admin UI at `/admin/flipper`
 - **Server**: Puma 5
 
@@ -48,7 +49,8 @@ the stage API, with the API key from `.env`:
   `config/database.yml` from their samples when missing; writes the API URL
   and key into `.env`.
 - Runs compose services `dev` (Rails, http://localhost:3000), `node`
-  (`yarn build --watch`), `db` (MySQL 8.0) and `cache` (Memcached).
+  (`yarn build --watch`), `css` (`yarn build:css --watch`), `db` (MySQL
+  8.0) and `cache` (Memcached).
 - Runs `dev` with `-it`, so it needs a TTY. Agents should ask a human to run
   it.
 - `--api-client-path ../ontologies_api_ruby_client` mounts a local API client
@@ -123,8 +125,8 @@ app/
 │   └── mixins/                 # shared JS (useAjax, useTomSelect, ...)
 ├── assets/
 │   ├── javascripts/       # legacy jQuery scripts (Sprockets)
-│   ├── stylesheets/       # SCSS; themes/ and theme-variables.scss.erb
-│   └── builds/            # esbuild output (generated)
+│   ├── stylesheets/       # SCSS; entry application.sass.scss, themes/
+│   └── builds/            # esbuild and Dart Sass output (generated)
 ├── lib/                   # flipper/ setup, kgcl/ change requests
 ├── models/                # ActiveRecord, local UI state only
 ├── services/
@@ -172,6 +174,11 @@ spec/                      # RSpec
 - Every layout loads `application_esbuild` from `<head>` as
   `type="module"`, plus the meta above; a new layout needs both. The
   module runs after the legacy Sprockets `application.js`.
+- Layouts link stylesheets with `stylesheet_tags` and set
+  `data-theme="<%= ui_theme %>"` on `<html>` (`ThemeHelper`): theme colors
+  are `:root[data-theme]` blocks in `variables.scss`. A theme with its own
+  `themes/<name>/main.scss` also goes in `build:css` (`package.json`) and
+  `ThemeHelper::THEME_STYLESHEETS`.
 - i18n: add each key to `en.yml` and `fr.yml`. Call `t(...)`:
   `InternationalisationHelper#t` swaps "ontology" for `$RESOURCE_TERM`.
 - Flipper: features in `FlipperSetup::FEATURES` are enabled on first boot
