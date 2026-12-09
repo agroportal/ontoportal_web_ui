@@ -162,7 +162,7 @@ module SubmissionsHelper
   def attribute_form_group_container(attr, &block)
     render(TurboFrameComponent.new(id: "#{object_name}#{attr}_from_group_input")) do
       tag.div(class: 'd-flex w-100 mb-3') do
-        html = tag.div(class: 'flex-grow-1 mr-1') do
+        html = tag.div(class: 'flex-grow-1 me-1') do
           capture(&block)
         end
 

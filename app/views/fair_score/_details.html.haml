@@ -23,7 +23,7 @@
               = link_to label, "#"+get_name_with_out_dot(label) , data: {turbo: false}, class: "nav-link"
               %nav.nav.pills.flex-column
                 - @fair_scores_data[:criteria][:questions][index].each do |question|
-                  = link_to question[0], "#"+get_name_with_out_dot(question[0]), data: {turbo: false}, class: "nav-link my-1 ml-3 text-dark"
+                  = link_to question[0], "#"+get_name_with_out_dot(question[0]), data: {turbo: false}, class: "nav-link my-1 ms-3 text-dark"
         %div.col-9#fair-details-content{style:"overflow: scroll;height: 70vh"}
           - unless @is_foops
             %div.alert.alert-light
@@ -62,7 +62,7 @@
                     %div.card.m-3{id:get_name_with_out_dot(question[0])}
                       %div.card-body
                         %div.card-title.d-flex.justify-content-between
-                          %h6.mr-2
+                          %h6.me-2
                             #{question[0]} : #{question[1]["question"]}
                           %div
                             %div.btn.text-white{class:"#{(
@@ -76,25 +76,25 @@
                                                   'bg-not-obtained_color'
                                                end
                                                )}"}
-                              %span.badge.badge-pill.badge-light
+                              %span.badge.rounded-pill.text-bg-light
                                 #{ print_score(question[1]["score"])} / #{print_score(question[1]["maxCredits"])}
                         %div.mb-3
                           - if @is_foops
                             - if question[1]["score"] == question[1]["maxCredits"]
-                              %span.badge.badge-pill.badge-success{style:"white-space:normal;font-size:14px"}
+                              %span.badge.rounded-pill.text-bg-success{style:"white-space:normal;font-size:14px"}
                                 #{question[1]["explanation"]}
                             - elsif question[1]["score"] > 0
-                              %span.badge.badge-pill.badge-warning{style:"white-space:normal;font-size:14px"}
+                              %span.badge.rounded-pill.text-bg-warning{style:"white-space:normal;font-size:14px"}
                                 #{question[1]["explanation"]}
                             - else
-                              %span.badge.badge-pill.badge-danger{style:"white-space:normal;font-size:14px"}
+                              %span.badge.rounded-pill.text-bg-danger{style:"white-space:normal;font-size:14px"}
                                 #{question[1]["explanation"]}
                           - else
                             -if not_implemented?(question[1])
-                              %span.badge.badge-pill.badge-danger{style:"white-space:normal;font-size:14px"}
+                              %span.badge.rounded-pill.text-bg-danger{style:"white-space:normal;font-size:14px"}
                                 #{question[1]["explanation"]}
                             -elsif default_score?(question[1])
-                              %span.badge.badge-pill.badge-success{style:"white-space:normal;font-size:14px"}
+                              %span.badge.rounded-pill.text-bg-success{style:"white-space:normal;font-size:14px"}
                                 #{question[1]["explanation"]}
                         %div
                           -if !not_implemented?(question[1]) && !default_score?(question[1])
@@ -111,19 +111,19 @@
                                 - question[1]["points"].each do |point|
                                   %ul.list-group.list-group-flush
                                     %li.list-group-item.d-flex.justify-content-between.align-items-center
-                                      %div.mr-2
+                                      %div.me-2
                                         = point["explanation"]
-                                      %span.badge.badge-pill.badge-primary
+                                      %span.badge.rounded-pill.text-bg-primary
                                         = point["score"]
                           -if question[1]["properties"]
                             %div.collapse{id:"collapse-properties-"+get_name_with_out_dot(question[0])}
                               %div.card.p-3{style:"font-size:18px"}
                                 %div.d-flex.flex-wrap
                                   - question[1]["properties"].each do |key, value|
-                                    %div.badge.my-2.mx-1{class:(['', 'null', '[]',nil].include?(value) ? "badge-danger" : "badge-success") ,style:"white-space:normal"}
+                                    %div.badge.my-2.mx-1{class:(['', 'null', '[]',nil].include?(value) ? "text-bg-danger" : "text-bg-success") ,style:"white-space:normal"}
                                       %span
                                         = key
-                                      %span.badge.badge-light{style:"white-space:normal"}
+                                      %span.badge.text-bg-light{style:"white-space:normal"}
                                         - if value == nil
                                           = t("fair_score.not_found")
                                         -elsif value == "" || value == "[]"

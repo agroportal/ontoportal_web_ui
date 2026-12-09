@@ -477,7 +477,7 @@ class FairScoreCriteriaBar extends  FairScoreChart{
                     innerHtml+=`<li class="list-group-item">
                         <strong>${printScore(count,round((count / resourceCount) * 100))}</strong>
                         responded successfully to: <strong>${key}: </strong>
-                        <span class="font-italic">"${value.question}"</span></li>`
+                        <span class="fst-italic">"${value.question}"</span></li>`
                 }
                 innerHtml += '</ul></div>';
 

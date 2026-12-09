@@ -9,7 +9,7 @@
       - if has_fairness || has_foops
         .fairness-section{data: {controller: "fairness-carousel"}}
           %h2.card_title
-            %span.mr-2= t("ontologies.sections.metadata.fair_score_title")
+            %span.me-2= t("ontologies.sections.metadata.fair_score_title")
             = info_tooltip(t("fair_score.description"))
           .fairness-tabs
             - if has_fairness

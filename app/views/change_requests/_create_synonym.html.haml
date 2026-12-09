@@ -12,13 +12,13 @@
       = hidden_field_tag 'username', @username
       = hidden_field_tag 'operation', KGCL::Operations::NEW_SYNONYM
       %div{class: 'modal-body'}
-        %div{class: 'form-group'}
+        %div{class: 'mb-3'}
           = f.label :preferred_label, t("change_requests.label")
           = f.text_field :preferred_label, class: 'form-control'
-        %div{class: 'form-group'}
+        %div{class: 'mb-3'}
           = f.label :qualifier, t("change_requests.type")
           = synonym_qualifier_select(f)
-        %div{class: 'form-group'}
+        %div{class: 'mb-3'}
           = f.label :comment, t("change_requests.comment")
           = f.text_area :comment, rows: 5, class: 'form-control'
       %div{class: 'modal-footer'}

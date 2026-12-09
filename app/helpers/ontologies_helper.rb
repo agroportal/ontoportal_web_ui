@@ -52,7 +52,7 @@ module OntologiesHelper
     text_color = submission[:status].to_s.eql?('retired') ? 'text-danger bg-danger-light' : 'text-warning bg-warning-light'
     text_content = submission[:status].to_s.eql?('retired') ?  'Retired' : 'Deprecated'
     style = "#{text_color} #{small && 'chip_button_small'}"
-    render ChipButtonComponent.new(class:  "#{style} mr-1", text: text_content, type: clickable ? 'clickable' : 'static')
+    render ChipButtonComponent.new(class:  "#{style} me-1", text: text_content, type: clickable ? 'clickable' : 'static')
   end
 
   def ontology_alternative_names(submission = @submission_latest)
@@ -947,7 +947,7 @@ module OntologiesHelper
     return nil unless taxonomy_type.eql?("categories") || taxonomy_type.eql?("groups")
 
     content_tag(:div, class: '') do
-      content_tag(:span, t('ontologies.taxonomy_information_tooltip', taxonomy_type: taxonomy_type), class: 'mr-1') +
+      content_tag(:span, t('ontologies.taxonomy_information_tooltip', taxonomy_type: taxonomy_type), class: 'me-1') +
         content_tag(:a, 'here', href: "/#{taxonomy_type}", target: '_blank')
     end
   end
@@ -963,7 +963,7 @@ module OntologiesHelper
   end
 
   def browse_chip_count_badge(id:, key:, count: nil)
-    content_tag :span, class: 'badge badge-light ml-1' do
+    content_tag :span, class: 'badge text-bg-light ms-1' do
       turbo_frame_tag("count_#{key}_#{link_last_part(id)}", busy: true) +
         if count || count == 0
           content_tag(:span, count.to_s, class: "hide-if-loading #{count.zero? ? 'disabled' : ''}")
@@ -992,7 +992,7 @@ module OntologiesHelper
       content_tag(:span, class: "browse-filter-title-bar") do
         concat title || browse_filter_section_label(key)
 
-        concat content_tag(:span, count, class: "badge badge-primary mx-1",
+        concat content_tag(:span, count, class: "badge text-bg-primary mx-1",
                            "data-show-filter-count-target": "countSpan",
                            style: "#{count&.positive? ? '' : 'display: none;'}")
       end
