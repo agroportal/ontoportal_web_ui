@@ -1,5 +1,5 @@
   import { Controller } from "@hotwired/stimulus"
-  import DataTable from 'datatables.net-dt'
+  import DataTable from 'datatables.net-bs5'
 
   const FIRST_PAGE = 1
   const PAGE_PARAM = 'page'
@@ -86,7 +86,8 @@
           this.#trackPageInUrl()
         }
       }
-      const searchInput = document.querySelector(`#${table.id}_filter input`)
+      // DataTables 2 no longer ids the search box after the table (#<id>_filter)
+      const searchInput = this.element.querySelector('.dt-search input')
 
       if (searchInput) {
         // Seeded so that clearing a short pre-filled search still resets the table.
