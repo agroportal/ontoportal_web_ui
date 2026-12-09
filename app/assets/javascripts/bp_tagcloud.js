@@ -14,7 +14,7 @@ function createTagCloud(list) {
 	});
 	
 	// Get our average
-	mapping_average = mapping_average / jQuery(list).children().size();
+	mapping_average = mapping_average / jQuery(list).children().length;
 	
 	// Set font sizes
 	jQuery(list).children().each(function(){
