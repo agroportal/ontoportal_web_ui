@@ -28,8 +28,8 @@ Browser ──> Rails UI (this repo) ──ontologies_api_client──> OntoPort
 - **Cache**: Memcached (`dalli`), also the session store
 - **Templates**: Haml 5
 - **View Components**: ViewComponent 4 + Lookbook 2 (`/lookbook`)
-- **JavaScript**: esbuild (`jsbundling-rails`), Stimulus 3, Turbo (Drive
-  disabled); legacy jQuery scripts through Sprockets
+- **JavaScript**: esbuild 0.25 (`jsbundling-rails`, ESM), Stimulus 3.2,
+  Turbo 8 (Drive disabled); legacy jQuery scripts through Sprockets
 - **CSS**: SCSS (`sassc-rails`), Bootstrap 4.2
 - **Feature flags**: Flipper, admin UI at `/admin/flipper`
 - **Server**: Puma 5
@@ -168,15 +168,21 @@ spec/                      # RSpec
 - Stimulus: register page controllers in `app/javascript/controllers/index.js`,
   component controllers in `app/javascript/component_controllers/index.js`.
 - Turbo Drive is off (`app/javascript/application_esbuild.js`); use Turbo
-  Frames and Streams.
+  Frames and Streams. Hover prefetch is off (`turbo-prefetch` meta).
+- Every layout loads `application_esbuild` from `<head>` as
+  `type="module"`, plus the meta above; a new layout needs both. The
+  module runs after the legacy Sprockets `application.js`.
 - i18n: add each key to `en.yml` and `fr.yml`. Call `t(...)`:
   `InternationalisationHelper#t` swaps "ontology" for `$RESOURCE_TERM`.
 - Flipper: features in `FlipperSetup::FEATURES` are enabled on first boot
   unless an admin already set them.
 - Some gems are pinned for old production hosts (see `Gemfile` comments);
   don't bump them in passing.
-- No RuboCop or ESLint config is committed. `bundle exec rubocop` runs with
+- No RuboCop config is committed. `bundle exec rubocop` runs with
   defaults; don't reformat code you don't change.
+- ESLint 9 + Prettier use NCBO's config: `yarn lint`, `yarn format:check`.
+  CI doesn't run them and most files aren't formatted yet; format only the
+  files you change.
 - Security: `bundle exec brakeman`. CI uploads its report to code scanning
   without failing the build.
 
