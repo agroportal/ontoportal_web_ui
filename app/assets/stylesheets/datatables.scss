@@ -13,3 +13,11 @@
 table.dataTable td.dt-type-date {
   white-space: nowrap;
 }
+
+// Yasr draws SPARQL results with its own DataTables 1.10, sized for
+// content-box cells: DataTables 2 makes every table.dataTable cell
+// border-box, which clipped the row numbers
+.yasr table.dataTable th,
+.yasr table.dataTable td {
+  box-sizing: content-box;
+}
