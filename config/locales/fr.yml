@@ -91,7 +91,7 @@ fr:
         count: Nombre
         create_a_new_group: Créer un nouveau groupe
         id: ID
-        no_agents: Il n'y a actuellement aucun agent.
+        no_groups: Il n'y a actuellement aucun groupe.
         synchronize_groups_slices: Synchroniser les groupes avec les slices
       info_error_delete: Impossible de supprimer ce groupe car il est encore utilisé
       new:
