@@ -38,6 +38,9 @@
           // Deep link entry point, e.g. /agents?page=14 opens on the 14th page.
           ...(this.hasPageValue && { displayStart: toPageIndex(this.pageValue) * PAGE_SIZE }),
           ...(this.columnsValue?.length > 0 && { columns: this.columnsValue.map(name => ({ data: name })) }),
+          // DataTables 2 right-aligns the columns it detects as numbers or
+          // dates, e.g. the recommender scores, whose bars stay left-aligned
+          columnDefs: [{ targets: '_all', className: 'dt-left' }],
           info: false,
           lengthMenu: this.showAllValue ? [
             [10, 25, 50, 100, -1],

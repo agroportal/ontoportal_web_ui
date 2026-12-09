@@ -41,6 +41,8 @@
 @use "tippy.js/dist/tippy";
 @use 'tippy.js/themes/light-border';
 @use '@triply/yasgui/build/yasgui.min';
+@use 'datatables.net-bs5/css/dataTables.bootstrap5';
+@use 'datatables';
 //@import 'highlight.js/styles/default.min';
 @use 'highlight.js/styles/intellij-light';
 @use "feedback";
