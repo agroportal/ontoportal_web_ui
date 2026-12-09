@@ -31,7 +31,7 @@ Browser ──> Rails UI (this repo) ──ontologies_api_client──> OntoPort
 - **JavaScript**: esbuild 0.25 (`jsbundling-rails`, ESM), Stimulus 3.2,
   Turbo 8 (Drive disabled); legacy jQuery scripts through Sprockets
 - **CSS**: Dart Sass (`cssbundling-rails`, `yarn build:css`), Bootstrap 4.6
-  from npm; gem stylesheets (jQuery UI, flags) through Sprockets
+  from npm; jQuery UI's gem stylesheet through Sprockets
 - **Feature flags**: Flipper, admin UI at `/admin/flipper`
 - **Server**: Puma 5
 

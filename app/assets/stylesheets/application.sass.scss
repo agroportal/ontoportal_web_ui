@@ -7,6 +7,13 @@
 @use "jquery.autocomplete";
 @use "trumbowyg";
 
+// Country flags: .fi .fi-<country>, SVGs served by Sprockets from node_modules
+@use "flag-icons/sass/variables" as flag-icons-variables with (
+  $flag-icons-path: "flag-icons/flags",
+  $flag-icons-use-square: false
+);
+@use "flag-icons/sass/flag-icons";
+
 @use "variables";
 @use "summary";
 

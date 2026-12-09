@@ -11,6 +11,7 @@
     "datatables.net-dt": "^1.13.8",
     "debounce": "^1.2.1",
     "esbuild": "~0.25.11",
+    "flag-icons": "^7.5.0",
     "flatpickr": "^4.6.13",
     "highlight.js": "^11.9.0",
     "jsonld": "^8.3.2",

@@ -22,12 +22,12 @@ class ThemeHelperTest < ActionView::TestCase
     $UI_THEME = 'AgroPortal'
 
     assert_equal 'agroportal', view.ui_theme
-    assert_equal %w[jquery-ui flag-icon application themes/agroportal], linked_stylesheets
+    assert_equal %w[jquery-ui application themes/agroportal], linked_stylesheets
   end
 
   test 'links no theme stylesheet for a theme without one' do
     $UI_THEME = :testportal
 
-    assert_equal %w[jquery-ui flag-icon application], linked_stylesheets
+    assert_equal %w[jquery-ui application], linked_stylesheets
   end
 end

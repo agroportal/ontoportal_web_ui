@@ -94,8 +94,7 @@ gem 'string-similarity'
 # Render SVG files in Rails views
 gem 'inline_svg'
 
-# ISO language codes and flags
-gem 'flag-icons-rails', '~> 3.4'
+# ISO language codes
 gem 'iso-639', '~> 0.3.6'
 gem 'countries', '~> 5.7'
 

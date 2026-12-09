@@ -1253,6 +1253,11 @@ find-up@^5.0.0:
     locate-path "^6.0.0"
     path-exists "^4.0.0"
 
+flag-icons@^7.5.0:
+  version "7.7.0"
+  resolved "https://registry.yarnpkg.com/flag-icons/-/flag-icons-7.7.0.tgz#bfd957e011a442ff248b0775936fc2f5e24bd42d"
+  integrity sha512-0BoOsI3WiUpvduQlqWa+ugDloBd8TBY6EfirVHNmr+9sgw9qkw/M9kbqZrS+x0IUd8MVSBS1tnz6fh5Bhu/27g==
+
 flat-cache@^4.0.0:
   version "4.0.1"
   resolved "https://registry.yarnpkg.com/flat-cache/-/flat-cache-4.0.1.tgz#0ece39fcb14ee012f4b0410bd33dd9c1f011127c"
