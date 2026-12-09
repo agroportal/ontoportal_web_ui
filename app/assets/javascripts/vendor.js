@@ -9,7 +9,6 @@
 // Jquery 2 dependencies
 //= require jquery2
 //= require jquery_ujs
-//= require jquery-ui
 // Other
 //= require autocomplete
 // Alertify is used the admin page
