@@ -579,7 +579,7 @@ function displayOntologies(data, ontology) {
           "visible": false
         }
       ],
-      "autoWidth": true,
+      "autoWidth": false,
       "lengthChange": true,
       "searching": true,
       "language": {
@@ -590,8 +590,17 @@ function displayOntologies(data, ontology) {
       "paging": true,
       "pageLength": 100,
       "ordering": true,
-      "stripeClasses": ["", "alt"],
-      "dom": '<"ontology_nav"><"top"fi>rtip',
+      // DataTables 1's dom string '<"ontology_nav"><"top"fi>rtip': the
+      // All / Problem Only toggle next to the filter, the count above and
+      // below the table, paging under it
+      "layout": {
+        "top2Start": jQuery('<div class="ontology_nav"></div>')[0],
+        "top2End": "search",
+        "topStart": "info",
+        "topEnd": null,
+        "bottomStart": "info",
+        "bottomEnd": "paging"
+      },
       "customAllowOntologiesFilter": true
     });
   }
