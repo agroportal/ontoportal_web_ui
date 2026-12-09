@@ -2,12 +2,12 @@
   :javascript
     var scrollY = window.scrollY || window.pageYOffset;
     $(document).ready(function(){
-      $("#fair-details-content").scrollspy({
-          target: "#fair-navbar",
-          offset: 0
-      })
+      const content = document.getElementById("fair-details-content")
+      if (!content) return
 
-      $("#fair-details-content").on('activate.bs.scrollspy', function (e) {
+      bootstrap.ScrollSpy.getOrCreateInstance(content, { target: "#fair-navbar" })
+
+      content.addEventListener('activate.bs.scrollspy', function (e) {
         window.scrollTo(0,scrollY)
       })
 
