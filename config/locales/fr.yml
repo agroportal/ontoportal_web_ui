@@ -1740,7 +1740,6 @@ fr:
     delete_admin_only: Supprimer (administrateur seulement)
     delete_confirm: Êtes-vous sûr ?
     description: Description
-    description_text: Texte de la description
     edit:
       cancel: Annuler
       editing_project: Édition du projet
@@ -1769,7 +1768,6 @@ fr:
       new_project: Nouveau projet
       title: Ajouter un projet
     ontologies: Ontologies
-    project_description: Description du Projet
     project_not_found: 'Projet non trouvé : %{id}'
     project_successfully_created: Projet créé
     project_successfully_deleted: Projet supprimé

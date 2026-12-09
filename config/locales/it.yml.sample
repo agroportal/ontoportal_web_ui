@@ -336,14 +336,12 @@ it:
     delete_admin_only: Elimina (solo per l'amministratore)
     delete_confirm: Sei sicuro?
     description: Descrizione
-    description_text: Descrizione Testo
     edit: Modifica
     home_page: Pagina iniziale
     index:
       intro: Sfoglia una selezione di progetti che utilizzano risorse %{site}
     institutions: Istituzioni
     ontologies: Ontologie
-    project_description: Descrizione del progetto
     self: Progetti
     title: Elenco dei progetti
     view_projects_help: Visualizza i progetti Aiuto
