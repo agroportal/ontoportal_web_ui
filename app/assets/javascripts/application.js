@@ -17,4 +17,3 @@
 //= require concepts
 //= require projects
 //= require Chart.min
-//= require application_esbuild
