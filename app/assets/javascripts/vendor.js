@@ -8,7 +8,6 @@
 // GO AFTER THE REQUIRES BELOW.
 // Jquery 2 dependencies
 //= require jquery2
-//= require jquery-migrate-1.3.0.min
 //= require jquery_ujs
 //= require jquery-ui
 // popper is required by bootstrap 4
