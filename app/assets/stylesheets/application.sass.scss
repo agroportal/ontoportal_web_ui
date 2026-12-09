@@ -64,7 +64,17 @@
 @use "mcp";
 
 /* Bootstrap and Font Awesome */
-@use "bootstrap/scss/bootstrap";
+// Keep Bootstrap 4's look: links underlined on hover only, opaque light
+// rules (5 fades every hr to 25%), 30px gutters (24px in 5) and no wider
+// container from 1400px (5's new xxl breakpoint)
+@use "bootstrap/scss/bootstrap" with (
+  $link-decoration: none,
+  $link-hover-decoration: underline,
+  $hr-border-color: rgba(0, 0, 0, .1),
+  $hr-opacity: 1,
+  $grid-gutter-width: 30px,
+  $container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px)
+);
 @use "bootstrap_overrides";
 
 // @extend only reaches modules this file loads: extensions of Bootstrap
