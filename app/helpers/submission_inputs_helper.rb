@@ -155,7 +155,7 @@ module SubmissionInputsHelper
     return input_field.call unless inline_save?
 
     tag.div(class: 'd-flex w-100 mb-3') do
-      html = tag.div(class: 'flex-grow-1 mr-1') do
+      html = tag.div(class: 'flex-grow-1 me-1') do
         input_field.call
       end
       html += tag.div(class: 'd-flex') do
@@ -176,7 +176,7 @@ module SubmissionInputsHelper
     end
     render(TurboFrameComponent.new(id: "submission#{attr_key}_from_group_input")) do
       tag.div(class: 'd-flex w-100 mb-3') do
-        html = tag.div(class: 'flex-grow-1 mr-1') do
+        html = tag.div(class: 'flex-grow-1 me-1') do
           render Input::InputFieldComponent.new(name: '', label: attr_header_label(attr, label, show_tooltip: true), error_message: attribute_error(attr_key.to_sym)) do
             render SubjectsSearchInputComponent.new(attr: attr, attr_key: attr_key, values: resolved_subjects, ontologies: ontologies)
           end
@@ -315,7 +315,7 @@ module SubmissionInputsHelper
 
         c.with_template do
           content_tag(:div, class: 'd-flex my-1') do
-            out = content_tag(:div, class: ' w-50 mr-2') do
+            out = content_tag(:div, class: ' w-50 me-2') do
               text_input(label: '', name: 'submission[contact][NEW_RECORD][name]', value: '', error_message: '')
             end
             out + content_tag(:div, class: ' w-50') do
@@ -327,7 +327,7 @@ module SubmissionInputsHelper
         Array(@submission.contact).each_with_index do |contact, i|
           c.with_row do
             content_tag(:div, class: 'd-flex my-1') do
-              out = content_tag(:div, class: 'w-50 mr-2') do
+              out = content_tag(:div, class: 'w-50 me-2') do
                 text_input(label: '', name: "submission[contact][#{i}][name]", value: contact['name'], error_message: '')
               end
               out + content_tag(:div, class: 'w-50') do
@@ -601,7 +601,7 @@ module SubmissionInputsHelper
       tooltip_span = render(Display::InfoTooltipComponent.new(text: attribute_help_text(attr)))
       html = content_tag(:span, label)
       html += content_tag(:span, '*', class: "text-danger") if attr.required?
-      html += content_tag(:span, tooltip_span, class: 'ml-1') if show_tooltip
+      html += content_tag(:span, tooltip_span, class: 'ms-1') if show_tooltip
       html
     end
   end
@@ -618,7 +618,7 @@ module SubmissionInputsHelper
     end
 
     title = content_tag(:span, "#{label} (#{attribute})")
-    title += content_tag(:span, 'required', class: 'badge badge-danger mx-1') if required
+    title += content_tag(:span, 'required', class: 'badge text-bg-danger mx-1') if required
 
     render SummarySectionComponent.new(title: title, show_card: false) do
       help_text = ''
@@ -628,7 +628,7 @@ module SubmissionInputsHelper
 
       if metadata && !metadata['enforce'].nil? && !metadata['enforce'].empty?
         help_text += render(FieldContainerComponent.new(label: t('submission_inputs.validators'), value: metadata['enforce'].map do |x|
-          content_tag(:span, x.humanize, class: 'badge badge-primary mx-1')
+          content_tag(:span, x.humanize, class: 'badge text-bg-primary mx-1')
         end.join.html_safe))
       end
 

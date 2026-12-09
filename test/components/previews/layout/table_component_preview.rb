@@ -36,7 +36,7 @@ class Layout::TableComponentPreview < ViewComponent::Preview
         end
 
         r.td do
-          link_to('Edit', '', class: 'mr-3') + link_to('Delete', '')
+          link_to('Edit', '', class: 'me-3') + link_to('Delete', '')
         end
       end
     end

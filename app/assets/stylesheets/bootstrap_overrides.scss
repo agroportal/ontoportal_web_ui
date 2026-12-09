@@ -75,3 +75,22 @@ input.readonly {
 .border-radius-0 {
   border-radius: 0;
 }
+
+/* Label spacing from Bootstrap 4, which Bootstrap 5 dropped: forms and
+   tag chips are laid out around it
+-------------------------------------------------- */
+label {
+  margin-bottom: .5rem;
+}
+
+.form-check-label {
+  margin-bottom: 0;
+}
+
+/* Column sizing from Bootstrap 5.2: 5.3 turned .col's flex-basis from 0%
+   into 0, which resizes columns in content-sized rows (topnav, footer,
+   summary card, DataTables column widths)
+-------------------------------------------------- */
+.col {
+  flex: 1 0 0%;
+}

@@ -2,7 +2,7 @@
   .d-flex.align-items-center
     = @icon ? inline_svg_tag(@icon, width: "17px", height: "17px") : flag_icon(lang_code)
     - if @label
-      %div.ml-1
+      %div.ms-1
         = @label
 - else
   = render ChipButtonComponent.new(text: value)

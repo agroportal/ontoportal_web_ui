@@ -64,7 +64,7 @@ module MultiLanguagesHelper
         languages.each do |lang, metadata|
           s.with_item do
             text = content_tag(:div, class: 'd-flex align-items-center') do
-              content_tag(:span, render(LanguageFieldComponent.new(value: lang, auto_label: true, flag: metadata[:flag])), class: 'mr-1') + beta_badge(metadata[:badge])
+              content_tag(:span, render(LanguageFieldComponent.new(value: lang, auto_label: true, flag: metadata[:flag])), class: 'me-1') + beta_badge(metadata[:badge])
             end
             link_options = { data: { turbo: false } }
 
@@ -207,7 +207,7 @@ module MultiLanguagesHelper
     elsif label.is_a?(Array)
       list_items_component(max_items: show_max) do |r|
         label.map do |x|
-          r.with_container { content_tag(:span, x, class: style_as_badge ? 'badge badge-pill p-2' : '', style: 'font-style: italic; color:var(--primary-color); background-color: var(--light-color);').html_safe }        
+          r.with_container { content_tag(:span, x, class: style_as_badge ? 'badge rounded-pill p-2' : '', style: 'font-style: italic; color:var(--primary-color); background-color: var(--light-color);').html_safe }        
         end
       end
     else
@@ -216,7 +216,7 @@ module MultiLanguagesHelper
           Array(value).map do |v|
             content_tag(:div, class: 'definition') do
               concat content_tag(:span, v)
-              concat content_tag(:span, key.upcase, class: 'badge badge-secondary ml-1') unless key.to_s.upcase.eql?('NONE') || key.to_s.upcase.eql?('@NONE')
+              concat content_tag(:span, key.upcase, class: 'badge text-bg-secondary ms-1') unless key.to_s.upcase.eql?('NONE') || key.to_s.upcase.eql?('@NONE')
             end
           end.join
         end.join)

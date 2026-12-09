@@ -223,7 +223,7 @@ module ConceptsHelper
               role: 'button',
               class: 'btn btn-link',
               aria: { label: 'Create synonym' },
-              data: { toggle: 'modal', target: '#changeRequestModal' },
+              data: { bs_toggle: 'modal', bs_target: '#changeRequestModal' },
               remote: 'true') do
         content_tag(:i, '', class: 'fas fa-plus-circle fa-lg', aria: { hidden: 'true' }).html_safe
       end
@@ -249,7 +249,7 @@ module ConceptsHelper
 
   def synonym_qualifier_select(form)
     options = [%w[exact exact], %w[narrow narrow], %w[broad broad], %w[related related]]
-    form.select :qualifier, options_for_select(options, 0), {}, { class: 'form-control' }
+    form.select :qualifier, options_for_select(options, 0), {}, { class: 'form-select' }
   end
 
   private

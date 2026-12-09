@@ -184,11 +184,11 @@ module ApplicationHelper
 
   def subscribe_button(ontology_id)
     return if ontology_id.nil?
-    render TurboFrameComponent.new(id: 'subscribe_button', src: ontology_subscriptions_path(ontology_id: ontology_id.split('/').last), class: 'ml-1') do |t|
+    render TurboFrameComponent.new(id: 'subscribe_button', src: ontology_subscriptions_path(ontology_id: ontology_id.split('/').last), class: 'ms-1') do |t|
       t.with_loader do
         content_tag(:div, style: 'margin-left: 10px;') do
           render PillButtonComponent.new do
-            (content_tag(:span, t('application.watching'), class: 'ml-1') + render(LoaderComponent.new(small: true))).html_safe
+            (content_tag(:span, t('application.watching'), class: 'ms-1') + render(LoaderComponent.new(small: true))).html_safe
           end
         end
       end
@@ -360,7 +360,7 @@ module ApplicationHelper
 
   def beta_badge(text = t('application.beta_badge_text'), tooltip: t('application.beta_badge_tooltip'))
     return unless text
-    content_tag(:span, text, data: { controller: 'tooltip' }, title: tooltip, class: 'badge badge-pill bg-secondary text-white')
+    content_tag(:span, text, data: { controller: 'tooltip' }, title: tooltip, class: 'badge rounded-pill bg-secondary text-white')
   end
 
   def attribute_enforced_values(attr)

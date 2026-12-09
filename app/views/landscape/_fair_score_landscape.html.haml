@@ -4,28 +4,28 @@
       %span
         = render partial: "fair_score/fair_service_header"
       %span
-        %span.p-2.badge.badge-secondary
+        %span.p-2.badge.text-bg-secondary
           = t('landscape.average')
-          %span.badge.badge-light
+          %span.badge.text-bg-light
             %span#fair-score-average
               0 (0%)
-        %span.p-2.badge.badge-secondary
+        %span.p-2.badge.text-bg-secondary
           Min
-          %span.badge.badge-light
+          %span.badge.text-bg-light
             %span#fair-score-min
               0 (0%)
-        %span.p-2.badge.badge-secondary
+        %span.p-2.badge.text-bg-secondary
           Max
-          %span.badge.badge-light
+          %span.badge.text-bg-light
             %span#fair-score-max
               0 (0%)
-        %span.p-2.badge.badge-secondary
+        %span.p-2.badge.text-bg-secondary
           Median
-          %span.badge.badge-light
+          %span.badge.text-bg-light
             %span#fair-score-median
               0 (0%)
     %div.p-3
-      %div#detailedFilter.row.text-left
+      %div#detailedFilter.row.text-start
         .landscape_ontologies_selector{'data-action': 'change->fair-score-landscape#update'}
           = ontologies_selector(id:'landscape_ontologies_selector',name: 'ontology[ontologyId][]')
       %div

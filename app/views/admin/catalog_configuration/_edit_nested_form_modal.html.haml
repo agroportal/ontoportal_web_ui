@@ -28,7 +28,7 @@
                 - content_tag(:div, class: 'w-50 mx-1 d-flex align-items-center') do
                   = text_input(label: '', name: "config[#{@key}][][#{field_name}]", value: row_data.send(field_name), error_message: '', readonly: is_readonly_field, data: field_data)
                   - if is_federated && field_name.to_s == 'apikey'
-                    %span.apikey-validation-status.ml-1{style: 'display: inline-flex; align-items: center;'}
+                    %span.apikey-validation-status.ms-1{style: 'display: inline-flex; align-items: center;'}
                       %span{data: { 'apikey-validator-target': 'checkingIcon' }, style: 'display: none;'}
                         = render LoaderComponent.new(small: true)
                       %span{data: { 'apikey-validator-target': 'validIcon' }, title: 'Valid API key', style: 'display: none;'}

@@ -7,8 +7,18 @@
     flex: 1px;
 }
 
+// Bootstrap 4's .close button look: Bootstrap 5 replaced the class with
+// .btn-close, but the turbo modal draws its own round button inside it
 .close {
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+    line-height: 1;
+    opacity: .5;
     margin-left: 0px;
+    &:hover {
+        opacity: .75;
+    }
     &:focus{
         outline: none;
     }

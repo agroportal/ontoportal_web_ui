@@ -1,15 +1,17 @@
+import { Modal } from "bootstrap";
+
 export class UseModal {
 
     showModal(element) {
-        $(element).modal('show')
+        Modal.getOrCreateInstance(element).show()
     }
 
     hideModal(element) {
-        $(element).modal('hide')
+        Modal.getOrCreateInstance(element).hide()
     }
 
     onClose(element, callback) {
-        return $(element).on('hidden.bs.modal', callback)
+        return element.addEventListener('hidden.bs.modal', callback)
     }
     onCloseRemoveEvent(element, callback){
         return element.removeEventListener('hidden.bs.modal', callback)

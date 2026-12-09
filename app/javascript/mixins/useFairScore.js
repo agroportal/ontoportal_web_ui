@@ -320,6 +320,7 @@ class FairScoreCriteriaRadar extends FairScoreChart{
                     style += '; border-color:' + colors.borderColor;
                     style += '; border-width: 2px;';
                     style += '; font-size: 12px;';
+                    style += '; color: inherit;'; // Bootstrap 5 badges default to white text
                     innerHtml += '<tr><td class="badge" style="'+ style+'" >' + body + '</td></tr>';
                 });
                 innerHtml += '</tbody>';
@@ -477,7 +478,7 @@ class FairScoreCriteriaBar extends  FairScoreChart{
                     innerHtml+=`<li class="list-group-item">
                         <strong>${printScore(count,round((count / resourceCount) * 100))}</strong>
                         responded successfully to: <strong>${key}: </strong>
-                        <span class="font-italic">"${value.question}"</span></li>`
+                        <span class="fst-italic">"${value.question}"</span></li>`
                 }
                 innerHtml += '</ul></div>';
 

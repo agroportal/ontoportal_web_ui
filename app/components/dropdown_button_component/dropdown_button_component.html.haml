@@ -1,8 +1,8 @@
 .dropdown{class:@component_classes}
-  %div.d-flex.align-items-center{data: {toggle: "dropdown"}}
+  %div.d-flex.align-items-center{data: {bs_toggle: "dropdown"}}
     %div
       = header
-    %i.fas.fa-chevron-down.ml-1
+    %i.fas.fa-chevron-down.ms-1
   %div.dropdown-menu
     - sections.each do |s|
       = s

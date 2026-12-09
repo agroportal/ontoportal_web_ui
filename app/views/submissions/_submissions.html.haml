@@ -39,9 +39,9 @@
             - r.td do
               %div.d-flex
                 %div.dropdown
-                  %button.btn.btn-outline-primary.rounded-pill.dropdown-toggle{type:"button", 'data-toggle':"dropdown", 'aria-expanded': "false", style:'white-space: nowrap; width: 94%;font-size: small;'}
+                  %button.btn.btn-outline-primary.rounded-pill.dropdown-toggle{type:"button", 'data-bs-toggle':"dropdown", 'aria-expanded': "false", style:'white-space: nowrap; width: 94%;font-size: small;'}
                     = t('submissions.download')
-                    %span.sr-only= t('submissions.toggle_dropdown')
+                    %span.visually-hidden= t('submissions.toggle_dropdown')
                   .dropdown-menu
                     - links = download_link(sub,@ontology)
                     - links.each do |value|

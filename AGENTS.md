@@ -30,8 +30,9 @@ Browser ──> Rails UI (this repo) ──ontologies_api_client──> OntoPort
 - **View Components**: ViewComponent 4 + Lookbook 2 (`/lookbook`)
 - **JavaScript**: esbuild 0.25 (`jsbundling-rails`, ESM), Stimulus 3.2,
   Turbo 8 (Drive disabled); legacy jQuery scripts through Sprockets
-- **CSS**: Dart Sass (`cssbundling-rails`, `yarn build:css`), Bootstrap 4.6
-  from npm; jQuery UI's gem stylesheet through Sprockets
+- **CSS**: Dart Sass (`cssbundling-rails`, `yarn build:css`), Bootstrap 5.3
+  from npm, its JS in the esbuild bundle (`window.bootstrap` for legacy
+  scripts); jQuery UI's gem stylesheet through Sprockets
 - **Feature flags**: Flipper, admin UI at `/admin/flipper`
 - **Server**: Puma 5
 
@@ -171,6 +172,10 @@ spec/                      # RSpec
   component controllers in `app/javascript/component_controllers/index.js`.
 - Turbo Drive is off (`app/javascript/application_esbuild.js`); use Turbo
   Frames and Streams. Hover prefetch is off (`turbo-prefetch` meta).
+- Bootstrap 5: `data-bs-*` attributes, `ms-`/`me-` spacing, `text-bg-*`
+  badges. `application.sass.scss` and `bootstrap_overrides.scss` keep
+  Bootstrap 4's gutters, container widths, `hr`, link decoration, label
+  margin and 5.2's `.col` sizing; keep them unless the design changes.
 - Every layout loads `application_esbuild` from `<head>` as
   `type="module"`, plus the meta above; a new layout needs both. The
   module runs after the legacy Sprockets `application.js`.

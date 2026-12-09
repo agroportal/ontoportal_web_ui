@@ -9,6 +9,10 @@ export default class extends Controller {
 
 
     selectTab(event) {
+        // The tab trigger is a div wrapping a link: Bootstrap 5 only cancels
+        // clicks on <a> triggers, so stop the link from reloading the page.
+        event.preventDefault()
+
         this.event = event
         if (this.#parameter()) {
             this.#updateURL()

@@ -52,7 +52,7 @@ class TabItemComponent < ViewComponent::Base
     if @actions
       content_tag(:div, class: "d-flex align-items-center justify-content-between w-100") do
         concat(link)
-        concat(content_tag(:div, @actions, onclick: "event.stopPropagation();", class: "ml-2"))
+        concat(content_tag(:div, @actions, onclick: "event.stopPropagation();", class: "ms-2"))
       end
     else
       link

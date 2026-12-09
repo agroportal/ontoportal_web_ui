@@ -5,7 +5,7 @@
       input.value = value
     }
 
-    $('#ontologies-pills-tab a[data-toggle="pill"]').on('shown.bs.tab',  (e) => {
+    $('#ontologies-pills-tab a[data-bs-toggle="pill"]').on('shown.bs.tab',  (e) => {
       saveSelectedTab(e.target.innerHTML.trim())
     })
 
@@ -20,14 +20,14 @@
           - @selected_ontologies.each_with_index do |value, index|
             - onto, sub_i = value
             %li.nav-item
-              %a.nav-link{id: "pills-"+onto+sub_i+"-tab", "data-toggle": "pill", href: "#pills-"+onto+sub_i, class: index.zero? ? 'active' : ''}
+              %a.nav-link{id: "pills-"+onto+sub_i+"-tab", "data-bs-toggle": "pill", href: "#pills-"+onto+sub_i, class: index.zero? ? 'active' : ''}
                 = ontology_submission_id_label(onto, sub_i)
       %div#change_all_warning_container
         = render Display::AlertComponent.new(type: 'warning') do
           %strong= t("ontologies_metadata_curator.apply_the_change_for_all")
           = t("ontologies_metadata_curator.update_the_current_displayed_content")
           - @selected_ontologies.map{|x| ontology_submission_id_label(*x)}.each do |onto|
-            %span.badge.badge-primary
+            %span.badge.text-bg-primary
               = onto
       #pills-tabContent.tab-content
         - @selected_ontologies.each_with_index  do |value, index|
@@ -36,4 +36,4 @@
           .tab-pane{id: "pills-"+ onto+sub_i, class: index.zero? ? 'active' : ''}
             = render TurboFrameComponent.new(id: 'metadata_by_ontology', src: "ontologies_metadata_curator/#{onto}/submissions/#{sub_i}"+"?properties=#{@selected_metadata.join(',')}&form_id=metadata_by_ontology", loading:"lazy")
 
-      = submit_tag t("ontologies_metadata_curator.save"), class: "btn btn-primary btn-block"
+      = submit_tag t("ontologies_metadata_curator.save"), class: "btn btn-primary w-100"

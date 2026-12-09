@@ -1,7 +1,7 @@
 - unless @ontology_relations_data.nil? || @ontology_relations_data.empty?
   = render SummarySectionComponent.new(title: t("ontologies.sections.metadata.relations_network"), link: "", link_title: generate_link_title) do
     %div.d-flex.flex-column.justify-content-center{data: {controller: "ontology-relations-network", "ontology-relations-network-data-value": @ontology_relations_data.to_json.html_safe }}
-      %button.btn.btn-link.m-2{'data-toggle': "collapse",'data-target': "#ontologyRelations"}
+      %button.btn.btn-link.m-2{'data-bs-toggle': "collapse",'data-bs-target': "#ontologyRelations"}
         %span= t("landscape.filter_network")
         %i.fas.fa-chevron-down
       %div#ontologyRelations.collapse.flex-row.flex-wrap.px-2.my-1.fade{'data-action': "change->ontology-relations-network#build"}

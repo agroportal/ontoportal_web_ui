@@ -86,7 +86,7 @@ class DefinitionsComponent < ViewComponent::Base
   def language_tag(item)
     return if item[:lang].blank?
 
-    tag.span(item[:lang].upcase, class: 'badge badge-secondary definition-lang', 'aria-hidden': 'true')
+    tag.span(item[:lang].upcase, class: 'badge text-bg-secondary definition-lang', 'aria-hidden': 'true')
   end
 
   # A reified definition nothing could resolve: the node's identifier, shown as
