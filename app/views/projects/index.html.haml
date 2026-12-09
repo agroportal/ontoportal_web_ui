@@ -33,8 +33,8 @@
               %strong= link_to(project.name, project_path(project.acronym))
               %br/
               %span{:style => "font-size:75%; vertical-align:bottom;"}
-                = link_to(t('projects.home_page'), project.homePage, target: "_blank", rel: "nofollow")
-                %span.ui-icon.ui-icon-extlink{:style => "display: inline-block; vertical-align: text-bottom;"}
+                = link_to(project.homePage, target: "_blank", rel: "nofollow") do
+                  = render ExternalLinkTextComponent.new(text: t('projects.home_page'))
                 \&nbsp;&nbsp;
                 - if session[:user] && (project.creator == session[:user].id || session[:user].admin?)
                   = link_to(t("projects.edit_text"), edit_project_path(project.acronym))
