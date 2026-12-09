@@ -9,7 +9,7 @@
     "bootstrap": "5.3.9",
     "chart.js": "^4.4.1",
     "d3": "^7.8.5",
-    "datatables.net-dt": "^1.13.8",
+    "datatables.net-bs5": "^2.3.8",
     "debounce": "^1.2.1",
     "esbuild": "~0.25.11",
     "flag-icons": "^7.5.0",
@@ -29,7 +29,7 @@
     "vis-util": "^5.0.3"
   },
   "scripts": {
-    "build": "esbuild app/javascript/*.* --bundle --sourcemap --format=esm --outdir=app/assets/builds",
+    "build": "esbuild app/javascript/*.* --bundle --sourcemap --format=esm --splitting --chunk-names=[name]-[hash].digested --outdir=app/assets/builds",
     "lint": "eslint 'app/{javascript,components}/**/*.{js,mjs,cjs}'",
     "lint:fix": "eslint 'app/{javascript,components}/**/*.{js,mjs,cjs}' --fix",
     "format:check": "prettier --check '**/*.{js,mjs,cjs,json,css,scss,md}'",

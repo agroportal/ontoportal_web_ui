@@ -1,0 +1,23 @@
+// DataTables 2 pagination is Bootstrap's: theme color instead of Bootstrap blue
+.dt-container .pagination {
+  --bs-pagination-color: var(--primary-color);
+  --bs-pagination-hover-color: var(--hover-color);
+  --bs-pagination-focus-color: var(--hover-color);
+  --bs-pagination-active-bg: var(--primary-color);
+  --bs-pagination-active-border-color: var(--primary-color);
+}
+
+// DataTables 2 freezes column widths at init, before lazy cells load (e.g.
+// the notes' class chips): a date column can end up too narrow and wrap at
+// its hyphens
+table.dataTable td.dt-type-date {
+  white-space: nowrap;
+}
+
+// Yasr draws SPARQL results with its own DataTables 1.10, sized for
+// content-box cells: DataTables 2 makes every table.dataTable cell
+// border-box, which clipped the row numbers
+.yasr table.dataTable th,
+.yasr table.dataTable td {
+  box-sizing: content-box;
+}

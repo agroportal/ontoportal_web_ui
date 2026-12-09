@@ -423,11 +423,11 @@ $widget-table-border-color: #EFEFEF;
 
   // Paging controls of the submissions table, off the card's borders like
   // the delete button (px-3)
-  .dataTables_length {
+  .dt-length {
     padding: 1rem 1rem 0;
   }
 
-  .dataTables_paginate {
+  .dt-paging {
     padding-right: 1rem;
   }
 

@@ -579,7 +579,7 @@ function displayOntologies(data, ontology) {
           "visible": false
         }
       ],
-      "autoWidth": true,
+      "autoWidth": false,
       "lengthChange": true,
       "searching": true,
       "language": {
@@ -590,8 +590,17 @@ function displayOntologies(data, ontology) {
       "paging": true,
       "pageLength": 100,
       "ordering": true,
-      "stripeClasses": ["", "alt"],
-      "dom": '<"ontology_nav"><"top"fi>rtip',
+      // DataTables 1's dom string '<"ontology_nav"><"top"fi>rtip': the
+      // All / Problem Only toggle next to the filter, the count above and
+      // below the table, paging under it
+      "layout": {
+        "top2Start": jQuery('<div class="ontology_nav"></div>')[0],
+        "top2End": "search",
+        "topStart": "info",
+        "topEnd": null,
+        "bottomStart": "info",
+        "bottomEnd": "paging"
+      },
       "customAllowOntologiesFilter": true
     });
   }
@@ -625,8 +634,12 @@ jQuery(".admin.index").ready(function() {
         return true;
       }
 
-      var row = settings.aoData[dataIndex].nTr;
-      if (!problemOnly || row.classList.contains("problem") || data[data.length - 1] === "true") {
+      // Determine "problem" status from the row data, not the rendered <tr>.
+      // In DataTables 2.x the row node (settings.aoData[dataIndex].nTr) may be
+      // null at filter time (it is created later during draw), so reading
+      // .classList threw. data[last] is the hidden "problem" column, a
+      // stringified boolean ("true"/"false").
+      if (!problemOnly || data[data.length - 1] === "true") {
         return true;
       }
       return false;

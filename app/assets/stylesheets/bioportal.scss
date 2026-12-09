@@ -306,7 +306,8 @@ table.align-right th:nth-child(2) {
   border-left: 1px solid #C1DAD7;
   color: #000;
 }
-.zebra tr.alt {
+// DataTables 2 dropped stripeClasses, which set .alt on even rows
+.zebra tr.alt, .zebra.dataTable tbody tr:nth-child(even) {
   border-left: 1px solid #C1DAD7;
   background: #f5fafa;
   color: #000;
@@ -568,10 +569,6 @@ tr.mainresource td {
 
 .enable-lists ul {
   margin-bottom: 15px;
-}
-
-#ontologies_filter.dataTables_filter {
-  display: none;
 }
 
 .metrics p {
