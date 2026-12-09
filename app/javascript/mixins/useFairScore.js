@@ -320,6 +320,7 @@ class FairScoreCriteriaRadar extends FairScoreChart{
                     style += '; border-color:' + colors.borderColor;
                     style += '; border-width: 2px;';
                     style += '; font-size: 12px;';
+                    style += '; color: inherit;'; // Bootstrap 5 badges default to white text
                     innerHtml += '<tr><td class="badge" style="'+ style+'" >' + body + '</td></tr>';
                 });
                 innerHtml += '</tbody>';
