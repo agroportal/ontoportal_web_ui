@@ -1,12 +1,12 @@
-
-@import "annotator";
-@import "app";
-@import "bootstrap_overrides";
-@import "jqcloud";
-@import "landscape";
-@import "ontologies";
-@import "recommender";
-@import "search";
+@use "variables" as *;
+@use "annotator";
+@use "app";
+@use "bootstrap_overrides";
+@use "jqcloud";
+@use "landscape";
+@use "ontologies";
+@use "recommender";
+@use "search";
 
 
 /************************************

@@ -33,7 +33,7 @@ $widget-table-border-color: #EFEFEF;
 
   &.gutter-horizontal {
     cursor: col-resize;
-    background-image: image-url('split/vertical.png');
+    background-image: url('split/vertical.png');
   }
 }
 

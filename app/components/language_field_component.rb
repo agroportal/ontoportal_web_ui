@@ -3,7 +3,7 @@ require 'iso-639'
 
 class LanguageFieldComponent < ViewComponent::Base
 
-  include FlagIconsRails::Rails::ViewHelpers, MultiLanguagesHelper
+  include MultiLanguagesHelper
 
   def initialize(value:, label: nil, auto_label: false, icon: nil, flag: nil)
     super()
@@ -53,5 +53,12 @@ class LanguageFieldComponent < ViewComponent::Base
 
   def value
     @value&.is_a?(String) ? @value.to_s.split('/').last : 'NO-LANG'
+  end
+
+  private
+
+  # flag-icons classes, e.g. <span class="fi fi-fr"></span>
+  def flag_icon(country_code)
+    content_tag(:span, nil, class: "fi fi-#{country_code.to_s.downcase}")
   end
 end

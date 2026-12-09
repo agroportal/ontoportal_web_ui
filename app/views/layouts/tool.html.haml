@@ -1,5 +1,5 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-%html{xmlns:"http://www.w3.org/1999/xhtml", 'xml:lang':I18n.locale, lang: I18n.locale}
+%html{xmlns:"http://www.w3.org/1999/xhtml", 'xml:lang':I18n.locale, lang: I18n.locale, 'data-theme': ui_theme}
 %head
   = render partial: 'ga_tracking'
   %meta{'http-equiv':"content-type", content:"text/html;charset=UTF-8"}
@@ -17,7 +17,7 @@
   %link{href: '//fonts.googleapis.com/css?family=Droid+Sans:400', rel:'stylesheet', type:'text/css'}
 
   = stylesheet_link_tag "https://use.fontawesome.com/releases/v5.2.0/css/all.css", integrity: "sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ", crossorigin: "anonymous"
-  = stylesheet_link_tag "application"
+  = stylesheet_tags
 
   %meta{name: "turbo-prefetch", content: "false"}
   = javascript_include_tag "application_esbuild", "data-turbo-track": "reload", type: "module"

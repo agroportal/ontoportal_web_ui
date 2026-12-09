@@ -1,0 +1,74 @@
+// Entry point for the Sass build (cssbundling-rails).
+// Gem stylesheets are linked on their own: see ThemeHelper#stylesheet_tags.
+
+// Local vendor styles
+@use "alertify";
+@use "jquery-ui-1.8.1.custom";
+@use "jquery.autocomplete";
+@use "trumbowyg";
+
+// Country flags: .fi .fi-<country>, SVGs served by Sprockets from node_modules
+@use "flag-icons/sass/variables" as flag-icons-variables with (
+  $flag-icons-path: "flag-icons/flags",
+  $flag-icons-use-square: false
+);
+@use "flag-icons/sass/flag-icons";
+
+@use "variables";
+@use "summary";
+
+/* BioPortal */
+@use "admin";
+@use "annotator";
+@use "bioportal";
+@use "concepts";
+@use "entity_graph";
+@use "footer";
+@use "home";
+@use "mappings";
+@use "notes";
+@use "notice";
+@use "ontologies";
+@use "recommender";
+@use "search";
+@use "submissions";
+@use "fair_assement";
+@use "instances_table";
+@use "register";
+@use "lostpassword";
+@use "flatpickr/dist/themes/light";
+@use "tom-select/dist/scss/tom-select";
+@use "tippy.js/dist/tippy";
+@use 'tippy.js/themes/light-border';
+@use '@triply/yasgui/build/yasgui.min';
+//@import 'highlight.js/styles/default.min';
+@use 'highlight.js/styles/intellij-light';
+@use "feedback";
+@use "login";
+@use "components/index";
+@use "account";
+@use "agents";
+@use "statistics";
+@use "upload_ontology";
+@use "edit-ontology";
+@use "nav_bar";
+@use "ontology_details_header";
+@use "ontology_viewer";
+@use "browse";
+@use "agent_tooltip";
+@use "content_finder";
+@use "tools";
+@use "portal_configuration";
+@use "taxonomy";
+@use "federation";
+@use "mcp";
+
+/* Bootstrap and Font Awesome */
+@use "bootstrap/scss/bootstrap";
+@use "bootstrap_overrides";
+
+// @extend only reaches modules this file loads: extensions of Bootstrap
+// selectors go here
+.agents-inputs input {
+  @extend .form-control;
+}

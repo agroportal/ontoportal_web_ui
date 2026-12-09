@@ -7,17 +7,17 @@ gem 'rails', '~> 8.1.0'
 # JavaScript bundling for Rails
 gem 'jsbundling-rails'
 
+# CSS bundling for Rails
+gem 'cssbundling-rails', '~> 1.4'
+
 # Chart.js integration for Rails
 gem 'chart-js-rails'
-
-# SassC as a replacement for sass-rails
-gem 'sassc-rails' # sass-rails replacement
 
 # Terser JavaScript minifier as a replacement for Uglifier
 gem 'terser' # uglifier replacement
 
-# Bootstrap front-end framework
-gem 'bootstrap', '~> 4.6'
+# Vendor prefixes for every stylesheet Sprockets serves (came with the bootstrap gem)
+gem 'autoprefixer-rails'
 
 # jQuery integration for Rails
 gem 'jquery-rails'
@@ -94,8 +94,7 @@ gem 'string-similarity'
 # Render SVG files in Rails views
 gem 'inline_svg'
 
-# ISO language codes and flags
-gem 'flag-icons-rails', '~> 3.4'
+# ISO language codes
 gem 'iso-639', '~> 0.3.6'
 gem 'countries', '~> 5.7'
 

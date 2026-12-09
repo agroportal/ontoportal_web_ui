@@ -156,7 +156,7 @@ class SubmissionFlowsTest < ApplicationSystemTestCase
     wait_for '.submission-status'
     assert_selector '.submission-status', text: submission_2.version
 
-    assert_selector ".flag-icon-fr" # todo fix this
+    assert_selector ".fi-fr" # todo fix this
     submission_2.identifier.each do |id|
       assert_text id
     end

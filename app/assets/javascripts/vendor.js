@@ -10,9 +10,8 @@
 //= require jquery2
 //= require jquery_ujs
 //= require jquery-ui
-// popper is required by bootstrap 4
-//= require popper
-//= require bootstrap-sprockets
+// Bootstrap 4 plugins, with Popper, on the jQuery above
+//= require bootstrap/dist/js/bootstrap.bundle
 // Other
 //= require autocomplete
 // Alertify is used the admin page

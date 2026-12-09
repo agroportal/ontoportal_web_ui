@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html data-theme="<%= ui_theme %>">
 <head>
   <title>BioportalWebUi</title>
   <meta name="turbo-cache-control" content="no-cache">
-  <%= stylesheet_link_tag "application", :media => "all" %>
+  <%= stylesheet_tags %>
   <%= csrf_meta_tags %>
   <meta name="turbo-prefetch" content="false">
   <%= javascript_include_tag "application_esbuild", "data-turbo-track": "reload", type: "module" %>
