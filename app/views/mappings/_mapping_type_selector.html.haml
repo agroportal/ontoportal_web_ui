@@ -60,7 +60,7 @@
     jQuery(document).ready(() => {
        const picker_name  = 'map_to'
        const concept_details_frame = document.getElementById('concept_details')
-       jQuery(".mapping_radio").live("click", function() {
+       jQuery(document).on("click", ".mapping_radio", function() {
         var mapping_type = jQuery(this).data('target')
         jQuery("div.mapping_form").hide()
         jQuery(mapping_type).show()
