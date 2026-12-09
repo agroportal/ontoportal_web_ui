@@ -1,6 +1,8 @@
-$color-primary: #76A7CC;
-$color-secondary: #E4F1FB;
-$color-links: #76A7CC;
-$color-warning: #ffc107;
-@import "../lirmm/main";
-@import "search";
+@use "../lirmm/variables" with (
+  $color-primary: #76A7CC,
+  $color-secondary: #E4F1FB,
+  $color-links: #76A7CC,
+  $color-warning: #ffc107
+);
+@use "../lirmm/main";
+@use "search";

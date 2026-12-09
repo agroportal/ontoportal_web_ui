@@ -2,60 +2,66 @@
 // Gem stylesheets are linked on their own: see ThemeHelper#stylesheet_tags.
 
 // Local vendor styles
-@import "alertify";
-@import "jquery-ui-1.8.1.custom";
-@import "jquery.autocomplete";
-@import "trumbowyg";
+@use "alertify";
+@use "jquery-ui-1.8.1.custom";
+@use "jquery.autocomplete";
+@use "trumbowyg";
 
-@import "variables";
-@import "summary";
+@use "variables";
+@use "summary";
 
 /* BioPortal */
-@import "admin";
-@import "annotator";
-@import "bioportal";
-@import "concepts";
-@import "entity_graph";
-@import "footer";
-@import "home";
-@import "mappings";
-@import "notes";
-@import "notice";
-@import "ontologies";
-@import "recommender";
-@import "search";
-@import "submissions";
-@import "fair_assement";
-@import "instances_table";
-@import "register";
-@import "lostpassword";
-@import "flatpickr/dist/themes/light";
-@import "tom-select/dist/scss/tom-select";
-@import "tippy.js/dist/tippy";
-@import 'tippy.js/themes/light-border';
-@import '@triply/yasgui/build/yasgui.min';
+@use "admin";
+@use "annotator";
+@use "bioportal";
+@use "concepts";
+@use "entity_graph";
+@use "footer";
+@use "home";
+@use "mappings";
+@use "notes";
+@use "notice";
+@use "ontologies";
+@use "recommender";
+@use "search";
+@use "submissions";
+@use "fair_assement";
+@use "instances_table";
+@use "register";
+@use "lostpassword";
+@use "flatpickr/dist/themes/light";
+@use "tom-select/dist/scss/tom-select";
+@use "tippy.js/dist/tippy";
+@use 'tippy.js/themes/light-border';
+@use '@triply/yasgui/build/yasgui.min';
 //@import 'highlight.js/styles/default.min';
-@import 'highlight.js/styles/intellij-light';
-@import "feedback";
-@import "login";
-@import "components/index";
-@import "account";
-@import "agents";
-@import "statistics";
-@import "upload_ontology";
-@import "edit-ontology";
-@import "nav_bar";
-@import "ontology_details_header";
-@import "ontology_viewer";
-@import "browse";
-@import "agent_tooltip";
-@import "content_finder";
-@import "tools";
-@import "portal_configuration";
-@import "taxonomy";
-@import "federation";
-@import "mcp";
+@use 'highlight.js/styles/intellij-light';
+@use "feedback";
+@use "login";
+@use "components/index";
+@use "account";
+@use "agents";
+@use "statistics";
+@use "upload_ontology";
+@use "edit-ontology";
+@use "nav_bar";
+@use "ontology_details_header";
+@use "ontology_viewer";
+@use "browse";
+@use "agent_tooltip";
+@use "content_finder";
+@use "tools";
+@use "portal_configuration";
+@use "taxonomy";
+@use "federation";
+@use "mcp";
 
 /* Bootstrap and Font Awesome */
-@import "bootstrap/scss/bootstrap";
-@import "bootstrap_overrides";
+@use "bootstrap/scss/bootstrap";
+@use "bootstrap_overrides";
+
+// @extend only reaches modules this file loads: extensions of Bootstrap
+// selectors go here
+.agents-inputs input {
+  @extend .form-control;
+}
