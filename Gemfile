@@ -16,8 +16,8 @@ gem 'sassc-rails' # sass-rails replacement
 # Terser JavaScript minifier as a replacement for Uglifier
 gem 'terser' # uglifier replacement
 
-# Bootstrap front-end framework
-gem 'bootstrap', '~> 4.6'
+# Vendor prefixes for every stylesheet Sprockets serves (came with the bootstrap gem)
+gem 'autoprefixer-rails'
 
 # jQuery integration for Rails
 gem 'jquery-rails'
