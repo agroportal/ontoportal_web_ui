@@ -8,7 +8,7 @@
     = link_to(help_path(anchor: "Projects_Tab"), id: "projects-help", aria: {label: t("projects.view_projects_help")}) do
       %i.fas.fa-question-circle.fa-lg{aria: {hidden: "true"}, style: "margin-left: .25em"}
 
-  %div{:style => "padding:10px;"}
+  %div{:style => "padding:10px;", 'data-controller': 'projects-table'}
     %span
       - if session[:user].nil?
         = button_to t("projects.create_new_project"), "/login", :method => :get
@@ -16,7 +16,7 @@
         = button_to t("projects.create_new_project"), new_project_path, :method => :get
     %br/
     %br/
-    %table#projects.zebra{:cellpadding => "0", :cellspacing => "0"}
+    %table#projects.zebra{:cellpadding => "0", :cellspacing => "0", 'data-projects-table-target': 'table'}
       %thead
         %tr
           %th= t("projects.self")

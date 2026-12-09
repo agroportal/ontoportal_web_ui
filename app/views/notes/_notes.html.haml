@@ -11,7 +11,9 @@
 
   .ont_notes_table_container
     - cols = [ (current_user_admin? ? 'Action' : nil), 'Subject', 'Author', 'Type', (parent_type.eql?('ontology') ? 'Class' : nil),'Created'].compact
-    = render TableComponent.new(id:"#{parent_type}_notes", searching: true, paging: true, sort_column: @notes.empty? ? nil : (cols.size - 1).to_s, custom_class: 'border rounded p-1') do |t|
+    -# DataTables 1.13 can't read the colspan "no notes" row: an empty list skips DataTables
+    - datatable = @notes.blank? ? {} : { searching: true, paging: true, sort_column: (cols.size - 1).to_s }
+    = render TableComponent.new(id:"#{parent_type}_notes", custom_class: 'border rounded p-1', **datatable) do |t|
       - t.with_header do |row|
         - row.create(*cols.map{|col| {th: col}})
 

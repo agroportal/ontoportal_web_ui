@@ -12,7 +12,9 @@
   %div.my-1
     = render_alerts_container
 
-  = render TableComponent.new(id: 'admin_groups', custom_class: 'border rounded p-1') do |t|
+  -# DataTables 1.13 can't read the colspan empty-state row: an empty list renders it and skips DataTables
+  - datatable = @groups.empty? ? {} : { searching: true, paging: true, sort_column: '2' }
+  = render TableComponent.new(id: 'admin_groups', custom_class: 'border rounded p-1', **datatable) do |t|
     - t.with_header do |h|
       - h.th {t('admin.groups.form.name')}
       - h.th {t('admin.groups.form.description')}
@@ -22,9 +24,7 @@
       - h.th {t('admin.groups.index.actions')}
 
     = render partial: 'admin/groups/group', collection: @groups
-    %tr.empty-state
-      %td.text-center{:colspan => "6"}=t('admin.groups.index.no_agents')
-  :javascript
-    $.fn.dataTable.ext.errMode = 'none';
-    $("#admin_groups").dataTable()
+    - if @groups.empty?
+      %tr.empty-state
+        %td.text-center{:colspan => "6"}=t('admin.groups.index.no_groups')
 

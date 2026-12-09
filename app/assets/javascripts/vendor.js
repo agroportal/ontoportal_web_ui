@@ -14,7 +14,6 @@
 //= require popper
 //= require bootstrap-sprockets
 // Other
-//= require jquery.dataTables
 //= require autocomplete
 // Alertify is used the admin page
 //= require alertify
