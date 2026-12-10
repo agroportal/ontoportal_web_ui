@@ -41,7 +41,8 @@
                   / TODO_REV: Enable delete project for admins
                 - if current_user_admin?
                   &nbsp;&nbsp;
-                  = link_to(t("projects.delete_admin_only"), project_path(project.acronym), :method => :delete, :confirm => t("projects.delete_confirm"))
+                  = button_to(t("projects.delete_admin_only"), project_path(project.acronym), method: :delete, class: 'btn btn-link p-0 border-0 align-baseline text-start', style: 'font-size: inherit',
+                              form: { class: 'd-inline', data: { turbo: true, turbo_confirm: t("projects.delete_confirm") } })
             / Project description (may be truncated with a dialog)
             %td{:style => "vertical-align:top;"}
               - if ! project.description.nil?
