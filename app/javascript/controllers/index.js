@@ -147,3 +147,6 @@ application.register("projects-table", ProjectsTableController)
 
 import NoticeController from "./notice_controller.js"
 application.register("notice", NoticeController)
+
+import ClassDetailsController from "./class_details_controller.js"
+application.register("class-details", ClassDetailsController)
