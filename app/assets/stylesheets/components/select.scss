@@ -59,3 +59,28 @@
     width: unset !important;
 }
 
+
+// Class searches (Jump To, class picker): tom-select copies the input's
+// form-control to its wrapper, which keeps drawing the field
+.ts-wrapper.class-search {
+    .ts-control {
+        padding: 0;
+        border: none;
+        background: none;
+    }
+
+    .ts-control, .ts-control input {
+        font-size: inherit;
+        line-height: inherit;
+    }
+
+    // A search, not a select: no caret
+    .ts-control:after {
+        content: none;
+    }
+
+    .option {
+        padding: 4px 8px;
+        white-space: normal;
+    }
+}

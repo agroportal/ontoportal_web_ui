@@ -12,7 +12,6 @@
 //
 //= require bioportal
 //= require admin/licenses
-//= require bp_form_complete
 //= require bp_admin
 //= require projects
 //= require Chart.min

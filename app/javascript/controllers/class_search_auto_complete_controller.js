@@ -14,20 +14,10 @@ export default class extends OntoportalAutocompleteController {
         super.connect()
     }
 
-    onFindValue(li) {
-        if (li == null) {
-            // No result found
-            // TODO in this case show a message to redirect to the global search page
-            return
-        }
-
-        // Appropriate value selected
-        if (li.extra) {
-            let sValue = jQuery("#jump_to_concept_id").val()
-            // Full page load, as with Turbo Drive off: a Turbo visit re-runs
-            // the bundle from <body>, so every controller would connect twice
-            window.location.assign("/ontologies/" + pageConfig().ontology.acronym + "/?p=classes&conceptid=" + encodeURIComponent(sValue) + "&jump_to_nav=true" + this.#treeModeQuery())
-        }
+    onSelect(cls) {
+        // Full page load, as with Turbo Drive off: a Turbo visit re-runs
+        // the bundle from <body>, so every controller would connect twice
+        window.location.assign("/ontologies/" + pageConfig().ontology.acronym + "/?p=classes&conceptid=" + encodeURIComponent(cls.id) + "&jump_to_nav=true" + this.#treeModeQuery())
     }
 
     // The tree frame's root set, so the full page visit keeps it.
@@ -43,10 +33,5 @@ export default class extends OntoportalAutocompleteController {
             .filter(name => frameParams.has(name))
             .map(name => "&" + name + "=" + encodeURIComponent(frameParams.get(name)))
             .join("")
-    }
-
-    onItemSelect(li) {
-        jQuery("#jump_to_concept_id").val(li.extra[0]);
-        this.onFindValue(li);
     }
 }
