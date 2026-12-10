@@ -165,3 +165,6 @@ application.register("scrollspy", ScrollspyController)
 
 import TabFieldController from "./tab_field_controller.js"
 application.register("tab-field", TabFieldController)
+
+import CsvExportController from "./csv_export_controller.js"
+application.register("csv-export", CsvExportController)
