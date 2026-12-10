@@ -14,14 +14,18 @@ class OntologyWidgetsTest < ApplicationSystemTestCase
   setup do
     WebMock.disable!
 
-    # The widget loads jquery.ncbo.autocomplete.js from $UI_URL before it
-    # draws the tree: point it at the test server
+    # The widget runs in the browser: it loads jquery.ncbo.autocomplete.js
+    # from $UI_URL, then the classes from $REST_URL. The browser may sit in
+    # another container (Selenium in CI), where localhost isn't this host.
     @ui_url = $UI_URL
+    @rest_url = $REST_URL
     $UI_URL = "http://#{Socket.gethostname}:#{Capybara.current_session.server.port}"
+    $REST_URL = $REST_URL.sub('localhost', Socket.gethostname)
   end
 
   teardown do
     $UI_URL = @ui_url
+    $REST_URL = @rest_url
   end
 
   test 'the tree widget lays out its classes' do
