@@ -9,7 +9,6 @@
 // jQuery 3 dependencies
 //= require jquery3
 // Other
-//= require autocomplete
 // Alertify is used the admin page
 //= require alertify
 // can be removed used only in the ontology bridge form

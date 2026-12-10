@@ -14,8 +14,8 @@ class ClassTreePathsTest < ApplicationSystemTestCase
 
   PATHS_MODE = 'tree_mode=paths'
   TOGGLE = '.tree-paths-toggle'
-  SEARCH_BOX = '#search_box'
-  SEARCH_RESULT = '.ac_results li'
+  SEARCH_BOX = '#search_box-ts-control'
+  SEARCH_RESULT = '.ts-dropdown .option'
   TREE = '#concepts_tree_view'
   # Sub-trees reuse the frame id, without a src
   TREE_FRAME = 'turbo-frame#concepts_tree_view[src]'
