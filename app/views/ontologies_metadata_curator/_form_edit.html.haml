@@ -1,22 +1,12 @@
 = render_in_modal do
-  :javascript
-    function saveSelectedTab(value){
-      const input = document.getElementById("active_ontology")
-      input.value = value
-    }
-
-    $('#ontologies-pills-tab a[data-bs-toggle="pill"]').on('shown.bs.tab',  (e) => {
-      saveSelectedTab(e.target.innerHTML.trim())
-    })
-
-  %div
+  %div{data: {controller: "tab-field"}}
     = render_alerts_container
 
     = form_for :submission, url: "/ontologies_metadata_curator/update", html: {method: :put}, data: { turbo: true} do
-      = hidden_field_tag :active_ontology, ontology_submission_id_label(*@selected_ontologies.first), id: 'active_ontology'
+      = hidden_field_tag :active_ontology, ontology_submission_id_label(*@selected_ontologies.first), id: 'active_ontology', data: {tab_field_target: 'field'}
       = hidden_field_tag :all_metadata, @all_metadata
       %div.d-flex.justify-content-between
-        %ul#ontologies-pills-tab.nav.nav-pills.mb-3
+        %ul#ontologies-pills-tab.nav.nav-pills.mb-3{data: {action: 'shown.bs.tab->tab-field#save'}}
           - @selected_ontologies.each_with_index do |value, index|
             - onto, sub_i = value
             %li.nav-item

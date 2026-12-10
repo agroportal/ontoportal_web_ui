@@ -162,3 +162,6 @@ application.register("hash-open", HashOpenController)
 
 import ScrollspyController from "./scrollspy_controller.js"
 application.register("scrollspy", ScrollspyController)
+
+import TabFieldController from "./tab_field_controller.js"
+application.register("tab-field", TabFieldController)
