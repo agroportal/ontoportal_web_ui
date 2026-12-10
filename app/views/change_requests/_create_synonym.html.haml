@@ -1,9 +1,5 @@
-%div{class: 'modal-dialog modal-dialog-centered modal-lg', role: 'document'}
-  %div{class: 'modal-content'}
-    %div{class: 'modal-header'}
-      %h5{class: 'modal-title', id: 'changeRequestModalLabel'} 
-        = "Add synonym proposal for #{@concept_label}"
-      %button{type: 'button', class: 'btn-close', 'data-bs-dismiss': 'modal', 'aria-label': t("change_requests.close")}
+= render_in_modal do
+  %div
     = form_with scope: :create_synonym, url: change_requests_path do |f|
       = hidden_field_tag 'concept_id', @concept_id
       = hidden_field_tag 'concept_label', @concept_label
