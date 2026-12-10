@@ -35,6 +35,22 @@ class ClassSearchTest < ApplicationSystemTestCase
     assert_current_path(/conceptid=#{Regexp.escape(CGI.escape(PHYSICAL_OBJECT_URI))}/)
   end
 
+  test 'Jump To takes no other pick while the class page loads' do
+    visit '/ontologies/STY?p=classes'
+
+    find(JUMP_TO).send_keys(PHYSICAL_OBJECT)
+    assert_selector RESULT, text: PHYSICAL_OBJECT, wait: SEARCH_WAIT_S
+
+    # Pick and read the state in one script: the class page replaces this one next
+    assert page.evaluate_script(<<~JS)
+      (() => {
+        const select = document.getElementById('search_box').tomselect
+        select.addItem(Object.keys(select.options)[0])
+        return select.isDisabled
+      })()
+    JS
+  end
+
   test 'the mapping class picker fills the target fields' do
     login_in_as(fixtures(:users)[:john])
     open_new_mapping_form
