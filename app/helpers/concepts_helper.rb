@@ -218,13 +218,12 @@ module ConceptsHelper
         content_tag(:i, '', class: 'fas fa-plus-circle fa-lg', aria: { hidden: 'true' }).html_safe
       end
     else
-      link_to(change_requests_create_synonym_path(concept_id: @concept.id, concept_label: @concept.prefLabel,
-                                                  ont_acronym: @ontology.acronym),
-              role: 'button',
-              class: 'btn btn-link',
-              aria: { label: 'Create synonym' },
-              data: { bs_toggle: 'modal', bs_target: '#changeRequestModal' },
-              remote: 'true') do
+      link_to_modal(nil, change_requests_create_synonym_path(concept_id: @concept.id, concept_label: @concept.prefLabel,
+                                                             ont_acronym: @ontology.acronym),
+                    role: 'button',
+                    class: 'btn btn-link',
+                    aria: { label: 'Create synonym' },
+                    data: { show_modal_title_value: "Add synonym proposal for #{@concept.prefLabel}" }) do
         content_tag(:i, '', class: 'fas fa-plus-circle fa-lg', aria: { hidden: 'true' }).html_safe
       end
     end

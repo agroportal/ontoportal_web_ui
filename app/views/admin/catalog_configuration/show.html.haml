@@ -17,7 +17,7 @@
       = description_tooltip(t('admin.index.catalog_config'), t('admin.catalog_configuration.description_text', portal_name: portal_name))
 
   %div.mb-3
-    = form_with url: admin_catalog_configuration_path, method: :patch, local: false, turbo: true, html: { id: 'config-form' } do |f|
+    = form_with url: admin_catalog_configuration_path, method: :patch, turbo: true, html: { id: 'config-form' } do |f|
       - sections = @catalog_groups.keys
       %div.catalog-configuration-tabs-container 
         = render TabsContainerComponent.new(id: "description-site-tabs_") do |c|

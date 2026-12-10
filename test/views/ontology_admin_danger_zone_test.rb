@@ -15,7 +15,7 @@ class OntologyAdminDangerZoneTest < ActionView::TestCase
 
     assert_select '.danger-zone-item p', text: 'This ontology is currently public.'
     assert_select "#{VISIBILITY_FORM} input[name=visibility][value=private]"
-    assert_select "#{VISIBILITY_FORM} button[data-confirm]", text: 'Change to private'
+    assert_select "#{VISIBILITY_FORM}[data-turbo=true][data-turbo-confirm] button", text: 'Change to private'
   end
 
   test 'offers to make a private ontology public' do

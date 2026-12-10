@@ -7,7 +7,7 @@ class ChangeRequestsController < ApplicationController
     @ont_acronym = params[:ont_acronym]
     @username = session[:user].username
 
-    respond_to :js
+    render partial: 'create_synonym'
   end
 
   def create
@@ -16,7 +16,7 @@ class ChangeRequestsController < ApplicationController
     @issue = IssueCreatorService.call(params)
     flash.now.notice = helpers.change_request_success_message if @issue['id'].present?
 
-    respond_to :js
+    respond_to :turbo_stream
   end
 
   private

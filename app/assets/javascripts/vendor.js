@@ -8,7 +8,6 @@
 // GO AFTER THE REQUIRES BELOW.
 // jQuery 3 dependencies
 //= require jquery3
-//= require jquery_ujs
 // Other
 //= require autocomplete
 // Alertify is used the admin page

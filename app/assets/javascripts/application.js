@@ -14,6 +14,5 @@
 //= require admin/licenses
 //= require bp_form_complete
 //= require bp_admin
-//= require concepts
 //= require projects
 //= require Chart.min
