@@ -4,7 +4,7 @@
   - more_colspan = 7
   - more_colspan = 6 if @ont_restricted
 
-  %div.click_versions_collapse.p-1
+  %div.click_versions_collapse.p-1{data: {controller: 'reveal-component', reveal_component_hidden_class_value: 'hidden_ont'}}
     = render_alerts_container(AdminController)
     = render TableComponent.new(id: 'ontology_versions', stripped: false, borderless: true) do |t|
       - t.with_header do |header|
@@ -25,8 +25,8 @@
               = t('submissions.actions')
 
       - @submissions.each_with_index do |sub, index|
-        - hidden_row_class = index >= 5 ? "hidden_ont hidden_select" : ""
-        - t.with_row(id:"submission_#{sub.submissionId}" , class_css: hidden_row_class) do |r|
+        - hidden_row = index >= 5
+        - t.with_row(id:"submission_#{sub.submissionId}" , class_css: hidden_row ? "hidden_ont" : "", data: hidden_row ? {reveal_component_target: "item"} : nil) do |r|
           - if @ontology.admin?(session[:user])
             - r.td { raw sub.submissionId }
           - r.td do
@@ -65,21 +65,5 @@
       - if @submissions.length > 5
         - t.with_row(class_css: "show_more_subs") do |r|
           - r.td(colspan: more_colspan) do
-            %a#version_toggle{:href => ""} more...
-
-  :javascript
-    jQuery(document).ready(() => {
-      jQuery("#version_toggle").click( (event) => {
-          event.preventDefault();
-          jQuery("#ontology_versions tr.hidden_select").toggleClass("hidden_ont")
-          const oldText = event.target.innerHTML
-          switch (oldText) {
-            case 'more...':
-              event.target.innerHTML = 'less...'
-              break
-            case 'less...':
-              event.target.innerHTML = 'more...'
-              break
-          }
-      })
-    })
+            %a{href: "#", data: {reveal_component_target: "showButton", action: "reveal-component#show:prevent"}} more...
+            %a.hidden_ont{href: "#", data: {reveal_component_target: "hideButton", action: "reveal-component#hide:prevent"}} less...
