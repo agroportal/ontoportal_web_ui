@@ -1,5 +1,5 @@
 jQuery(document).ready(function() {
 
-  jQuery('#projects-help').on("click", bpPopWindow);
+  jQuery(document).on("click", "#projects-help", bpPopWindow);
 
 });
