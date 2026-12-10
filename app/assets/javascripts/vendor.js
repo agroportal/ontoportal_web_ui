@@ -6,8 +6,8 @@
 //
 // WARNING: THE FIRST BLANK LINE MARKS THE END OF WHAT'S TO BE PROCESSED, ANY BLANK LINE SHOULD
 // GO AFTER THE REQUIRES BELOW.
-// Jquery 2 dependencies
-//= require jquery2
+// jQuery 3 dependencies
+//= require jquery3
 //= require jquery_ujs
 // Other
 //= require autocomplete
