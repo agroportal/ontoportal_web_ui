@@ -39,16 +39,3 @@
         - tab_item_component(container_tabs: c, title: count_span, path: '#mappings', json_link: mappings_link) do
           = render TurboFrameComponent.new(id:'concept_mappings',
           src:"/ajax/mappings/get_concept_table?ontologyid=#{@ontology.acronym}&conceptid=#{CGI.escape(@concept.id)}")
-
-
-    :javascript
-      jQuery(document).ready(function(){
-        jQuery("#classPermalinkModal").on("shown.bs.modal", function (e) {
-        var currentPurl = jQuery("a.class-permalink").data("current-purl");
-        jQuery("#purl_input").val(currentPurl);
-        })
-
-        jQuery("#purl_input").on("click", function () {
-        jQuery(this).select();
-        });
-      });

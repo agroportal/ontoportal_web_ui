@@ -150,3 +150,6 @@ application.register("notice", NoticeController)
 
 import ClassDetailsController from "./class_details_controller.js"
 application.register("class-details", ClassDetailsController)
+
+import PermalinkController from "./permalink_controller.js"
+application.register("permalink", PermalinkController)
