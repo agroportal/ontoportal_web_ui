@@ -7,6 +7,12 @@
   --bs-pagination-active-border-color: var(--primary-color);
 }
 
+// Loader dots read --dt-row-selected, an RGB triplet set to Bootstrap blue;
+// --primary-color is hex, so it can't feed that variable
+div.dt-processing > div:last-child > div {
+  background: var(--primary-color);
+}
+
 // DataTables 2 freezes column widths at init, before lazy cells load (e.g.
 // the notes' class chips): a date column can end up too narrow and wrap at
 // its hyphens
