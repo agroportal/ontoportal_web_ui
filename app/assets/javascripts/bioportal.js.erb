@@ -57,7 +57,7 @@ function bpPopWindow (e) {
   }
 
 }
-jQuery('#submitFeedbackMenuItem').on('click', { w: '800', h: '600' }, bpPopWindow)
+jQuery(document).on('click', '#submitFeedbackMenuItem', { w: '800', h: '600' }, bpPopWindow)
 
 /**************************************************************
  * Standardized BP modal popups
