@@ -10,7 +10,7 @@
     - if is_federated
       = render Display::AlertComponent.new(type: 'info', closable: false, message: t('admin.catalog_configuration.federation_provide_apikey'))
 
-    = form_with url: admin_catalog_configuration_path, method: :patch, local: false, turbo: true do |f|
+    = form_with url: admin_catalog_configuration_path, method: :patch, turbo: true do |f|
       = hidden_field_tag "config[#{@key}][]", "", id: "empty_config_#{@key}"
       = render NestedFormInputsComponent.new(object_name: "portal", show_add_button: !is_federated) do |c|
         - c.with_header do
