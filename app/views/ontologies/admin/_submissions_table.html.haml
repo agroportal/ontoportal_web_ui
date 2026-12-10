@@ -25,8 +25,8 @@
             .d-flex.align-items-center
               = edit_button(link: edit_ontology_submission_path(ontology_id: @ontology.acronym, id: sub.submissionId), title: t('submissions.edit_button'))
               - if sub.submissionId != latest_sub_id
-                = link_to "/ontologies/#{@ontology.acronym}/administration/submissions/#{sub.submissionId}", method: :delete, data: { confirm: t('ontologies.admin.submissions.confirm_delete', submission_id: sub.submissionId) }, class: 'btn btn-link p-0 border-0 bg-transparent ms-2', title: t('ontologies.admin.submissions.delete') do
+                = link_to "/ontologies/#{@ontology.acronym}/administration/submissions/#{sub.submissionId}", data: { turbo_method: :delete, turbo_frame: '_top', turbo_confirm: t('ontologies.admin.submissions.confirm_delete', submission_id: sub.submissionId) }, class: 'btn btn-link p-0 border-0 bg-transparent ms-2', title: t('ontologies.admin.submissions.delete') do
                   = inline_svg_tag('icons/delete.svg')
 
     .admin-actions.justify-content-end.px-3.pb-3
-      = submit_tag t('ontologies.admin.submissions.delete_selected'), disabled: true, data: { confirm: t('ontologies.admin.submissions.confirm_delete_selected'), bulk_select_target: "submit" }, class: "btn btn-danger", id: "bulk_delete_button"
+      = submit_tag t('ontologies.admin.submissions.delete_selected'), disabled: true, data: { turbo_confirm: t('ontologies.admin.submissions.confirm_delete_selected'), bulk_select_target: "submit" }, class: "btn btn-danger", id: "bulk_delete_button"
