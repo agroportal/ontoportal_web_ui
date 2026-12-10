@@ -1,4 +1,5 @@
 import OntoportalAutocompleteController from "./ontoportal_autocomplete_controller";
+import { pageConfig } from '../mixins/pageConfig';
 
 // Tree frame params set by tree-roots-toggle. Parent paths start off on
 // each class.
@@ -25,7 +26,7 @@ export default class extends OntoportalAutocompleteController {
             let sValue = jQuery("#jump_to_concept_id").val()
             // Full page load, as with Turbo Drive off: a Turbo visit re-runs
             // the bundle from <body>, so every controller would connect twice
-            window.location.assign("/ontologies/" + jQuery(document).data().bp.ontology.acronym + "/?p=classes&conceptid=" + encodeURIComponent(sValue) + "&jump_to_nav=true" + this.#treeModeQuery())
+            window.location.assign("/ontologies/" + pageConfig().ontology.acronym + "/?p=classes&conceptid=" + encodeURIComponent(sValue) + "&jump_to_nav=true" + this.#treeModeQuery())
         }
     }
 

@@ -1,6 +1,6 @@
 var DUMMY_ONTOLOGY = "DUMMY_ONT";
 if (window.BP_CONFIG === undefined) {
-  window.BP_CONFIG = jQuery(document).data().bp.config;
+  window.BP_CONFIG = JSON.parse(document.getElementById("page-config").textContent).config;
 }
 var problemOnly = true;
 
