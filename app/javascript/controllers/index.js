@@ -144,3 +144,6 @@ application.register("tree-roots-toggle", TreeRootsToggleController)
 
 import ProjectsTableController from "./projects_table_controller.js"
 application.register("projects-table", ProjectsTableController)
+
+import NoticeController from "./notice_controller.js"
+application.register("notice", NoticeController)
