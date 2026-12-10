@@ -285,7 +285,7 @@
         var cloneNode=false;
         var LI = this;
         var childNode = $('>ul',this);
-        if (childNode.size() > 0) {
+        if (childNode.length > 0) {
           var setClassName = 'folder-';
           if (className && className.indexOf('open') >= 0) {
             setClassName = setClassName + 'open';
