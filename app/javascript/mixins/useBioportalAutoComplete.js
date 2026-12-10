@@ -39,7 +39,11 @@ export function useBioportalAutoComplete(element, url, { params, minChars, maxOp
                 .catch(() => callback())
         },
 
-        render: { option: renderOption },
+        render: {
+            option: renderOption,
+            // The app's spinner (LoaderComponent small), not tom-select's ring
+            loading: () => "<div class='d-flex justify-content-center p-2'><div class='spinner-border spinner-border-sm' role='status'></div></div>"
+        },
         onItemAdd: function (key) {
             // Picked: no caret left to type in, until the next click
             this.blur()
