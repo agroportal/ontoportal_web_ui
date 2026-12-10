@@ -23,13 +23,6 @@
   - unless $SITE_NOTICE.nil? || $SITE_NOTICE.empty?
     - $SITE_NOTICE.each_key { |k| message_name = k }
     - unless cookies[message_name.to_sym].eql?("true")
-      :javascript
-        function close_message(){
-          var exdate = new Date();
-          exdate.setDate(exdate.getDate() + 365);
-          document.cookie="#{message_name}=true; expires="+exdate.toGMTString();
-          jQuery("#notice_message").hide();
-        }
-      = tag.div(id: "notice_message", class: %w(alert alert-info), role: "alert") do
+      = tag.div(id: "notice_message", class: %w(alert alert-info), role: "alert", data: { controller: "notice", notice_cookie_value: message_name, notice_days_value: 365 }) do
         %div= raw($SITE_NOTICE[message_name])
-        %a{href: "#", onclick: "close_message(); return false;", class: "ps-3"} [close]
+        %a{href: "#", data: { action: "notice#close:prevent" }, class: "ps-3"} [close]

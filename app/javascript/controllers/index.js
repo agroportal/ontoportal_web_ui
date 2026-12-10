@@ -144,3 +144,27 @@ application.register("tree-roots-toggle", TreeRootsToggleController)
 
 import ProjectsTableController from "./projects_table_controller.js"
 application.register("projects-table", ProjectsTableController)
+
+import NoticeController from "./notice_controller.js"
+application.register("notice", NoticeController)
+
+import ClassDetailsController from "./class_details_controller.js"
+application.register("class-details", ClassDetailsController)
+
+import PermalinkController from "./permalink_controller.js"
+application.register("permalink", PermalinkController)
+
+import TreeWidgetController from "./tree_widget_controller.js"
+application.register("tree-widget", TreeWidgetController)
+
+import HashOpenController from "./hash_open_controller.js"
+application.register("hash-open", HashOpenController)
+
+import ScrollspyController from "./scrollspy_controller.js"
+application.register("scrollspy", ScrollspyController)
+
+import TabFieldController from "./tab_field_controller.js"
+application.register("tab-field", TabFieldController)
+
+import CsvExportController from "./csv_export_controller.js"
+application.register("csv-export", CsvExportController)

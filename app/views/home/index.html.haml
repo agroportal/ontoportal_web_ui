@@ -1,18 +1,10 @@
 - @title = t("home.index.title", site: $SITE)
 
 - unless $FRONT_NOTICE.nil? || $FRONT_NOTICE.empty? || cookies[:front_page_notice_closed].eql?("true")
-  :javascript
-    function close_message(){
-    var exdate = new Date();
-    exdate.setDate(exdate.getDate() + 7);
-    document.cookie="front_page_notice_closed=true; expires="+exdate.toGMTString();
-    jQuery("#notice_message").hide();
-    }
-
-  %p#notice_message{:style => "padding: 10px; margin: 10px; border:1px solid #EFEFEF; background-color: #F9F9F9;"}
+  %p#notice_message{:style => "padding: 10px; margin: 10px; border:1px solid #EFEFEF; background-color: #F9F9F9;", data: { controller: "notice", notice_cookie_value: "front_page_notice_closed", notice_days_value: 7 }}
     = $FRONT_NOTICE
     \&nbsp;&nbsp;
-    %a{:href => "#", :onclick => "close_message(); return false;", :style => "font-size: small; color: darkGray;"} [close]
+    %a{:href => "#", data: { action: "notice#close:prevent" }, :style => "font-size: small; color: darkGray;"} [close]
 
 .home-header-container
   .home-header-background

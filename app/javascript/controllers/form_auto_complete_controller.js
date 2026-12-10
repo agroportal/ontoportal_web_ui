@@ -70,10 +70,6 @@ export default class extends Controller {
         jQuery(`input[name="${input_name}_bioportal_ontology_id"]`).val(cls.ontology);
         jQuery(`input[name="${input_name}_bioportal_full_id"]`).val(cls.id);
         jQuery(`input[name="${input_name}_bioportal_preferred_name"]`).val(cls.label);
-        this.#emitOnSelect()
-    }
-
-    #emitOnSelect() {
-        this.element.dispatchEvent(new Event('selected'))
+        this.dispatch("selected", { detail: cls })
     }
 }
