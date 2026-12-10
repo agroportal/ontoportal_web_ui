@@ -620,7 +620,11 @@ function showOntologiesToggleLinks(problemOnly) {
   return str;
 }
 
-jQuery(".admin.index").ready(function() {
+// Admin index page only (<body class="admin index">).
+jQuery(document).ready(function() {
+  if (!jQuery(".admin.index").length) {
+    return;
+  }
   // display ontologies table on load
   displayOntologies({}, DUMMY_ONTOLOGY);
 

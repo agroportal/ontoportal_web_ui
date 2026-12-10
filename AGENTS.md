@@ -30,6 +30,7 @@ Browser ──> Rails UI (this repo) ──ontologies_api_client──> OntoPort
 - **View Components**: ViewComponent 4 + Lookbook 2 (`/lookbook`)
 - **JavaScript**: esbuild 0.25 (`jsbundling-rails`, ESM), Stimulus 3.2,
   Turbo 8 (Drive disabled); legacy jQuery scripts through Sprockets
+  (`vendor.js`, jQuery 3.7 from `jquery-rails`)
 - **CSS**: Dart Sass (`cssbundling-rails`, `yarn build:css`), Bootstrap 5.3
   from npm, its JS in the esbuild bundle (`window.bootstrap` for legacy
   scripts)
@@ -179,6 +180,9 @@ spec/                      # RSpec
 - Every layout loads `application_esbuild` from `<head>` as
   `type="module"`, plus the meta above; a new layout needs both. The
   module runs after the legacy Sprockets `application.js`.
+- The bundle has no jQuery of its own: esbuild aliases `jquery` to
+  `app/javascript/shims/jquery.js`, which returns the Sprockets
+  `window.jQuery`. A layout that loads the bundle must load `vendor` too.
 - Layouts link stylesheets with `stylesheet_tags` and set
   `data-theme="<%= ui_theme %>"` on `<html>` (`ThemeHelper`): theme colors
   are `:root[data-theme]` blocks in `variables.scss`. A theme with its own
