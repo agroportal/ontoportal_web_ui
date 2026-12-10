@@ -47,6 +47,7 @@
   </script>
 </head>
 <body class="d-flex align-items-center justify-content-center w-100 h-100">
+  <%= render 'layouts/page_config', data: page_config(config) %>
   <%= modal_frame_container %>
   <div style="margin: 40px"> 
     <%= yield %> <!-- rendered preview will be injected here -->

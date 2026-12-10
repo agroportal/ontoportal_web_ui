@@ -27,6 +27,7 @@
     jQuery(document).data().bp.ont_chart = {};
 
 %body{class: " #{controller_name} #{action_name}", style: 'background-color: var(--light-color);'}
+  = render 'layouts/page_config', data: { config: { ui_url: '' }, user: {}, ont_chart: {} }
   %div
     .flex-grow-1
       = render partial: 'layouts/notices'

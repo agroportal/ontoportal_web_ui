@@ -1,0 +1,4 @@
+<%# Page data for scripts, as JSON: reading it needs no jQuery. Readers: pageConfig() %>
+<%# (app/javascript/mixins/pageConfig.js), bp_admin.js, bp_form_complete.js. %>
+<%# Render it in <body>: a Turbo Drive visit swaps the body but only appends head scripts. %>
+<script type="application/json" id="page-config"><%= ERB::Util.json_escape(local_assigns.fetch(:data) { page_config }.to_json).html_safe %></script>

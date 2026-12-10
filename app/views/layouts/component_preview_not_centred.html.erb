@@ -47,6 +47,7 @@
   </script>
 </head>
 <body class="d-flex justify-content-center w-100 h-100">
+  <%= render 'layouts/page_config', data: page_config(config) %>
   <%= modal_frame_container %>
   <%= yield %> <!-- rendered preview will be injected here -->
   <%= javascript_include_tag "application" %>

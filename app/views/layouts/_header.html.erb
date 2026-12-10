@@ -55,6 +55,7 @@
   <!-- BioPortal-specific JavaScript is loaded in _footer.html.erb. -->
 </head>
 <body class="<%= controller_name %> <%= action_name %>">
+<%= render 'layouts/page_config' %>
 <%= render partial: 'layouts/topnav' %>
 <%= turbo_frame_tag :cookies_modal, src: cookies_path if cookies[:cookies_accepted].nil? && !(Rails.env.development? || Rails.env.test?) %>
 

@@ -27,6 +27,7 @@
       jQuery(document).data().bp.ont_chart = {};
 
   %body{:class => "#{controller_name} #{action_name}"}
+    = render 'layouts/page_config'
     = render partial: "layouts/topnav"
     = turbo_frame_tag :cookies_modal, src: cookies_path if cookies[:cookies_accepted].nil?
 

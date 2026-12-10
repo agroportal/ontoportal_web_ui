@@ -315,6 +315,19 @@ module ApplicationHelper
     request.path.eql?(path)
   end
 
+  # Data the layouts give page scripts (layouts/_page_config).
+  # Goes through bp_config_json: controllers that include ApplicationHelper
+  # get its copy, the others ApplicationController's, which differs.
+  def page_config(config = JSON.parse(bp_config_json))
+    {
+      config: config,
+      user: (session[:user] || {}).to_hash,
+      ontology: @ontology || {},
+      submission_latest: @submission_latest || {},
+      ont_chart: {}
+    }
+  end
+
   def bp_config_json
     # For config settings, see
     # config/bioportal_config.rb

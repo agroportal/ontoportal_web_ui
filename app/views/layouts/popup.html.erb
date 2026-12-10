@@ -22,6 +22,7 @@
   <%= csrf_meta_tag %>
 </head>
 <body class="<%= controller_name %> <%= action_name %>" style="min-width: 800px;">
+  <%= render 'layouts/page_config' %>
 
   <nav class="navbar navbar-expand-lg navbar-dark navbar-custom" style="justify-content: normal">
     <%= image_tag("logos/ontoportal-logo.png") + content_tag(:span, $SITE, class: 'site-name navbar-brand m-1') -%>
