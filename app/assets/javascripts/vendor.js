@@ -13,7 +13,6 @@
 //= require autocomplete
 // Alertify is used the admin page
 //= require alertify
-//= require jquery.readyselector
 // can be removed used only in the ontology bridge form
 //= require trumbowyg
 
