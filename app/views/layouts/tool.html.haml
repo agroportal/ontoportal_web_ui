@@ -22,11 +22,9 @@
   %meta{name: "turbo-prefetch", content: "false"}
   = javascript_include_tag "application_esbuild", "data-turbo-track": "reload", type: "module"
   = javascript_include_tag "vendor"
-  :javascript
-    jQuery(document).data({bp: {config: {ui_url: ''}, user: {}}});
-    jQuery(document).data().bp.ont_chart = {};
 
 %body{class: " #{controller_name} #{action_name}", style: 'background-color: var(--light-color);'}
+  = render 'layouts/page_config', data: { config: { ui_url: '' }, user: {}, ont_chart: {} }
   %div
     .flex-grow-1
       = render partial: 'layouts/notices'
