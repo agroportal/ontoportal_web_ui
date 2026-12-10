@@ -13,6 +13,8 @@ class ClassSearchTest < ApplicationSystemTestCase
 
   JUMP_TO = '#search_box-ts-control'
   PICKER = '#map_to-ts-control'
+  # What a user clicks: the input hides once a class is picked
+  PICKER_FIELD = ".ts-control:has(#{PICKER})"
   RESULT = '.ts-dropdown .option'
   NEW_MAPPING = '#new_mapping_btn'
 
@@ -40,9 +42,17 @@ class ClassSearchTest < ApplicationSystemTestCase
     find(PICKER).send_keys(ENTITY)
     find(RESULT, text: /\A#{ENTITY}\b/, match: :first, wait: SEARCH_WAIT_S).click
 
+    # No caret left in the field once a class is picked
+    assert_no_selector "#{PICKER}:focus"
     assert_equal ENTITY_URI, find_field('map_to_bioportal_full_id', type: :hidden).value
     assert_equal 'STY', find_field('map_to_bioportal_ontology_id', type: :hidden).value
     assert_selector "turbo-frame#concept_details[src*='#{CGI.escape(ENTITY_URI)}']"
+
+    # A new search lists only its own results, not the picked class
+    find(PICKER_FIELD).click
+    find(PICKER).send_keys(PHYSICAL_OBJECT)
+    assert_selector RESULT, text: /\A#{PHYSICAL_OBJECT}\b/, wait: SEARCH_WAIT_S
+    assert_no_selector RESULT, text: /\A#{ENTITY}\b/
   end
 
   private

@@ -27,6 +27,8 @@ export function useBioportalAutoComplete(element, url, { params, minChars, maxOp
 
         // The server matches labels and synonyms: keep all it sends
         score: () => () => 1,
+        // clearOptions() keeps the picked class: list it under no other query
+        hideSelected: true,
         shouldLoad: (query) => query.length >= minChars,
         load: function (query, callback) {
             this.clearOptions()
@@ -39,6 +41,8 @@ export function useBioportalAutoComplete(element, url, { params, minChars, maxOp
 
         render: { option: renderOption },
         onItemAdd: function (key) {
+            // Picked: no caret left to type in, until the next click
+            this.blur()
             onSelect(this.options[key])
         }
     })
