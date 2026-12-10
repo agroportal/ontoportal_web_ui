@@ -1691,7 +1691,6 @@ en:
     delete_admin_only: Delete (admin only)
     delete_confirm: Are you sure?
     description: Description
-    description_text: Description text
     edit:
       cancel: Cancel
       editing_project: Editing project
@@ -1720,7 +1719,6 @@ en:
       new_project: New project
       title: Add a project
     ontologies: Ontologies
-    project_description: Project Description
     project_not_found: 'Project not found: %{id}'
     project_successfully_created: Project successfully created
     project_successfully_deleted: Project successfully deleted

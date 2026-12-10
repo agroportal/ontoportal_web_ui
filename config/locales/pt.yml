@@ -1529,7 +1529,6 @@ pt:
     delete_admin_only: Excluir (somente administradores)
     delete_confirm: Tem certeza?
     description: Descrição
-    description_text: Texto da descrição
     edit:
       cancel: Cancelar
       editing_project: Editando projeto
@@ -1557,7 +1556,6 @@ pt:
       new_project: Novo projeto
       title: Adicionar um projeto
     ontologies: Ontologias
-    project_description: Descrição do projeto
     project_not_found: 'Projeto não encontrado: %{id}'
     project_successfully_created: Projeto criado com sucesso
     project_successfully_deleted: Projeto excluído com sucesso

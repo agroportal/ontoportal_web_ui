@@ -341,14 +341,12 @@ de:
     delete_admin_only: Löschen (nur für Administratoren)
     delete_confirm: Sind Sie sicher?
     description: Beschreibung
-    description_text: Beschreibung Text
     edit: Bearbeiten
     home_page: Hauptseite
     index:
       intro: Durchsuchen Sie eine Auswahl von Projekten, die %{site} Ressourcen verwenden
     institutions: Einrichtungen
     ontologies: Ontologien
-    project_description: Beschreibung des Projekts
     self: Projekte
     title: Liste der Projekte
     view_projects_help: Projekte anzeigen Hilfe
