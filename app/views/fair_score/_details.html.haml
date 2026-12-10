@@ -1,19 +1,4 @@
 = render_in_modal do
-  :javascript
-    var scrollY = window.scrollY || window.pageYOffset;
-    $(document).ready(function(){
-      const content = document.getElementById("fair-details-content")
-      if (!content) return
-
-      bootstrap.ScrollSpy.getOrCreateInstance(content, { target: "#fair-navbar" })
-
-      content.addEventListener('activate.bs.scrollspy', function (e) {
-        window.scrollTo(0,scrollY)
-      })
-
-    });
-
-
   - if  @fair_scores_data
     %div{style:"font-size:14px"}
       %div.row.px-1
@@ -24,7 +9,7 @@
               %nav.nav.pills.flex-column
                 - @fair_scores_data[:criteria][:questions][index].each do |question|
                   = link_to question[0], "#"+get_name_with_out_dot(question[0]), data: {turbo: false}, class: "nav-link my-1 ms-3 text-dark"
-        %div.col-9#fair-details-content{style:"overflow: scroll;height: 70vh"}
+        %div.col-9#fair-details-content{style:"overflow: scroll;height: 70vh", data: {controller: "scrollspy", scrollspy_nav_value: "#fair-navbar", action: "activate.bs.scrollspy->scrollspy#keepPage"}}
           - unless @is_foops
             %div.alert.alert-light
               - mod_link =link_to t("fair_score.mod_link"), "https://github.com/sifrproject/MOD-Ontology"

@@ -156,3 +156,9 @@ application.register("permalink", PermalinkController)
 
 import TreeWidgetController from "./tree_widget_controller.js"
 application.register("tree-widget", TreeWidgetController)
+
+import HashOpenController from "./hash_open_controller.js"
+application.register("hash-open", HashOpenController)
+
+import ScrollspyController from "./scrollspy_controller.js"
+application.register("scrollspy", ScrollspyController)
