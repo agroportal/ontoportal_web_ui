@@ -153,3 +153,6 @@ application.register("class-details", ClassDetailsController)
 
 import PermalinkController from "./permalink_controller.js"
 application.register("permalink", PermalinkController)
+
+import TreeWidgetController from "./tree_widget_controller.js"
+application.register("tree-widget", TreeWidgetController)
