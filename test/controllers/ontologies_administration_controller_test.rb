@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'test_helper'
+require 'minitest/mock'
 require_relative '../helpers/application_test_helpers'
 
 # Admins reach the ontology administration page from the gear button of the
@@ -88,6 +89,28 @@ class OntologiesAdministrationControllerTest < ActionDispatch::IntegrationTest
     assert_equal [root], Array(latest_submission(:hasOntologyRootTerm).hasOntologyRootTerm)
   ensure
     patch "#{PAGE}/settings", params: { submission_id: submission_id, submission: { hasOntologyRootTerm: { '0' => '' } } } if submission_id
+  end
+
+  # The API reprocesses the whole ontology when a request carries
+  # obsoleteParent, even unchanged: the form always has it
+  test 'the settings send only what changed' do
+    post login_index_url, params: { user: PORTAL_ADMIN }
+    root = 'http://purl.bioontology.org/ontology/STY/T071'
+    form = { submission_id: latest_submission_id, submission: { obsoleteParent: '', hasOntologyRootTerm: { '0' => '' } } }
+    # No root term, as bin/run_api loads STY
+    patch "#{PAGE}/settings", params: form
+
+    sent = []
+    LinkedData::Client::HTTP.stub(:patch, ->(_path, values) { sent << values.keys.map(&:to_s) and nil }) do
+      # Nothing changed: no request at all
+      patch "#{PAGE}/settings", params: form
+
+      form[:submission][:hasOntologyRootTerm] = { '0' => root }
+      patch "#{PAGE}/settings", params: form
+    end
+
+    assert_redirected_to "#{PAGE}?section=settings"
+    assert_equal [%w[hasOntologyRootTerm]], sent
   end
 
   test 'the state of a submission opens its processing details' do

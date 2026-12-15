@@ -146,13 +146,30 @@ class OntologiesAdministrationController < ApplicationController
     page = ontology_administration_path(acronym, section: t("ontologies.admin.sections.#{section}").parameterize)
 
     # The attributes of the section only, whatever else the form sends
+    submission_id = params.require(:submission_id)
     values = submission_params(params[:submission] || ActionController::Parameters.new).slice(*attributes)
-    _submission, response = update_submission(values.merge(ontology: acronym), params.require(:submission_id), @ontology)
+    values = changed_properties(values, submission_id)
+    _submission, response = update_submission(values.merge(ontology: acronym), submission_id, @ontology)
     if response_error?(response)
       redirect_to page, alert: t("ontologies.admin.#{section}.error", acronym: acronym)
     else
       redirect_to page, notice: t("ontologies.admin.#{section}.saved", acronym: acronym)
     end
+  end
+
+  # The values that differ from those of the submission. The API reprocesses
+  # the whole ontology when a request carries obsoleteParent, even unchanged.
+  # Blank is no value: obsoleteParent "" equals nil, hasOntologyRootTerm [""] equals []
+  def changed_properties(values, submission_id)
+    return values if values.empty?
+
+    current = LinkedData::Client::HTTP.get("/ontologies/#{@ontology.acronym}/submissions/#{submission_id}",
+                                           include: values.keys.join(','), invalidate_cache: true)
+    values.reject { |attribute, value| property_values(value) == property_values(current.send(attribute)) }
+  end
+
+  def property_values(value)
+    Array(value).map(&:to_s).compact_blank.sort
   end
 
   # [username, user URI] pairs for a user picker, by username
