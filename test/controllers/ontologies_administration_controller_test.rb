@@ -17,6 +17,9 @@ class OntologiesAdministrationControllerTest < ActionDispatch::IntegrationTest
   PORTAL_ADMIN = { username: 'admin', password: 'password' }.freeze
   # Administered by a regular user, deleted by the tests
   OWNED = { acronym: 'ADMINDEL', name: 'Ontology administered by a regular user' }.freeze
+  SETTINGS = %w[hasOntologyRootTerm obsoleteParent].freeze
+  # The "Select metadata" box of the edit page
+  METADATA_SELECTOR = "select[name='search[metadata][]']"
 
   teardown do
     delete_ontologies([@owned]) if @owned
@@ -53,6 +56,38 @@ class OntologiesAdministrationControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "turbo-frame#object_description form[action='#{PAGE}/object_description'] input[name=submission_id]"
     assert_select "turbo-frame#object_description_inputs[src*='properties=']"
+  end
+
+  # Moved from the Content tab of the edit page
+  test 'the settings have their own section' do
+    post login_index_url, params: { user: PORTAL_ADMIN }
+
+    get "#{PAGE}/settings"
+    assert_response :success
+    assert_select "turbo-frame#settings form[action='#{PAGE}/settings'] input[name=submission_id]"
+    assert_select "turbo-frame#settings_inputs[src*='properties=hasOntologyRootTerm%2CobsoleteParent']"
+
+    # The edit page offers them nowhere else
+    get "/ontologies/#{ACRONYM}/submissions/#{latest_submission_id}/edit", headers: HTML
+    assert_response :success
+    assert_select "turbo-frame[src*='uriRegexPattern']"
+    assert_select "#{METADATA_SELECTOR} option[value='uriRegexPattern']"
+    SETTINGS.each do |attribute|
+      assert_select "turbo-frame[src*='#{attribute}']", count: 0
+      assert_select "#{METADATA_SELECTOR} option[value='#{attribute}']", count: 0
+    end
+  end
+
+  test 'ontology admins change the settings of their ontology' do
+    post login_index_url, params: { user: PORTAL_ADMIN }
+    root = 'http://purl.bioontology.org/ontology/STY/T071'
+    submission_id = latest_submission_id
+
+    patch "#{PAGE}/settings", params: { submission_id: submission_id, submission: { hasOntologyRootTerm: { '0' => root } } }
+    assert_redirected_to "#{PAGE}?section=settings"
+    assert_equal [root], Array(latest_submission(:hasOntologyRootTerm).hasOntologyRootTerm)
+  ensure
+    patch "#{PAGE}/settings", params: { submission_id: submission_id, submission: { hasOntologyRootTerm: { '0' => '' } } } if submission_id
   end
 
   test 'the state of a submission opens its processing details' do
@@ -128,6 +163,15 @@ class OntologiesAdministrationControllerTest < ActionDispatch::IntegrationTest
 
   def owned_page
     "/ontologies/#{OWNED[:acronym]}/administration"
+  end
+
+  def latest_submission(include = :submissionId)
+    LinkedData::Client::Models::Ontology.find_by_acronym(ACRONYM).first
+                                        .explore.latest_submission(include: include.to_s, invalidate_cache: true)
+  end
+
+  def latest_submission_id
+    latest_submission.submissionId
   end
 
   def owned_ontology

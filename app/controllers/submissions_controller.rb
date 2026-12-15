@@ -76,6 +76,8 @@ class SubmissionsController < ApplicationController
     category_attributes['relations'] << 'viewOf'
     category_attributes["description"] << %w[hasDomain subjects]
     category_attributes["usage"].delete("hasDomain")
+    # The settings section of the ontology administration page edits them
+    category_attributes['content'] -= settings_attributes
     @selected_attributes = Array(params[:properties])
     if @selected_attributes.empty?
       # No 'object description properties': the ontology administration page edits them

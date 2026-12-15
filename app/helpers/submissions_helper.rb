@@ -1,6 +1,8 @@
 module SubmissionsHelper
   # The submission metadata category of object_description_attributes
   OBJECT_DESCRIPTION_CATEGORY = 'object description properties'
+  # Properties of settings_attributes, from the 'content' category of the API
+  SETTINGS_ATTRIBUTES = %w[hasOntologyRootTerm obsoleteParent].freeze
 
   def metadata_help_link
     content_tag(:div, class: 'edit-ontology-desc') do
@@ -76,6 +78,12 @@ module SubmissionsHelper
   def object_description_attributes
     submission_metadata.select { |metadata| metadata['category'] == OBJECT_DESCRIPTION_CATEGORY }
                        .map { |metadata| metadata['attribute'] }
+  end
+
+  # Where the class tree and the obsolete branch start: the ontology
+  # administration page edits them, not the edit page
+  def settings_attributes
+    SETTINGS_ATTRIBUTES
   end
 
   def ontology_and_submission_id(value)

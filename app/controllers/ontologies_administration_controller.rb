@@ -85,9 +85,14 @@ class OntologiesAdministrationController < ApplicationController
   # The object description properties of the latest submission, in their own
   # section of the page. The inputs come from the edit page (edit_properties)
   def object_description
-    @submission_id = @ontology.explore.latest_submission(include: 'submissionId').submissionId
-    @attributes = helpers.object_description_attributes
-    render partial: 'ontologies/admin/object_description', layout: false
+    render_submission_properties(:object_description, helpers.object_description_attributes,
+                                 object_description_ontology_administration_path(@ontology.acronym))
+  end
+
+  # How the portal shows the ontology: the roots of its class tree and of its
+  # obsolete branch
+  def settings
+    render_submission_properties(:settings, helpers.settings_attributes, settings_ontology_administration_path(@ontology.acronym))
   end
 
   def oops
@@ -96,17 +101,11 @@ class OntologiesAdministrationController < ApplicationController
   end
 
   def update_object_description
-    acronym = @ontology.acronym
-    section = ontology_administration_path(acronym, section: t('ontologies.admin.sections.object_description').parameterize)
+    update_submission_properties(:object_description, helpers.object_description_attributes)
+  end
 
-    # The attributes of the section only, whatever else the form sends
-    values = submission_params(params[:submission] || ActionController::Parameters.new).slice(*helpers.object_description_attributes)
-    _submission, response = update_submission(values.merge(ontology: acronym), params.require(:submission_id), @ontology)
-    if response_error?(response)
-      redirect_to section, alert: t('ontologies.admin.object_description.error', acronym: acronym)
-    else
-      redirect_to section, notice: t('ontologies.admin.object_description.saved', acronym: acronym)
-    end
+  def update_settings
+    update_submission_properties(:settings, helpers.settings_attributes)
   end
 
   def destroy
@@ -132,6 +131,29 @@ class OntologiesAdministrationController < ApplicationController
   end
 
   private
+
+  # A section editing these properties of the latest submission. url: where
+  # its form sends them
+  def render_submission_properties(section, attributes, url)
+    submission_id = @ontology.explore.latest_submission(include: 'submissionId').submissionId
+    render partial: 'ontologies/admin/submission_properties', layout: false,
+           locals: { section: section, attributes: attributes, url: url, submission_id: submission_id }
+  end
+
+  # Saves the properties of a section, then reopens it
+  def update_submission_properties(section, attributes)
+    acronym = @ontology.acronym
+    page = ontology_administration_path(acronym, section: t("ontologies.admin.sections.#{section}").parameterize)
+
+    # The attributes of the section only, whatever else the form sends
+    values = submission_params(params[:submission] || ActionController::Parameters.new).slice(*attributes)
+    _submission, response = update_submission(values.merge(ontology: acronym), params.require(:submission_id), @ontology)
+    if response_error?(response)
+      redirect_to page, alert: t("ontologies.admin.#{section}.error", acronym: acronym)
+    else
+      redirect_to page, notice: t("ontologies.admin.#{section}.saved", acronym: acronym)
+    end
+  end
 
   # [username, user URI] pairs for a user picker, by username
   def user_options(except: [])
