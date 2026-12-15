@@ -1,12 +1,14 @@
 ---
 name: release-notes
-description: Complete the notes of a published AgroPortal release. semantic-release writes one line per Conventional Commit; this rewrites them in the house style with authors, companion backend PRs and backend-only changes. Use after the Release workflow publishes a version.
+description: Cut an AgroPortal UI release and complete its notes. semantic-release writes one line per Conventional Commit; this rewrites them in the house style, UI PRs only, with their companion backend PRs and every author, original authors of ported work included. Use to release the UI, or after the Release workflow publishes a version.
 argument-hint: "[tag, default: latest release]"
 allowed-tools:
   - Bash(gh release view:*)
   - Bash(gh release list:*)
   - Bash(gh pr view:*)
   - Bash(gh pr list:*)
+  - Bash(gh run list:*)
+  - Bash(gh run watch:*)
   - Bash(git fetch:*)
   - Bash(git log:*)
 ---
@@ -17,6 +19,21 @@ Release: $ARGUMENTS (the latest published release when empty).
 
 Always pass `-R agroportal/<repo>` to `gh`; without it, `gh` may resolve to
 `ontoportal/ontoportal_web_ui`.
+
+## 0. Cut the release
+
+Skip when the release is already published.
+
+- PRs still open in the release's project-management issue stay out; don't
+  wait for them.
+- A `type!:` subject or a `BREAKING CHANGE` footer makes semantic-release
+  bump the major. Check, then pass the planned bump explicitly:
+
+      git log <previous>..origin/master --format='%s%n%b' | grep -E '^[a-z]+(\(.*\))?!:|BREAKING CHANGE'
+      gh workflow run release.yml -R agroportal/ontoportal_web_ui --ref master -f bump=minor
+
+- `gh run watch <id> -R agroportal/ontoportal_web_ui --exit-status`. The
+  published release starts `docker-image.yml`.
 
 ## 1. Find the range
 
@@ -32,49 +49,60 @@ Always pass `-R agroportal/<repo>` to `gh`; without it, `gh` may resolve to
 - Map each commit to its PR: `(#N)` or `Merge pull request #N` in the
   subject, else `gh pr list --state merged --search <sha>`. If `#N` isn't a
   PR of this repo (e.g. a security advisory fork), ask.
+- Leave out commits pushed without a PR.
 - Skip release-train PRs (`development` into `master`); their commits are
   already in the log.
-- Per PR: `gh pr view <N> --json number,title,author,body`
+- Per PR: `gh pr view <N> --json number,title,author,body,commits`
 - Companion PRs: references in the body to other repos
   (`agroportal/<repo>#N`, PR URLs, "Depends on ...").
+- Original authors of ported or cherry-picked work: commit authors other
+  than the PR author (ignore Claude co-authors and bots), and the author of
+  the PR a body names in "Port of <repo>#N".
 
-## 3. Collect backend-only changes
+## 3. Find the other companions
 
-Notes cover the whole platform. List PRs merged between the previous and the
-target `publishedAt`, on any base branch, in `ontologies_linked_data`,
-`ontologies_api`, `ncbo_cron`, `goo` and `ontologies_api_ruby_client`:
+List PRs merged between the previous and the target `publishedAt`, on any
+base branch, in `ontologies_linked_data`, `ontologies_api`, `ncbo_cron`,
+`goo` and `ontologies_api_ruby_client`:
 
     gh pr list -R agroportal/<repo> --state merged --search "merged:<from>..<to>" --json number,title,author,url,baseRefName
 
-Drop the companions found in step 2. Ask which of the rest shipped with this
-release.
+Attach to a UI PR's line the ones that build or fix its feature without
+being referenced (follow-ups, ports). Drop those whose change was reverted
+or removed within the range. Leave the rest out: backend-only changes go in
+their own repo's release, not in the UI notes.
 
 ## 4. Write
 
 ```
-# AgroPortal v3.6.0
+# AgroPortal v3.7.0
 
 ## Added
 
-- Federated portals management in Site Administration #1273 (@maboukerfa)
-- Add support for Crop Ontology TDv5 (XLSX) submissions #1256, https://github.com/agroportal/ontologies_linked_data/pull/252, https://github.com/agroportal/ontologies_api/pull/186 (@WailKouicemm)
+- WebVOWL tab on the ontology page #1311, https://github.com/agroportal/ontologies_linked_data/pull/267, https://github.com/agroportal/ontologies_api/pull/200, https://github.com/agroportal/ncbo_cron/pull/57 (@WailKouicemm)
+- Graph tab on class pages #1300 (@matthewhorridge, @maboukerfa)
 
 ## Changed
 
-- Synonyms as compact chips #1271 (@maboukerfa)
+- Submission form warns that the pull URL is public with the ontology #1323 (@WailKouicemm)
 
 ## Fixed
 
-- Ontology page overflowing on phones #1278 (@maboukerfa)
-- definitions.ttl kept after archiving https://github.com/agroportal/ontologies_linked_data/pull/256 (@maboukerfa)
+- Relations network leaving full screen after filtering #1371 (@maboukerfa)
 
 ## Removed
 
 - $PORTALS_INSTANCES configuration #1269 (@maboukerfa)
+
+## Upgrade notes
+
+- New Flipper flags, off by default: `ENTITY_GRAPH` (Graph tab), `WEBVOWL` (WebVOWL tab)
+- `$SENTERY_DSN` renamed `$SENTRY_DSN`
 ```
 
 - Sections in this order; omit empty ones.
 - One line per user-visible change. A UI PR and its companions share a line.
+  No line without a UI PR.
 - Wording: what users see, short, no type prefix, no period.
   - Added: the new capability.
   - Changed: the new behavior.
@@ -82,10 +110,12 @@ release.
   - Removed: what is gone.
 - References: `#N` for this repo first, then full URLs of other repos' PRs,
   comma-separated.
-- Authors: `(@login)`; every distinct author of the line's PRs, `(@a, @b)`.
+- Authors: `(@login)`; every distinct author of the line's PRs, `(@a, @b)`,
+  original authors of ported or cherry-picked work first.
 - Leave out ci, docs, test, build, chore, refactor and style changes unless
-  users notice them.
-- Say so when deployed portals must change their config.
+  users notice them, and fixes of regressions the range itself introduced.
+- Upgrade notes: what deployed portals must change (runtime versions, new
+  flags, renamed or removed variables).
 
 ## 5. Publish
 
