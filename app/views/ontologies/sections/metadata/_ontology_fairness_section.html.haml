@@ -2,8 +2,8 @@
   .summary-card
     .fair-section-head
       .d-flex.align-items-center
-        .fair-section-actions.mr-3
-          = image_tag "logos/ofaire.png", height: "43", class: "mr-2", style: "vertical-align: middle;"
+        .fair-section-actions.me-3
+          = image_tag "logos/ofaire.png", height: "43", class: "me-2", style: "vertical-align: middle;"
           = render partial: "fair_score/fair_service_header"
       .btn.btn-primary.rounded-pill.right-button
         .span{ style: 'cursor: default;' }= t("ontologies.sections.metadata.total_score", score: @fair_scores_data[:score], normalized_score: @fair_scores_data[:normalizedScore])

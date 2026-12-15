@@ -7,14 +7,14 @@
           .creation_text.d-flex.align-items-center
             = render TextAreaFieldComponent.new(value: @submission_latest&.description)
             - unless @submission_latest&.logo.nil? || !link?(@submission_latest&.logo)
-              = image_tag(@submission_latest&.logo, class: 'description_img ml-2', width: '145px')
+              = image_tag(@submission_latest&.logo, class: 'description_img ms-2', width: '145px')
         - else
           .d-flex.align-items-center
             = render FieldContainerComponent.new(label: t("ontologies.sections.metadata.abstract")) do
               .creation_text
                 = render TextAreaFieldComponent.new(value: @submission_latest&.abstract)
             - unless @submission_latest&.logo.nil? || !link?(@submission_latest&.logo)
-              = image_tag(@submission_latest&.logo, class: 'description_img ml-2', width: '145px')
+              = image_tag(@submission_latest&.logo, class: 'description_img ms-2', width: '145px')
           = render FieldContainerComponent.new(label: t("ontologies.sections.metadata.description")) do
             .creation_text
               = render TextAreaFieldComponent.new(value: @submission_latest&.description)

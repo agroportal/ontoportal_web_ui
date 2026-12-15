@@ -35,28 +35,28 @@
 }
 
 .error {
-  background: #ffecec image-url("error.png") no-repeat 10px 50%;
+  background: #ffecec url("error.png") no-repeat 10px 50%;
   border: 1px solid #f5aca6;
   padding-left: 30px;
 }
 
 .success {
-  background: #e9ffd9 image-url("success.png") no-repeat 10px 50%;
+  background: #e9ffd9 url("success.png") no-repeat 10px 50%;
   border: 1px solid #a6ca8a;
 }
 
 .warning {
-  background: #fff8c4 image-url("warning.png") no-repeat 10px 50%;
+  background: #fff8c4 url("warning.png") no-repeat 10px 50%;
   border: 1px solid #f2c779;
 }
 
 .notice {
-  background:#e3f7fc image-url("notice.png") no-repeat 10px 50%;
+  background:#e3f7fc url("notice.png") no-repeat 10px 50%;
   border:1px solid #8ed9f6;
 }
 
 .progress_box {
-  background: #f5f5f5 image-url("spinners/spinner_000000_16px.gif") no-repeat 10px 50%;
+  background: #f5f5f5 url("spinners/spinner_000000_16px.gif") no-repeat 10px 50%;
   border: 1px solid #8ed9f6;
 }
 /* end: message boxes */
@@ -72,48 +72,6 @@ table.dataTable tbody tr.selected {
 .ontologies_list_container {
   padding: 1em;
   position: relative;
-}
-
-/* Datatables */
-.ontologies_list_container {
-  clear: both;
-}
-
-.ontologies_list_container .dataTables_length {
-  float: left;
-  padding: 1em 0;
-}
-
-.ontologies_list_container .dataTables_filter {
-  float: right;
-  padding-top: 3px;
-}
-
-.ontologies_list_container .dataTables_filter input {
-  width: 200px;
-}
-
-.ontologies_list_container .dataTables_info {
-  text-align: center;
-  padding: .5em;
-}
-
-.ontologies_list_container .dataTables_paginate {
-  text-align: center;
-}
-
-.ontologies_list_container .dataTables_paginate .paginate_button {
-  text-decoration: underline;
-  cursor: pointer;
-  padding: 0 .5em;
-}
-
-.ontologies_list_container .dataTables_paginate .paginate_button:hover {
-  text-decoration: none;
-}
-
-.ontologies_list_container .first, .ontologies_list_container .previous, .ontologies_list_container .next, .ontologies_list_container .last {
-  padding: 0 .5em;
 }
 
 .ontology_nav {

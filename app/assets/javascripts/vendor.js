@@ -6,20 +6,11 @@
 //
 // WARNING: THE FIRST BLANK LINE MARKS THE END OF WHAT'S TO BE PROCESSED, ANY BLANK LINE SHOULD
 // GO AFTER THE REQUIRES BELOW.
-// Jquery 2 dependencies
-//= require jquery2
-//= require jquery-migrate-1.3.0.min
-//= require jquery_ujs
-//= require jquery-ui
-// popper is required by bootstrap 4
-//= require popper
-//= require bootstrap-sprockets
+// jQuery 3 dependencies
+//= require jquery3
 // Other
-//= require jquery.dataTables
-//= require autocomplete
 // Alertify is used the admin page
 //= require alertify
-//= require jquery.readyselector
 // can be removed used only in the ontology bridge form
 //= require trumbowyg
 

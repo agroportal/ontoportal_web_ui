@@ -37,7 +37,7 @@ class FederationTest < ApplicationSystemTestCase
     end
     results_count_no_federation = first('.browse-desc-text').text.scan(/\d+/).first.to_i
 
-    find("[data-target='#browse-categories-filter']").click
+    find("[data-bs-target='#browse-categories-filter']").click
     loop do # make sure page is not still loading
       loading_element = find_all(".browse-sket").any?
       break unless loading_element
@@ -70,7 +70,7 @@ class FederationTest < ApplicationSystemTestCase
     assert_equal ontologies_titles.count, ontologies_titles.uniq.count, "There are duplicated results !"
 
 
-    find("[data-target='#browse-categories-filter']").click
+    find("[data-bs-target='#browse-categories-filter']").click
 
     loop do
       loading_element = find_all(".browse-sket").any?

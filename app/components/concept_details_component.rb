@@ -139,7 +139,7 @@ class ConceptDetailsComponent < ViewComponent::Base
 
     content_tag(:span, class: 'd-inline-flex align-items-center') do
       concat link
-      concat content_tag(:span, language.to_s.upcase, class: 'badge badge-secondary ml-1')
+      concat content_tag(:span, language.to_s.upcase, class: 'badge text-bg-secondary ms-1')
     end
   end
 

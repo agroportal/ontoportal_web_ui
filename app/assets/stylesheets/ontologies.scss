@@ -33,7 +33,7 @@ $widget-table-border-color: #EFEFEF;
 
   &.gutter-horizontal {
     cursor: col-resize;
-    background-image: image-url('split/vertical.png');
+    background-image: url('split/vertical.png');
   }
 }
 
@@ -198,14 +198,6 @@ $widget-table-border-color: #EFEFEF;
   white-space: nowrap;
   min-width: 29%;
 }
-
-#search_box:focus {
-  border-color: #ced4da;
-  box-shadow: none;
-  -moz-box-shadow: none;
-  -webkit-box-shadow: none;
-}
-
 
 #bd .bd_content .cls-info-container #contents {
   float: left;
@@ -423,11 +415,11 @@ $widget-table-border-color: #EFEFEF;
 
   // Paging controls of the submissions table, off the card's borders like
   // the delete button (px-3)
-  .dataTables_length {
+  .dt-length {
     padding: 1rem 1rem 0;
   }
 
-  .dataTables_paginate {
+  .dt-paging {
     padding-right: 1rem;
   }
 

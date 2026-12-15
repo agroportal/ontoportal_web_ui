@@ -54,7 +54,7 @@ export default class extends Controller {
     }
     
     #updateNavItemCount(navItem) {
-        const tabPane = this.tableTarget.querySelector(`.tab-pane${navItem.getAttribute('data-target')}`);
+        const tabPane = this.tableTarget.querySelector(`.tab-pane${navItem.getAttribute('data-bs-target')}`);
         const inputs = tabPane.querySelectorAll('input');
         const count = Array.from(inputs).filter(input => input.checked).length;
         const itemTitleElement = navItem.querySelector('a');

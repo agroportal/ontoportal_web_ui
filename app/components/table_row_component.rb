@@ -4,10 +4,11 @@ class TableRowComponent < ViewComponent::Base
 
   renders_many :cells, TableCellComponent
 
-  def initialize(id: '', class_css: '')
+  def initialize(id: '', class_css: '', data: nil)
     super()
     @id = id
     @class_css = class_css
+    @data = data
   end
 
   def create(*array, &block)

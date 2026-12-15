@@ -9,7 +9,7 @@
       - if has_fairness || has_foops
         .fairness-section{data: {controller: "fairness-carousel"}}
           %h2.card_title
-            %span.mr-2= t("ontologies.sections.metadata.fair_score_title")
+            %span.me-2= t("ontologies.sections.metadata.fair_score_title")
             = info_tooltip(t("fair_score.description"))
           .fairness-tabs
             - if has_fairness
@@ -56,7 +56,7 @@
       :javascript
         var projectsUrl = document.location.hash
         if (projectsUrl ==  "#projects_section"){
-            document.querySelector("[data-target='#projects_section']")?.click()
+            document.querySelector("[data-bs-target='#projects_section']")?.click()
         }
       = properties_dropdown('methodology',t("ontologies.sections.methodology_and_provenance"), t("ontologies.sections.info_tooltip_properties_dropdown"), @methodology_properties)
       = properties_dropdown('community',t("ontologies.sections.community"), t("ontologies.sections.info_tooltip_community_dropdown", site: portal_name), nil ) do |c|

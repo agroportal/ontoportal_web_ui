@@ -82,7 +82,7 @@ module ComponentsHelper
     )) do |c|
       if results.page.eql?(1)
         concat(content_tag(:div, class: 'ontologies-selector-results') do
-          content_tag(:div, class: 'results-number small ml-2') do
+          content_tag(:div, class: 'results-number small ms-2') do
             "#{t('ontologies.showing')} #{results.totalCount}".html_safe
           end
         end)
@@ -205,7 +205,7 @@ module ComponentsHelper
   end
 
   def empty_state_message(message)
-    content_tag(:p, message.html_safe, class: 'font-italic field-description_text')
+    content_tag(:p, message.html_safe, class: 'fst-italic field-description_text')
   end
 
   def properties_list_component(c, properties, truncate: true, &block)

@@ -1,0 +1,6 @@
+// Colors each theme passes when it loads lirmm, e.g.
+//   @use "../lirmm/variables" with ($color-primary: var(--primary-color), ...);
+$color-primary: null !default;
+$color-secondary: null !default;
+$color-links: null !default;
+$color-warning: null !default;

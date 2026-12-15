@@ -17,6 +17,8 @@ x-app: &default-app
       condition: service_started
     node:
       condition: service_started
+    css:
+      condition: service_started
   environment: &env
     BUNDLE_WITHOUT: ""
     BUNDLE_PATH: /srv/ontoportal/bundle
@@ -53,6 +55,12 @@ services:
   node:
     <<: *default-app
     command: "yarn build --watch"
+    depends_on:
+      - cache
+      - db
+  css:
+    <<: *default-app
+    command: "yarn build:css --watch"
     depends_on:
       - cache
       - db

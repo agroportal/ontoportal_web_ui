@@ -10,7 +10,7 @@
     - if is_federated
       = render Display::AlertComponent.new(type: 'info', closable: false, message: t('admin.catalog_configuration.federation_provide_apikey'))
 
-    = form_with url: admin_catalog_configuration_path, method: :patch, local: false, turbo: true do |f|
+    = form_with url: admin_catalog_configuration_path, method: :patch, turbo: true do |f|
       = hidden_field_tag "config[#{@key}][]", "", id: "empty_config_#{@key}"
       = render NestedFormInputsComponent.new(object_name: "portal", show_add_button: !is_federated) do |c|
         - c.with_header do
@@ -28,7 +28,7 @@
                 - content_tag(:div, class: 'w-50 mx-1 d-flex align-items-center') do
                   = text_input(label: '', name: "config[#{@key}][][#{field_name}]", value: row_data.send(field_name), error_message: '', readonly: is_readonly_field, data: field_data)
                   - if is_federated && field_name.to_s == 'apikey'
-                    %span.apikey-validation-status.ml-1{style: 'display: inline-flex; align-items: center;'}
+                    %span.apikey-validation-status.ms-1{style: 'display: inline-flex; align-items: center;'}
                       %span{data: { 'apikey-validator-target': 'checkingIcon' }, style: 'display: none;'}
                         = render LoaderComponent.new(small: true)
                       %span{data: { 'apikey-validator-target': 'validIcon' }, title: 'Valid API key', style: 'display: none;'}

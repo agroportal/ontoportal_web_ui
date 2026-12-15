@@ -10,4 +10,4 @@
         = select_input(id: attr, name: attr, label: attr_header_label(attr_metadata), values: @ontology_acronyms, selected: selected, multiple: true)
     - if session[:user] && session[:user].admin?
       %div.mt-2.d-flex.justify-content-end
-        = submit_tag t("agents.save"), class: "btn btn-primary mr-sm-2 group-form-accept"
+        = submit_tag t("agents.save"), class: "btn btn-primary me-sm-2 group-form-accept"

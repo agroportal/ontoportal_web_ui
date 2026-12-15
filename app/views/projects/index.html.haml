@@ -1,14 +1,12 @@
 - @title = t("projects.title")
 %div.container
-  #DescriptionDialog{:style => "display: none", :title => t("projects.project_description")}
-    %p= t("projects.description_text")
   %h1.tab_header= t("projects.self")
   %p.tab_description
     = t("projects.index.intro", site: "#{$SITE}")
     = link_to(help_path(anchor: "Projects_Tab"), id: "projects-help", aria: {label: t("projects.view_projects_help")}) do
       %i.fas.fa-question-circle.fa-lg{aria: {hidden: "true"}, style: "margin-left: .25em"}
 
-  %div{:style => "padding:10px;"}
+  %div{:style => "padding:10px;", 'data-controller': 'projects-table'}
     %span
       - if session[:user].nil?
         = button_to t("projects.create_new_project"), "/login", :method => :get
@@ -16,7 +14,7 @@
         = button_to t("projects.create_new_project"), new_project_path, :method => :get
     %br/
     %br/
-    %table#projects.zebra{:cellpadding => "0", :cellspacing => "0"}
+    %table#projects.zebra{:cellpadding => "0", :cellspacing => "0", 'data-projects-table-target': 'table'}
       %thead
         %tr
           %th= t("projects.self")
@@ -35,15 +33,16 @@
               %strong= link_to(project.name, project_path(project.acronym))
               %br/
               %span{:style => "font-size:75%; vertical-align:bottom;"}
-                = link_to(t('projects.home_page'), project.homePage, target: "_blank", rel: "nofollow")
-                %span.ui-icon.ui-icon-extlink{:style => "display: inline-block; vertical-align: text-bottom;"}
+                = link_to(project.homePage, target: "_blank", rel: "nofollow") do
+                  = render ExternalLinkTextComponent.new(text: t('projects.home_page'))
                 \&nbsp;&nbsp;
                 - if session[:user] && (project.creator == session[:user].id || session[:user].admin?)
                   = link_to(t("projects.edit_text"), edit_project_path(project.acronym))
                   / TODO_REV: Enable delete project for admins
                 - if current_user_admin?
                   &nbsp;&nbsp;
-                  = link_to(t("projects.delete_admin_only"), project_path(project.acronym), :method => :delete, :confirm => t("projects.delete_confirm"))
+                  = button_to(t("projects.delete_admin_only"), project_path(project.acronym), method: :delete, class: 'btn btn-link p-0 border-0 align-baseline text-start', style: 'font-size: inherit',
+                              form: { class: 'd-inline', data: { turbo: true, turbo_confirm: t("projects.delete_confirm") } })
             / Project description (may be truncated with a dialog)
             %td{:style => "vertical-align:top;"}
               - if ! project.description.nil?

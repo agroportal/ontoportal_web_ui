@@ -1,5 +1,5 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" <%= "xml:lang=\"#{I18n.locale}\"" %> lang="<%= I18n.locale %>">
+<html xmlns="http://www.w3.org/1999/xhtml" <%= "xml:lang=\"#{I18n.locale}\"" %> lang="<%= I18n.locale %>" data-theme="<%= ui_theme %>">
 <head>
   <%= render partial: 'ga_tracking' %>
   <meta http-equiv="content-type" content="text/html;charset=UTF-8"/>
@@ -18,40 +18,24 @@
     <% if @title.nil? %><%= $ORG_SITE %>
     <% else %><%= "#{@title} | #{$ORG_SITE}" %>
     <% end %></title>
+  <%= json_ld_tag(@json_ld) %>
 
   <link rel="shortcut icon" href="/fav.ico" type="image/x-icon"/>
   <!-- Fonts -->
   <link href='//fonts.googleapis.com/css?family=Droid+Sans:400' rel='stylesheet' type='text/css'>
   <!-- CSS -->
   <%= stylesheet_link_tag "https://use.fontawesome.com/releases/v5.2.0/css/all.css", integrity: "sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ", crossorigin: "anonymous" %>
-  <%= stylesheet_link_tag "application" %>
+  <%= stylesheet_tags %>
 
   <!-- JavaScript -->
+  <meta name="turbo-prefetch" content="false">
+  <%= javascript_include_tag "application_esbuild", "data-turbo-track": "reload", type: "module" %>
   <%= javascript_include_tag "vendor" %>
-
-  <script>
-      jQuery(document).data({
-          bp: {
-              config: <%=bp_config_json.html_safe%>,
-              user: <%=(session[:user] || {}).to_hash.to_json.html_safe%>
-          }
-      });
-      jQuery(document).data().bp.ontology =
-      <%=@ontology.to_json.html_safe%> ||
-      {
-      }
-      ;
-      jQuery(document).data().bp.submission_latest =
-      <%=@submission_latest.to_json.html_safe%> ||
-      {
-      }
-      ;
-      jQuery(document).data().bp.ont_chart = {};
-  </script>
 
   <!-- BioPortal-specific JavaScript is loaded in _footer.html.erb. -->
 </head>
 <body class="<%= controller_name %> <%= action_name %>">
+<%= render 'layouts/page_config' %>
 <%= render partial: 'layouts/topnav' %>
 <%= turbo_frame_tag :cookies_modal, src: cookies_path if cookies[:cookies_accepted].nil? && !(Rails.env.development? || Rails.env.test?) %>
 

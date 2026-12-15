@@ -10,20 +10,10 @@
   - text = " <span>#{t("ontologies.see_details")}</span>"
   - combined_param = id_prefix == "ont-foops" ? "&foops=true" : ""
   - modal_title_key = id_prefix == "ont-foops" ? "ontologies.fairness_assessment_questions_foops" : "ontologies.fairness_assessment_questions_ofaire"
+  - open_at_hash = id_prefix == "ont-fair" ? { controller: 'hash-open', hash_open_hash_value: '#fair-details' } : {}
   = link_to_modal(text.html_safe,
                 "/ajax/fair_score/html/?ontologies=#{@ontology.acronym}#{combined_param}",
                 class: "btn",
                 id:"#{id_prefix}-details-link",
-                data: { show_modal_title_value: t(modal_title_key), show_modal_size_value: 'modal-xl' },
+                data: { show_modal_title_value: t(modal_title_key), show_modal_size_value: 'modal-xl', **open_at_hash },
                 )
-
-
-- if id_prefix == "ont-fair"
-  :javascript
-    window.addEventListener("load", () => {
-       if(window.location.href.includes("#fair-details")){
-          jQuery('#ont-fair-details-link')[0]?.click()
-       }
-    })
-
-

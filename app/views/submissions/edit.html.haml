@@ -26,7 +26,7 @@
                 = submission_metadata_selector(except: [:viewingRestriction, :administeredBy, *object_description_attributes])
               %div.nav.nav-pills.flex-column#categories-tabs
                 - @categories_order.each_with_index  do |key, index|
-                  %a.edit-ontology-tab-item.d-block{href: "##{key.parameterize}-tab", "data-toggle" => "pill", class:  section.eql?(key.parameterize) ? 'active show' : ''}
+                  %a.edit-ontology-tab-item.d-block{href: "##{key.parameterize}-tab", "data-bs-toggle" => "pill", class:  section.eql?(key.parameterize) ? 'active show' : ''}
                     = key.humanize
 
           #myTabContent.edit-ontology-right-column.w-100

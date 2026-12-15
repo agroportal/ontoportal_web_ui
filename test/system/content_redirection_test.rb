@@ -17,7 +17,7 @@ class ContentRedirectionTest < ApplicationSystemTestCase
     @contact_support_button = 'div.contact-support'
 
     @generate_portal_link_button = 'span#generate_portal_link'
-    @accordion_concept_details = '.dropdown-title-bar[data-target="#accordion-concept-details"]'
+    @accordion_concept_details = '.dropdown-title-bar[data-bs-target="#accordion-concept-details"]'
 
     @resource_div_formats = 'div#content_resource_formats'
     @json_response = fixtures(:ontologies)["resource_content_formats"].json

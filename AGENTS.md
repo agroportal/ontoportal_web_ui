@@ -28,9 +28,12 @@ Browser ──> Rails UI (this repo) ──ontologies_api_client──> OntoPort
 - **Cache**: Memcached (`dalli`), also the session store
 - **Templates**: Haml 5
 - **View Components**: ViewComponent 4 + Lookbook 2 (`/lookbook`)
-- **JavaScript**: esbuild (`jsbundling-rails`), Stimulus 3, Turbo (Drive
-  disabled); legacy jQuery scripts through Sprockets
-- **CSS**: SCSS (`sassc-rails`), Bootstrap 4.2
+- **JavaScript**: esbuild 0.25 (`jsbundling-rails`, ESM), Stimulus 3.2,
+  Turbo 8 (Drive disabled); legacy jQuery scripts through Sprockets
+  (`vendor.js`, jQuery 3.7 from `jquery-rails`)
+- **CSS**: Dart Sass (`cssbundling-rails`, `yarn build:css`), Bootstrap 5.3
+  from npm, its JS in the esbuild bundle (`window.bootstrap` for legacy
+  scripts)
 - **Feature flags**: Flipper, admin UI at `/admin/flipper`
 - **Server**: Puma 5
 
@@ -48,7 +51,8 @@ the stage API, with the API key from `.env`:
   `config/database.yml` from their samples when missing; writes the API URL
   and key into `.env`.
 - Runs compose services `dev` (Rails, http://localhost:3000), `node`
-  (`yarn build --watch`), `db` (MySQL 8.0) and `cache` (Memcached).
+  (`yarn build --watch`), `css` (`yarn build:css --watch`), `db` (MySQL
+  8.0) and `cache` (Memcached).
 - Runs `dev` with `-it`, so it needs a TTY. Agents should ask a human to run
   it.
 - `--api-client-path ../ontologies_api_ruby_client` mounts a local API client
@@ -123,8 +127,8 @@ app/
 │   └── mixins/                 # shared JS (useAjax, useTomSelect, ...)
 ├── assets/
 │   ├── javascripts/       # legacy jQuery scripts (Sprockets)
-│   ├── stylesheets/       # SCSS; themes/ and theme-variables.scss.erb
-│   └── builds/            # esbuild output (generated)
+│   ├── stylesheets/       # SCSS; entry application.sass.scss, themes/
+│   └── builds/            # esbuild and Dart Sass output (generated)
 ├── lib/                   # flipper/ setup, kgcl/ change requests
 ├── models/                # ActiveRecord, local UI state only
 ├── services/
@@ -168,15 +172,33 @@ spec/                      # RSpec
 - Stimulus: register page controllers in `app/javascript/controllers/index.js`,
   component controllers in `app/javascript/component_controllers/index.js`.
 - Turbo Drive is off (`app/javascript/application_esbuild.js`); use Turbo
-  Frames and Streams.
+  Frames and Streams. Hover prefetch is off (`turbo-prefetch` meta).
+- Bootstrap 5: `data-bs-*` attributes, `ms-`/`me-` spacing, `text-bg-*`
+  badges. `application.sass.scss` and `bootstrap_overrides.scss` keep
+  Bootstrap 4's gutters, container widths, `hr`, link decoration, label
+  margin and 5.2's `.col` sizing; keep them unless the design changes.
+- Every layout loads `application_esbuild` from `<head>` as
+  `type="module"`, plus the meta above; a new layout needs both. The
+  module runs after the legacy Sprockets `application.js`.
+- The bundle has no jQuery of its own: esbuild aliases `jquery` to
+  `app/javascript/shims/jquery.js`, which returns the Sprockets
+  `window.jQuery`. A layout that loads the bundle must load `vendor` too.
+- Layouts link stylesheets with `stylesheet_tags` and set
+  `data-theme="<%= ui_theme %>"` on `<html>` (`ThemeHelper`): theme colors
+  are `:root[data-theme]` blocks in `variables.scss`. A theme with its own
+  `themes/<name>/main.scss` also goes in `build:css` (`package.json`) and
+  `ThemeHelper::THEME_STYLESHEETS`.
 - i18n: add each key to `en.yml` and `fr.yml`. Call `t(...)`:
   `InternationalisationHelper#t` swaps "ontology" for `$RESOURCE_TERM`.
 - Flipper: features in `FlipperSetup::FEATURES` are enabled on first boot
   unless an admin already set them.
 - Some gems are pinned for old production hosts (see `Gemfile` comments);
   don't bump them in passing.
-- No RuboCop or ESLint config is committed. `bundle exec rubocop` runs with
+- No RuboCop config is committed. `bundle exec rubocop` runs with
   defaults; don't reformat code you don't change.
+- ESLint 9 + Prettier use NCBO's config: `yarn lint`, `yarn format:check`.
+  CI doesn't run them and most files aren't formatted yet; format only the
+  files you change.
 - Security: `bundle exec brakeman`. CI uploads its report to code scanning
   without failing the build.
 

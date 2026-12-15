@@ -1,6 +1,6 @@
 var DUMMY_ONTOLOGY = "DUMMY_ONT";
 if (window.BP_CONFIG === undefined) {
-  window.BP_CONFIG = jQuery(document).data().bp.config;
+  window.BP_CONFIG = JSON.parse(document.getElementById("page-config").textContent).config;
 }
 var problemOnly = true;
 
@@ -275,7 +275,7 @@ AjaxAction.prototype.onSuccessActionLongOperation = function(data, ontology) {
 
 AjaxAction.prototype.setSelectedOntologies = function() {
   var acronyms = '';
-  var ontTable = jQuery('#adminOntologies').DataTable();
+  var ontTable = new DataTable('#adminOntologies');
   ontTable.rows('.selected').every(function() {
     var trId = this.node().id;
     acronyms += trId.substring("tr_".length) + ",";
@@ -340,7 +340,7 @@ function DeleteOntologies() {
 DeleteOntologies.prototype = Object.create(AjaxAction.prototype);
 DeleteOntologies.prototype.constructor = DeleteOntologies;
 DeleteOntologies.prototype.onSuccessAction = function(data, ontology, deferredObj) {
-  var ontTable = jQuery('#adminOntologies').DataTable();
+  var ontTable = new DataTable('#adminOntologies');
   // remove ontology row from the table
   ontTable.row(jQuery("#tr_" + ontology)).remove().draw();
 };
@@ -480,8 +480,8 @@ function _showStatusMessages(success, errors, notices, isAppendMode) {
 function displayOntologies(data, ontology) {
   var ontTable = null;
 
-  if (jQuery.fn.dataTable.isDataTable('#adminOntologies')) {
-    ontTable = jQuery('#adminOntologies').DataTable();
+  if (DataTable.isDataTable('#adminOntologies')) {
+    ontTable = new DataTable('#adminOntologies');
 
     if (ontology === DUMMY_ONTOLOGY) {
       // refreshing entire table
@@ -502,7 +502,7 @@ function displayOntologies(data, ontology) {
       jQueryRow.removeClass('selected');
     }
   } else {
-    ontTable = jQuery("#adminOntologies").DataTable({
+    ontTable = new DataTable('#adminOntologies', {
       "ajax": {
         "url": "/admin/ontologies_report",
         "contentType": "application/json",
@@ -579,7 +579,7 @@ function displayOntologies(data, ontology) {
           "visible": false
         }
       ],
-      "autoWidth": true,
+      "autoWidth": false,
       "lengthChange": true,
       "searching": true,
       "language": {
@@ -590,8 +590,17 @@ function displayOntologies(data, ontology) {
       "paging": true,
       "pageLength": 100,
       "ordering": true,
-      "stripeClasses": ["", "alt"],
-      "dom": '<"ontology_nav"><"top"fi>rtip',
+      // DataTables 1's dom string '<"ontology_nav"><"top"fi>rtip': the
+      // All / Problem Only toggle next to the filter, the count above and
+      // below the table, paging under it
+      "layout": {
+        "top2Start": jQuery('<div class="ontology_nav"></div>')[0],
+        "top2End": "search",
+        "topStart": "info",
+        "topEnd": null,
+        "bottomStart": "info",
+        "bottomEnd": "paging"
+      },
       "customAllowOntologiesFilter": true
     });
   }
@@ -611,22 +620,53 @@ function showOntologiesToggleLinks(problemOnly) {
   return str;
 }
 
-jQuery(".admin.index").ready(function() {
+// Admin index page only (<body class="admin index">).
+jQuery(document).ready(function() {
+  if (!jQuery(".admin.index").length) {
+    return;
+  }
   // display ontologies table on load
   displayOntologies({}, DUMMY_ONTOLOGY);
 
 
-  jQuery("div.ontology_nav").html('<span class="toggle-row-display">' + showOntologiesToggleLinks(problemOnly) + '</span><span style="padding-left:30px;">Apply to Selected Rows:&nbsp;&nbsp;&nbsp;&nbsp;<select id="admin_action" name="admin_action"><option value="">Please Select</option><option value="delete">Delete</option><option value="all">Process</option><option value="process_annotator">Annotate</option><option value="diff">Diff</option><option value="index_search">Index</option><option value="run_metrics">Metrics</option><option value="generate_foops">FOOPS!</option><option value="generate_oops">OOPS!</option><option value="generate_vowl">WebVOWL</option></select>&nbsp;&nbsp;&nbsp;&nbsp;<a class="link_button ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" href="javascript:;" id="admin_action_submit"><span class="ui-button-text">Go</span></a></span>');
+  jQuery("div.ontology_nav").html(`
+    <span class="toggle-row-display">
+      ${showOntologiesToggleLinks(problemOnly)}
+    </span>
+    <span style="padding-left:30px;">
+      Apply to Selected Rows:&nbsp;&nbsp;&nbsp;
+      <select id="admin_action" name="admin_action">
+        <option value="">Please Select</option>
+        <option value="delete">Delete</option>
+        <option value="all">Process</option>
+        <option value="process_annotator">Annotate</option>
+        <option value="diff">Diff</option>
+        <option value="index_search">Index</option>
+        <option value="run_metrics">Metrics</option>
+        <option value="generate_foops">FOOPS!</option>
+        <option value="generate_oops">OOPS!</option>
+        <option value="generate_vowl">WebVOWL</option>
+      </select>
+      &nbsp;&nbsp;&nbsp;
+      <a class="btn btn-outline-primary btn-sm" href="javascript:;" id="admin_action_submit">
+        Go
+      </a>
+    </span>
+  `);
 
   // toggle between all and problem ontologies
-  jQuery.fn.dataTable.ext.search.push(
+  DataTable.ext.search.push(
     function(settings, data, dataIndex) {
       if (!settings.oInit.customAllowOntologiesFilter) {
         return true;
       }
 
-      var row = settings.aoData[dataIndex].nTr;
-      if (!problemOnly || row.classList.contains("problem") || data[data.length - 1] === "true") {
+      // Determine "problem" status from the row data, not the rendered <tr>.
+      // In DataTables 2.x the row node (settings.aoData[dataIndex].nTr) may be
+      // null at filter time (it is created later during draw), so reading
+      // .classList threw. data[last] is the hidden "problem" column, a
+      // stringified boolean ("true"/"false").
+      if (!problemOnly || data[data.length - 1] === "true") {
         return true;
       }
       return false;
@@ -634,9 +674,9 @@ jQuery(".admin.index").ready(function() {
   );
 
   // for toggling between all and problem ontologies
-  jQuery(".toggle-row-display a").live("click", function() {
+  jQuery(document).on("click", ".toggle-row-display a", function() {
     toggleShow(!problemOnly);
-    jQuery("#adminOntologies").DataTable().draw();
+    new DataTable('#adminOntologies').draw();
     str = showOntologiesToggleLinks(problemOnly);
     jQuery(".toggle-row-display").html(str);
     return false;

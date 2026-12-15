@@ -12,7 +12,7 @@ module BioportalWebUi
     config.load_defaults 8.1
 
     # permitted locales available for the application
-    config.i18n.available_locales = [:en, :fr, :it, :de]
+    config.i18n.available_locales = [:en, :fr, :pt, :it, :de]
     config.i18n.default_locale = :en
 
 
@@ -24,7 +24,6 @@ module BioportalWebUi
     # config.time_zone = "Central Time (US & Canada)"
     config.exceptions_app = self.routes
 
-    config.autoload_paths += %W[#{config.root}/app/lib/kgcl]
     config.autoload_paths += %W[#{config.root}/app/lib/flipper]
  
     config.settings = config_for :settings

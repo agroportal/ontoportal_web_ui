@@ -1,5 +1,5 @@
   import { Controller } from "@hotwired/stimulus"
-  import DataTable from 'datatables.net-dt'
+  import DataTable from 'datatables.net-bs5'
 
   const FIRST_PAGE = 1
   const PAGE_PARAM = 'page'
@@ -38,6 +38,9 @@
           // Deep link entry point, e.g. /agents?page=14 opens on the 14th page.
           ...(this.hasPageValue && { displayStart: toPageIndex(this.pageValue) * PAGE_SIZE }),
           ...(this.columnsValue?.length > 0 && { columns: this.columnsValue.map(name => ({ data: name })) }),
+          // DataTables 2 right-aligns the columns it detects as numbers or
+          // dates, e.g. the recommender scores, whose bars stay left-aligned
+          columnDefs: [{ targets: '_all', className: 'dt-left' }],
           info: false,
           lengthMenu: this.showAllValue ? [
             [10, 25, 50, 100, -1],
@@ -86,7 +89,8 @@
           this.#trackPageInUrl()
         }
       }
-      const searchInput = document.querySelector(`#${table.id}_filter input`)
+      // DataTables 2 no longer ids the search box after the table (#<id>_filter)
+      const searchInput = this.element.querySelector('.dt-search input')
 
       if (searchInput) {
         // Seeded so that clearing a short pre-filled search still resets the table.

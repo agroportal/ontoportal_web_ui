@@ -9,9 +9,9 @@ export default class extends Controller {
     sampleQueries: Array
   }
 
-  connect() {
+  async connect() {
     localStorage.removeItem('yagui__config');
-    this.yasgui = getYasgui(this.element,
+    this.yasgui = await getYasgui(this.element,
       {
         copyEndpointOnNewTab: true,
         requestConfig: {

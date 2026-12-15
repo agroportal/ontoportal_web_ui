@@ -91,7 +91,7 @@ fr:
         count: Nombre
         create_a_new_group: Créer un nouveau groupe
         id: ID
-        no_agents: Il n'y a actuellement aucun agent.
+        no_groups: Il n'y a actuellement aucun groupe.
         synchronize_groups_slices: Synchroniser les groupes avec les slices
       info_error_delete: Impossible de supprimer ce groupe car il est encore utilisé
       new:
@@ -1740,7 +1740,6 @@ fr:
     delete_admin_only: Supprimer (administrateur seulement)
     delete_confirm: Êtes-vous sûr ?
     description: Description
-    description_text: Texte de la description
     edit:
       cancel: Annuler
       editing_project: Édition du projet
@@ -1769,7 +1768,6 @@ fr:
       new_project: Nouveau projet
       title: Ajouter un projet
     ontologies: Ontologies
-    project_description: Description du Projet
     project_not_found: 'Projet non trouvé : %{id}'
     project_successfully_created: Projet créé
     project_successfully_deleted: Projet supprimé

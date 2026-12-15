@@ -141,7 +141,7 @@ padding:0;
 line-height: 3px;
 height:3px;
 font-size:3px;
-background: image-url('jquery.simple.tree/line_bg.gif') 0 0 no-repeat transparent;
+background: url('jquery.simple.tree/line_bg.gif') 0 0 no-repeat transparent;
 }
 .simpleTree .line-last {
 margin:0 0 0 -16px;
@@ -149,7 +149,7 @@ padding:0;
 line-height: 3px;
 height:3px;
 font-size:3px;
-background: image-url('jquery.simple.tree/spacer.gif') 0 0 no-repeat transparent;
+background: url('jquery.simple.tree/spacer.gif') 0 0 no-repeat transparent;
 }
 .simpleTree .line-over {
 margin:0 0 0 -16px;
@@ -157,7 +157,7 @@ padding:0;
 line-height: 3px;
 height:3px;
 font-size:3px;
-background: image-url('jquery.simple.tree/line_bg_over.gif') 0 0 no-repeat transparent;
+background: url('jquery.simple.tree/line_bg_over.gif') 0 0 no-repeat transparent;
 }
 .simpleTree .line-over-last {
 margin:0 0 0 -16px;
@@ -165,34 +165,34 @@ padding:0;
 line-height: 3px;
 height:3px;
 font-size:3px;
-background: image-url('jquery.simple.tree/line_bg_over_last.gif') 0 0 no-repeat transparent;
+background: url('jquery.simple.tree/line_bg_over_last.gif') 0 0 no-repeat transparent;
 }
 .simpleTree .folder-open {
 margin-left:-16px;
-background: image-url('jquery.simple.tree/collapsable.gif') 0 -2px no-repeat #fff;
+background: url('jquery.simple.tree/collapsable.gif') 0 -2px no-repeat #fff;
 }
 .simpleTree .folder-open-last {
 margin-left:-16px;
-background: image-url('jquery.simple.tree/collapsable-last.gif') 0 -2px no-repeat #fff;
+background: url('jquery.simple.tree/collapsable-last.gif') 0 -2px no-repeat #fff;
 }
 .simpleTree .folder-close {
 margin-left:-16px;
-background: image-url('jquery.simple.tree/expandable.gif') 0 -2px no-repeat #fff;
+background: url('jquery.simple.tree/expandable.gif') 0 -2px no-repeat #fff;
 }
 .simpleTree .folder-close-last {
 margin-left:-16px;
-background: image-url('jquery.simple.tree/expandable-last.gif') 0 -2px no-repeat #fff;
+background: url('jquery.simple.tree/expandable-last.gif') 0 -2px no-repeat #fff;
 }
 .simpleTree .doc {
 margin-left:-16px;
-background: image-url('jquery.simple.tree/leaf.gif') 0 -1px no-repeat #fff;
+background: url('jquery.simple.tree/leaf.gif') 0 -1px no-repeat #fff;
 }
 .simpleTree .doc-last {
 margin-left:-16px;
-background: image-url('jquery.simple.tree/leaf-last.gif') 0 -1px no-repeat #fff;
+background: url('jquery.simple.tree/leaf-last.gif') 0 -1px no-repeat #fff;
 }
 .simpleTree .ajax {
-background: image-url('jquery.simple.tree/spinner.gif') no-repeat 0 0 #ffffff;
+background: url('jquery.simple.tree/spinner.gif') no-repeat 0 0 #ffffff;
 height: 16px;
 display:none;
 }

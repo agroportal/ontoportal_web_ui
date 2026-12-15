@@ -6,9 +6,9 @@
     = hidden_field_tag 'creator', user_id
     = hidden_field_tag 'ontology_id', ontology_id
     .reply_box
-      %div.form-group
+      %div.mb-3
         %input.form-control.comment_subject{placeholder: t('notes.new_comment.subject'), type: "text", name: 'subject', required: true}
-      %div.form-group
+      %div.mb-3
         %textarea.form-control.reply_body{cols: "1", name: "body", required: true, placeholder: t('notes.new_comment.comment'), rows: "1", style: "height: 100px;", tabindex: "0"}
 
       = form_save_button(enable_loading: false)

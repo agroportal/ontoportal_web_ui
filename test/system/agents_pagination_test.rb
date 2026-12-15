@@ -8,6 +8,7 @@ require 'minitest/mock'
 # page count is known and nothing gets written to it.
 class AgentsPaginationTest < ApplicationSystemTestCase
   PAGE_SIZE = 10
+  PAGING = '#agents-table_wrapper .dt-paging'
   LAST_PAGE = 4
   AGENTS = Array.new(35) do |i|
     LinkedData::Client::Models::Agent.new(values: {
@@ -46,12 +47,12 @@ class AgentsPaginationTest < ApplicationSystemTestCase
       visit '/agents'
       assert_current_page 1
 
-      find('#agents-table_next').click
+      find("#{PAGING} [data-dt-idx='next']").click
       assert_current_page 2
       assert_current_path '/agents?page=2'
 
       # The first page is the default, so it leaves no param behind.
-      find('#agents-table_previous').click
+      find("#{PAGING} [data-dt-idx='previous']").click
       assert_current_page 1
       assert_current_path '/agents'
     end
@@ -109,6 +110,6 @@ class AgentsPaginationTest < ApplicationSystemTestCase
   end
 
   def assert_current_page(number)
-    assert_selector '#agents-table_paginate .paginate_button.current', exact_text: number.to_s
+    assert_selector "#{PAGING} [aria-current='page']", exact_text: number.to_s
   end
 end

@@ -53,9 +53,9 @@
 
     .d-flex.w-100.mt-1.flex-wrap
       - if ontology[:creationDate]
-        %span.mr-1
+        %span.me-1
           = render ChipButtonComponent.new(type: "clickable", style: style_bg) do
-            %span.mr-1= t('components.submitted')
+            %span.me-1= t('components.submitted')
             %span.browse-uploaded-date{data:{controller: 'timeago', 'timeago-datetime-value': ontology[:creationDate], 'timeago-add-suffix-value': 'true'}}
             - if ontology[:contact]
               %span.mx-1= t('components.by')

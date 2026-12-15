@@ -26,12 +26,12 @@
           %span{data: { controller: 'tooltip'}, title: ontology_alternative_names}
             = "("+ @ontology.acronym+")"
           - if @ontology.viewOf
-            = render ChipButtonComponent.new(class: 'chip_button_small mr-1', text: 'view', type: 'clickable', clickable: false)
+            = render ChipButtonComponent.new(class: 'chip_button_small me-1', text: 'view', type: 'clickable', clickable: false)
           - if @ontology.private?
-            = render ChipButtonComponent.new(class: 'chip_button_small mr-1') do
+            = render ChipButtonComponent.new(class: 'chip_button_small me-1') do
               = private_ontology_icon(@ontology.private?)
           - if @submission_latest&.hasOntologyLanguage
-            = render ChipButtonComponent.new(class: 'chip_button_small mr-1', text: @submission_latest.hasOntologyLanguage)
+            = render ChipButtonComponent.new(class: 'chip_button_small me-1', text: @submission_latest.hasOntologyLanguage)
           = ontology_retired_badge(@submission_latest, small: true, clickable: false)
           = ontology_license_badge(@ontology.acronym, @submission_latest)
 

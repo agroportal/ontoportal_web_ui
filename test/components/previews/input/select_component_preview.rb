@@ -18,8 +18,8 @@ class Input::SelectComponentPreview < ViewComponent::Preview
   def with_icon
     values = [
       ['', ''],
-      ["<span class='flag-icon flag-icon-fr'></span></span></span><span>FR</span>", 'fr'],
-      ["<span class='flag-icon flag-icon-gb'></span><span><span>EN</span>", 'en']
+      ["<span class='fi fi-fr'></span></span></span><span>FR</span>", 'fr'],
+      ["<span class='fi fi-gb'></span><span><span>EN</span>", 'en']
     ]
     render SelectInputComponent.new(id: 'id', name: 'name', values: values, placeholder: 'Choose a language')
   end

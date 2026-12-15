@@ -2,7 +2,7 @@
     %a.title{href: @link, style: @portal_color ? "color: #{@portal_color} !important" : '', target: @portal_color ? "_blank" : ''}
         .d-flex.align-items-center
             = @title
-            = inline_svg_tag 'icons/external-link.svg', class: "ml-1 federated-icon-#{@portal_name} #{@portal_color ? '' : 'd-none'}"
+            = inline_svg_tag 'icons/external-link.svg', class: "ms-1 federated-icon-#{@portal_name} #{@portal_color ? '' : 'd-none'}"
 
     - if @uri
         .uri

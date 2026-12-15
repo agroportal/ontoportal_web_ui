@@ -1,6 +1,7 @@
 import { Controller } from '@hotwired/stimulus'
 import * as jsonld from 'jsonld'
 import { useHighLighter } from '../../../javascript/mixins/useHighLight'
+import { pageConfig } from '../../../javascript/mixins/pageConfig';
 
 // Connects to data-controller="rdf-highlighter"
 export default class extends Controller {
@@ -210,7 +211,7 @@ export default class extends Controller {
     var element = document.createElement('a')
     // TODO: change MIME type?
     element.setAttribute('href', 'data:application/rdf+json;charset=utf-8,' + encodeURIComponent(content))
-    element.setAttribute('download', jQuery(document).data().bp.ontology.acronym + '_metadata.' + fileExtension)
+    element.setAttribute('download', pageConfig().ontology.acronym + '_metadata.' + fileExtension)
     element.style.display = 'none'
     document.body.appendChild(element)
     element.click()

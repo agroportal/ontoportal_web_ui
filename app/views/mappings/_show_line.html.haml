@@ -8,7 +8,7 @@
   %td.mappings-table-mapping-to
     = ont_link
   %td
-    = render ChipButtonComponent.new(class: 'chip_button_small mr-1', text: type, tooltip:"#{source_tooltip} mapping of type #{type_tooltip}")
+    = render ChipButtonComponent.new(class: 'chip_button_small me-1', text: type, tooltip:"#{source_tooltip} mapping of type #{type_tooltip}")
 
   - if current_user_admin?
     %td{:class => 'delete_mappings_column'}
@@ -16,7 +16,7 @@
         %div.d-flex.mappings-table-actions
           = link_to_modal(nil,
                   mapping_path(map_id, {conceptid_from: @concept.id}),
-                  class: 'btn btn-link p-0 mr-1',
+                  class: 'btn btn-link p-0 me-1',
                   data: { show_modal_title_value: t("mappings.show_line.edit_mapping", preflabel: @concept.prefLabel)},
                   ) do
             = inline_svg_tag "edit.svg", width: '15px', height: '15px'

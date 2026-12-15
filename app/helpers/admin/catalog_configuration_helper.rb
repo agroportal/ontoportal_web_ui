@@ -4,7 +4,7 @@ module Admin::CatalogConfigurationHelper
     return '' if description.nil? || description.empty?
     content_tag(:div) do
       tooltip_span = render(Display::InfoTooltipComponent.new(text: description_tooltip_help_text(label, description)))
-      html = content_tag(:span, tooltip_span, class: 'ml-1') if show_tooltip
+      html = content_tag(:span, tooltip_span, class: 'ms-1') if show_tooltip
       html
     end
   end
@@ -17,7 +17,7 @@ module Admin::CatalogConfigurationHelper
       tooltip_span = render(Display::InfoTooltipComponent.new(text: attribute_metdata_help_text(attr)))
       html = content_tag(:span, label)
       html += content_tag(:span, '*', class: "text-danger") if attr.required?
-      html += content_tag(:span, tooltip_span, class: 'ml-1') if show_tooltip
+      html += content_tag(:span, tooltip_span, class: 'ms-1') if show_tooltip
       html
     end
   end
@@ -57,7 +57,7 @@ module Admin::CatalogConfigurationHelper
     attribute = !attr.namespace.nil? ? "#{attr.namespace}:#{attr.attribute}" : "bioportal:#{attr.attribute}"
 
     title = content_tag(:span, "#{label} (#{attribute})")
-    title += content_tag(:span, 'required', class: 'badge badge-danger mx-1') if required
+    title += content_tag(:span, 'required', class: 'badge text-bg-danger mx-1') if required
 
     render SummarySectionComponent.new(title: title, show_card: false) do
       help_text = ''
@@ -67,7 +67,7 @@ module Admin::CatalogConfigurationHelper
 
       unless attr.enforce.nil? || attr.enforce.empty?
         help_text += render(FieldContainerComponent.new(label: t('submission_inputs.validators'), value: attr.enforce.map do |x|
-          content_tag(:span, x.humanize, class: 'badge badge-primary mx-1')
+          content_tag(:span, x.humanize, class: 'badge text-bg-primary mx-1')
         end.join.html_safe))
       end
 

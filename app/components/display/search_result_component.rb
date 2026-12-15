@@ -67,7 +67,7 @@ class Display::SearchResultComponent < ViewComponent::Base
             t.with_error do
               "-1"
             end
-          end + content_tag(:div, 'mappings', class: 'ml-1')
+          end + content_tag(:div, 'mappings', class: 'ms-1')
         end
       end
     end

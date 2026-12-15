@@ -1,6 +1,9 @@
 import {Controller} from "@hotwired/stimulus"
 import { Network, DataSet } from 'vis-network/standalone/esm/vis-network.min.js';
 
+// Shows the network over the whole page
+const FULLSCREEN_CLASS = 'active-fullscreen'
+
 // Connects to data-controller="ontology-relations-network"
 export default class extends Controller {
     static values = {
@@ -9,7 +12,12 @@ export default class extends Controller {
 
     static targets = ["container"]
 
+    #network
+    #height
+
     connect() {
+        // Height outside full screen, as the view sets it
+        this.#height = this.containerTarget.style.height
         this.build()
     }
 
@@ -17,6 +25,12 @@ export default class extends Controller {
     build(){
         this.#buildNetwork(this.dataValue);
     }
+
+    toggleFullscreen() {
+        const fullscreen = this.containerTarget.parentNode.classList.toggle(FULLSCREEN_CLASS)
+        this.containerTarget.style.height = fullscreen ? '100%' : this.#height
+    }
+
     /**
      * Build the VIS network for ontologies relations: http://visjs.org/docs/network/
      * @param ontologyRelationsArray
@@ -162,28 +176,9 @@ export default class extends Controller {
         };
 
         // initialize your network!
-        const network = new Network(container, data, options);
-        network.fit();
-        // Add a button click event listener
-        var fullscreenButton = document.getElementById('fullscreen-button');
-        fullscreenButton.addEventListener('click', function () {
-            toggleFullScreen(container);
-        });
-
-        // Function to toggle full screen mode
-        function toggleFullScreen(element) {
-            var networkContainer = document.getElementById('networkContainer');
-            
-            // check to existance of element
-            if (networkContainer) {
-                var parentElement = networkContainer.parentNode;
-
-                // add style background: 
-                parentElement.style.backgroundColor = 'white';
-            }
-            networkContainer.parentNode.classList.toggle('active-fullscreen');
-            networkContainer.style.height = "100%";
-            networkContainer.style.width = "100%";
-        }
+        // A filter change redraws: free the previous network's listeners
+        this.#network?.destroy()
+        this.#network = new Network(container, data, options);
+        this.#network.fit();
     }
 }

@@ -1,11 +1,12 @@
 !!! Strict
-%html
+%html{data: {theme: ui_theme}}
   %head
     = render partial: 'ga_tracking'
     <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
     <meta name="turbo-cache-control" content="no-cache">
 
     %title= @title.nil? ? "#{$ORG_SITE}" : "#{@title} | #{$ORG_SITE}"
+    = json_ld_tag(@json_ld)
 
     = csrf_meta_tag
 
@@ -13,17 +14,14 @@
     
     = stylesheet_link_tag "//fonts.googleapis.com/css?family=Droid+Sans:400", media: "all"
     = stylesheet_link_tag "https://use.fontawesome.com/releases/v5.2.0/css/all.css", integrity: "sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ", crossorigin: "anonymous"
-    = stylesheet_link_tag "application", media: "all"
+    = stylesheet_tags
 
+    %meta{name: "turbo-prefetch", content: "false"}
+    = javascript_include_tag "application_esbuild", "data-turbo-track": "reload", type: "module"
     = javascript_include_tag "vendor"
 
-    %script
-      jQuery(document).data({bp: {config: #{bp_config_json.html_safe}, user: #{(session[:user] || {}).to_hash.to_json.html_safe}}});
-      jQuery(document).data().bp.ontology = #{@ontology.to_json.html_safe} || {};
-      jQuery(document).data().bp.submission_latest = #{@submission_latest.to_json.html_safe} || {};
-      jQuery(document).data().bp.ont_chart = {};
-
   %body{:class => "#{controller_name} #{action_name}"}
+    = render 'layouts/page_config'
     = render partial: "layouts/topnav"
     = turbo_frame_tag :cookies_modal, src: cookies_path if cookies[:cookies_accepted].nil?
 

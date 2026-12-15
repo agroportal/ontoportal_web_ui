@@ -170,16 +170,7 @@
           =  render WidgetBlockComponent.new(id: 'tree-widget', title: t("ontologies.sections.widget_block_component_title_4"), description: t("ontologies.sections.widget_block_component_description_4", acronym: @ontology.acronym)) do |c|
             - c.with_widget do
               %link{rel:"stylesheet", type:"text/css", href:"/widgets/jquery.ncbo.tree.css"}
-              #widget_tree
-              :javascript
-                      $.getScript( "/widgets/jquery.ncbo.tree-2.0.2.js", () => {
-                        var widget_tree = $("#widget_tree").NCBOTree({
-                          apikey: "#{$API_KEY}",
-                          ontology: "#{@ontology.acronym}",
-                          ncboUIURL: "#{$UI_URL}",
-                          ncboAPIURL: "#{$REST_URL}"
-                        });
-                      })
+              #widget_tree{data: {controller: "tree-widget", tree_widget_apikey_value: $API_KEY, tree_widget_ontology_value: @ontology.acronym, tree_widget_ui_url_value: $UI_URL, tree_widget_api_url_value: $REST_URL}}
 
 
             - c.with_help_text do
