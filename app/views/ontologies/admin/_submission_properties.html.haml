@@ -1,0 +1,14 @@
+-# A section editing some properties of the latest submission, e.g. section:
+-# :settings, attributes: %w[hasOntologyRootTerm], url: where the form sends them
+= turbo_frame_tag section do
+  = render SummarySectionComponent.new(title: t("ontologies.admin.sections.#{section}")) do
+    - if submission_id.nil?
+      %p.p-3= t("ontologies.admin.#{section}.no_submission", acronym: @ontology.acronym)
+    - else
+      -# A full page load: the response comes back to this section
+      = form_tag url, method: :patch, class: 'p-3', data: { turbo: false } do
+        = hidden_field_tag :submission_id, submission_id
+        = render TurboFrameComponent.new(id: "#{section}_inputs", loading: 'lazy',
+                                         src: ontology_submission_edit_properties_path(@ontology.acronym, submission_id, properties: attributes.join(','), container_id: "#{section}_inputs"))
+        .d-flex.justify-content-end
+          = submit_tag t("ontologies.admin.#{section}.save"), class: 'btn btn-primary'

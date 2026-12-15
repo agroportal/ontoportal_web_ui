@@ -1214,6 +1214,7 @@ fr:
       sections:
         general: "Général"
         object_description: "Propriétés de description des objets"
+        settings: "Paramètres"
         oops: "Rapport qualité"
       oops:
         title: "Rapport qualité (OOPS!)"
@@ -1228,6 +1229,11 @@ fr:
         save: "Enregistrer"
         saved: "Propriétés de description des objets de %{acronym} enregistrées."
         error: "Impossible d'enregistrer les propriétés de description des objets de %{acronym}."
+        no_submission: "%{acronym} n'a pas encore de soumission."
+      settings:
+        save: "Enregistrer"
+        saved: "Paramètres de %{acronym} enregistrés."
+        error: "Impossible d'enregistrer les paramètres de %{acronym}."
         no_submission: "%{acronym} n'a pas encore de soumission."
       submissions:
         title: "Soumissions"

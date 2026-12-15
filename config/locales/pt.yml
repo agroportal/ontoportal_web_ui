@@ -1081,6 +1081,7 @@ pt:
       sections:
         general: Geral
         object_description: Propriedades de descrição de objetos
+        settings: Configurações
         oops: Relatório de qualidade
       oops:
         title: Relatório de qualidade (OOPS!)
@@ -1095,6 +1096,11 @@ pt:
         save: Salvar
         saved: Propriedades de descrição de objetos de %{acronym} salvas.
         error: Não foi possível salvar as propriedades de descrição de objetos de %{acronym}.
+        no_submission: "%{acronym} ainda não tem submissão."
+      settings:
+        save: Salvar
+        saved: Configurações de %{acronym} salvas.
+        error: Não foi possível salvar as configurações de %{acronym}.
         no_submission: "%{acronym} ainda não tem submissão."
       submissions:
         title: Submissões

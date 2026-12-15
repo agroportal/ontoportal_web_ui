@@ -1182,6 +1182,7 @@ en:
       sections:
         general: "General"
         object_description: "Object description properties"
+        settings: "Settings"
         oops: "Quality report"
       oops:
         title: "Quality report (OOPS!)"
@@ -1196,6 +1197,11 @@ en:
         save: "Save"
         saved: "Object description properties of %{acronym} saved."
         error: "Could not save the object description properties of %{acronym}."
+        no_submission: "%{acronym} has no submission yet."
+      settings:
+        save: "Save"
+        saved: "Settings of %{acronym} saved."
+        error: "Could not save the settings of %{acronym}."
         no_submission: "%{acronym} has no submission yet."
       submissions:
         title: "Submissions"

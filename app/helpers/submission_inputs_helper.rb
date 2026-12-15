@@ -467,7 +467,7 @@ module SubmissionInputsHelper
   end
 
   def ontology_class_list_attribute?(attr_key)
-    %w[keyClasses].include?(attr_key.to_s)
+    %w[keyClasses hasOntologyRootTerm].include?(attr_key.to_s)
   end
 
   def ontology_class_single_attribute?(attr_key)
