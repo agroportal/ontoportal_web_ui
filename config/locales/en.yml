@@ -1224,7 +1224,7 @@ en:
             ready: "The file is parsed: the ontology can be browsed."
             failed: "The processing failed before the file was parsed."
             partly_failed: "The file is parsed, but a later processing step failed."
-            archived: "A newer submission replaced this one. Its data is deleted, only its file is kept."
+            archived: "This submission has been archived: a new one is now available. Archived submissions cannot be browsed or used any more. Their data has been removed from the triple store; only the original source file and the submission metadata record are available."
             not_parsed: "The file is not parsed: its processing has not run yet, or it stopped."
           stages:
             parse: "Parse"
@@ -1246,11 +1246,13 @@ en:
             obsolete: "Deprecated classes are flagged as obsolete."
             indexed: "Terms are indexed for search."
             indexed_properties: "Properties are indexed for search."
-            indexed_all_data: "All the data, every triple, is indexed for search."
+            indexed_all_data: "All the data, every triple, are indexed for search."
             metrics: "Classes, properties, individuals and hierarchy depth are measured."
             annotator: "Terms are added to the Annotator dictionary."
             diff: "The changes since the previous submission are computed."
-            fairness_foops: "The ontology is assessed with FOOPS!"
+            fairness_foops: "The FAIRness of the ontology is assessed with the FOOPS! tool."
+            pitfalls_oops: "Modelling pitfalls are detected with OOPS! (OntOlogy Pitfall Scanner!)."
+            vowl: "The WebVOWL visualization is computed."
       log:
         title: "Latest submission error log"
         loading: "Loading log..."
@@ -1259,10 +1261,10 @@ en:
         download: "Download the log"
         parse_error: "Error parsing log: %{message}"
       danger_zone:
-        title: "Danger Zone"
+        title: "Danger zone"
       administrators:
         title: "Manage the administrators of this ontology"
-        description: "Administrators can see and modify its metadata, even when it is private."
+        description: "Administrators can see and modify metadata, even if the ontology is private."
         manage: "Manage administrators"
         modal_title: "Administrators of %{acronym}"
         picker: "Administrators"

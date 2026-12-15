@@ -52,7 +52,7 @@ class OntologyAdminDangerZoneTest < ActionView::TestCase
 
     render partial: 'ontologies/admin/danger_zone'
 
-    assert_select '.danger-zone-item p', text: 'Administrators can see and modify its metadata, even when it is private.'
+    assert_select '.danger-zone-item p', text: 'Administrators can see and modify metadata, even if the ontology is private.'
     # The modal lists them
     assert_not_includes rendered, 'alice'
     assert_select "a.btn-outline-danger[href='/ontologies/STY/administration/administrators']", text: 'Manage administrators'

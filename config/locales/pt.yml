@@ -1123,7 +1123,7 @@ pt:
             ready: 'O arquivo foi analisado: a ontologia pode ser navegada.'
             failed: O processamento falhou antes da análise do arquivo.
             partly_failed: O arquivo foi analisado, mas uma etapa posterior do processamento falhou.
-            archived: Uma submissão mais recente substituiu esta. Seus dados foram excluídos; apenas o arquivo foi mantido.
+            archived: "Esta submissão foi arquivada: uma nova já está disponível. Submissões arquivadas não podem mais ser navegadas nem usadas. Seus dados foram removidos do triplestore; apenas o arquivo de origem original e o registro de metadados da submissão estão disponíveis."
             not_parsed: 'O arquivo não foi analisado: o processamento ainda não foi executado ou foi interrompido.'
           stages:
             parse: Análise
@@ -1149,7 +1149,9 @@ pt:
             metrics: Classes, propriedades, indivíduos e profundidade da hierarquia são medidos.
             annotator: Os termos são adicionados ao dicionário do Anotador.
             diff: As alterações desde a submissão anterior são calculadas.
-            fairness_foops: A ontologia é avaliada com o FOOPS!
+            fairness_foops: A FAIRness da ontologia é avaliada com a ferramenta FOOPS!
+            pitfalls_oops: Armadilhas de modelagem são detectadas com o OOPS! (OntOlogy Pitfall Scanner!).
+            vowl: A visualização WebVOWL é calculada.
       log:
         title: Log de erros da última submissão
         loading: Carregando log...
@@ -1161,7 +1163,7 @@ pt:
         title: Zona de perigo
       administrators:
         title: Gerenciar os administradores desta ontologia
-        description: Os administradores podem ver e modificar seus metadados, mesmo quando ela é privada.
+        description: Os administradores podem ver e modificar os metadados, mesmo se a ontologia for privada.
         manage: Gerenciar administradores
         modal_title: Administradores de %{acronym}
         picker: Administradores

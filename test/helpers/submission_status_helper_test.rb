@@ -85,4 +85,12 @@ class SubmissionStatusHelperTest < ActionView::TestCase
     assert_equal :failed, other.outcome
     assert_equal ['NEW_STEP'], other.steps.map(&:code)
   end
+
+  # Not in a stage of their own: the API reports them after the others
+  test 'describes the OOPS! and WebVOWL steps' do
+    other = stages('RDF', 'PITFALLS_OOPS', 'ERROR_VOWL')['Other']
+
+    assert_equal %w[PITFALLS_OOPS VOWL], other.steps.map(&:code)
+    other.steps.each { |step| assert_predicate step.description, :present?, step.code }
+  end
 end
