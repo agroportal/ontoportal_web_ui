@@ -9,7 +9,7 @@ export default class extends Controller {
 
     connect() {
         this.select = useBioportalAutoComplete(this.element, "/search/json_search/" + this.ontologyAcronymValue, {
-            params: {objecttypes: this.objectTypesValue},
+            params: {objecttypes: this.objectTypesValue, lang: 'all'},
             minChars: 1,
             maxOptions: 25,
             renderOption: this.#renderOption.bind(this),
