@@ -61,7 +61,7 @@ module InstancesHelper
   end
 
   def link_to_class(ontology_acronym, conceptid)
-    link_to concept_label(ontology_acronym, conceptid),
+    link_to main_language_label(concept_label(ontology_acronym, conceptid)),
             ontology_path(ontology_acronym, p: 'classes', conceptid:conceptid),
             {target: '_blank'}
   end
