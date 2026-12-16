@@ -1,6 +1,6 @@
-.submission-status{style: "display: -webkit-inline-box"}
+.submission-status.d-flex
   - if @submission.version.present?
-    %p= submission_link
+    %p{title: version_tooltip, data: {controller: 'tooltip'}}= submission_link
   - else 
     %p unknown
   .spacer
