@@ -1,6 +1,6 @@
-.submission-status{style: "display: -webkit-inline-box"}
+.submission-status.d-flex
   - if @submission.version.present?
-    %p= submission_link
+    = render TextAreaFieldComponent.new(value: submission_link, lines: 2)
   - else 
     %p unknown
   .spacer
